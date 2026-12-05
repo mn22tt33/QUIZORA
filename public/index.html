@@ -111,53 +111,48 @@
       });
   }
 
-  if (!isLocalHost) {
-    try {
-      var healthUrl = (base ? base.replace(/\/+$/, "") : "https://api.quizora.online") + "/api/health?_t=" + Date.now();
-      fetch(healthUrl, {
-        headers: { "Accept": "application/json", "ngrok-skip-browser-warning": "1" },
-        cache: "no-store",
-        credentials: "include"
-      })
-      .then(function(r) {
-        if (!r.ok) throw new Error("Health non-ok: " + r.status);
-        return r.json();
+  var healthCandidates = [];
+  if (isLocalHost) {
+    healthCandidates.push(location.port === "8700"
+      ? location.origin
+      : location.protocol + "//" + location.hostname + ":8700");
+  } else if (base) {
+    healthCandidates.push(base);
+  }
+  healthCandidates.push("https://api.quizora.online");
+  healthCandidates = healthCandidates.filter(function(candidate, index) {
+    return candidate && healthCandidates.indexOf(candidate) === index;
+  }).map(function(candidate) { return candidate.replace(/\/+$/, "") + "/api/health?_t=" + Date.now(); });
+
+  function checkHealthCandidates(index) {
+    if (index >= healthCandidates.length) {
+      location.replace("/maintenance.html");
+      return;
+    }
+    fetch(healthCandidates[index], {
+      headers: { "Accept": "application/json", "ngrok-skip-browser-warning": "1" },
+      cache: "no-store",
+      credentials: "include"
+    })
+      .then(function(response) {
+        if (!response.ok) throw new Error("Health non-ok: " + response.status);
+        return response.json();
       })
       .then(function(data) {
-        if (data && data.maintenance === true) {
+        if (!data || data.ok !== true) {
+          throw new Error("invalid health payload");
+        }
+        if (data.maintenance === true) {
           location.replace("/maintenance.html");
           return;
         }
         checkLoginFlow();
       })
       .catch(function() {
-        fetch("https://api.quizora.online/api/health?_t=" + Date.now(), {
-          headers: { "Accept": "application/json", "ngrok-skip-browser-warning": "1" },
-          cache: "no-store",
-          credentials: "include"
-        })
-        .then(function(r2) { return r2.ok ? r2.json() : null; })
-        .then(function(d2) {
-          if (d2 && d2.maintenance === true) {
-            location.replace("/maintenance.html");
-            return;
-          }
-          if (d2 && d2.ok === true) {
-            checkLoginFlow();
-            return;
-          }
-          fallbackToStaticSiteStatus();
-        })
-        .catch(function() {
-          fallbackToStaticSiteStatus();
-        });
+        checkHealthCandidates(index + 1);
       });
-    } catch(_) {
-      fallbackToStaticSiteStatus();
-    }
-  } else {
-    checkLoginFlow();
   }
+  checkHealthCandidates(0);
 
   function checkLoginFlow() {
     try {
@@ -2616,15 +2611,6 @@
     var appHeader = document.querySelector(".app-header");
     if (!notice) return;
 
-    // على الخادم المحلي (127.0.0.1 أو localhost)، تظل واجهة الموقع والحلول مفتوحة دائمًا
-    if (isLocalHost) {
-      notice.hidden = true;
-      if (mainEl) mainEl.hidden = false;
-      if (headerActions) headerActions.hidden = false;
-      if (appHeader) appHeader.hidden = false;
-      return;
-    }
-
     if (show) {
       notice.hidden = false;
       if (mainEl) mainEl.hidden = true;
@@ -3767,7 +3753,6 @@
   var APP_VERSION = "2.4.23";
   var watchdogFailCount = 0;
   function liveHealthWatchdog(){
-    if (isLocalHost) return;
     if (navigator.onLine === false) {
       showMaintenanceOnMain(true);
       return;
@@ -3810,16 +3795,16 @@
   }
   window.setInterval(liveHealthWatchdog, 4000);
   window.addEventListener("offline", function(){
-    if (!isLocalHost) showMaintenanceOnMain(true);
+    showMaintenanceOnMain(true);
   });
   window.addEventListener("online", function(){
-    if (!isLocalHost) liveHealthWatchdog();
+    liveHealthWatchdog();
   });
   document.addEventListener("visibilitychange", function(){
-    if (!document.hidden && !isLocalHost) liveHealthWatchdog();
+    if (!document.hidden) liveHealthWatchdog();
   });
   window.addEventListener("focus", function(){
-    if (!isLocalHost) liveHealthWatchdog();
+    liveHealthWatchdog();
   });
 
   var CLIENT_ID_KEY = "quizora-client-id";

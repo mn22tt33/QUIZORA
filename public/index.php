@@ -144,10 +144,16 @@ if (str_starts_with($uri, '/api/')) {
     if ($uri === '/api/health') {
         header('Content-Type: application/json; charset=utf-8');
         header('Cache-Control: no-store, max-age=0');
+        $backendSocket = @fsockopen('127.0.0.1', 8700, $backendErrno, $backendErrstr, 0.2);
+        $backendReady = is_resource($backendSocket);
+        if ($backendReady) {
+            fclose($backendSocket);
+        }
+        $enabled = (bool)($statusData['enabled'] ?? true);
         echo json_encode([
-            'ok' => true,
-            'ready' => true,
-            'maintenance' => false,
+            'ok' => $backendReady,
+            'ready' => $backendReady,
+            'maintenance' => !$enabled || !$backendReady,
             'version' => $appVersion
         ], JSON_UNESCAPED_UNICODE);
         exit;
