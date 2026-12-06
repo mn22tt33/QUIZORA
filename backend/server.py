@@ -61,7 +61,7 @@ _ORIG_STDOUT = sys.stdout
 
 PORT_BASE = int(os.environ.get("PORT", "8700"))
 _server_port = PORT_BASE
-VERSION = "2.4.23"
+VERSION = "2.4.24"
 MAX_ACCOUNTS = 5000
 MAX_LOG_LINES = 800
 STATUS_LOG_LINES = 120
@@ -532,7 +532,7 @@ def _get_success_solve(phone, user_record=None):
             "last_successful_solve_detail": persistent.get("last_successful_solve_detail") or "",
             "last_successful_solve_code": persistent.get("last_successful_solve_code") or "",
         }
-    if isinstance(user_record, dict):
+    if isinstance(user_record, dict) and user_record.get("last_solve_was_free_trial", True):
         legacy_at = user_record.get("last_successful_solve_at")
         if isinstance(legacy_at, (int, float)):
             return {
@@ -1452,6 +1452,7 @@ def _record_user_successful_solve(acct, completed_at):
 
                 if is_sub_active and rem_solves > 0:
                     # خصم حل واحد من رصيد الباقة
+                    u["last_solve_was_free_trial"] = False
                     new_rem = rem_solves - 1
                     u["subscription_used"] = int(u.get("subscription_used", 0)) + 1
                     u["subscription_remaining"] = new_rem
@@ -1465,6 +1466,7 @@ def _record_user_successful_solve(acct, completed_at):
                     # ملاحظة هامة: لا نسجل في success_quota لكي تبقى التجربة المجانية محفوظة ولا تُحظر الباقة بعد حل واحد
                 else:
                     # المستخدم يستخدم المرة المجانية (التجربة المجانية كل 24 ساعة)
+                    u["last_solve_was_free_trial"] = True
                     _save_success_quota(digits, completed_at, acct)
                     _ORIG_STDOUT.write(f"[solve-quota] تم تسجيل استهلاك المرة المجانية للمستخدم {digits}. بدء عداد الـ 24 ساعة.\n")
 
@@ -3271,12 +3273,21 @@ def make_handler():
             user_name = user_record.get("name") or user_phone
 
             if action == "reset_quota":
-                _clear_success_quota(user_phone)
-                user_record["last_successful_solve_at"] = None
-                user_record["last_successful_solve_iso"] = None
-                user_record["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-                users[found_key] = user_record
-                _save_auth_users(users)
+                with _auth_users_lock:
+                    users = _load_auth_users()
+                    for cand_p in (user_phone, user_record.get("phone"), user_record.get("id")):
+                        if cand_p:
+                            _clear_success_quota(cand_p)
+                    rec = users.get(found_key, user_record)
+                    rec["last_successful_solve_at"] = None
+                    rec["last_successful_solve_iso"] = None
+                    rec["last_successful_solve_mode"] = ""
+                    rec["last_successful_solve_detail"] = ""
+                    rec["last_successful_solve_code"] = ""
+                    rec["last_solve_was_free_trial"] = False
+                    rec["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+                    users[found_key] = rec
+                    _save_auth_users(users)
                 self._json(200, {
                     "ok": True,
                     "message": f"تمت إعادة تعيين محاولة الحل للمستخدم ({user_name} - {user_phone}) بنجاح. يمكنه الحل الآن فوراً."

@@ -247,7 +247,7 @@
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.addEventListener("message", function(event){
       if (event.data && event.data.type === "SW_UPDATED") {
-        var swVer = event.data.version || "2.4.23";
+        var swVer = event.data.version || "2.4.24";
         if (!sessionStorage.getItem("sw_reloaded_flag_" + swVer)) {
           sessionStorage.setItem("sw_reloaded_flag_" + swVer, "1");
           window.location.reload(true);
@@ -255,7 +255,7 @@
       }
     });
     window.addEventListener("load", function(){
-      navigator.serviceWorker.register("/sw.js?v=2.4.23", {
+      navigator.serviceWorker.register("/sw.js?v=2.4.24", {
         updateViaCache: "none"
       }).then(function(registration){
         return registration.update();
@@ -2155,7 +2155,7 @@
     <img class="brand-logo" src="/assets/quizora-logo.png" alt="شعار QUIZORA الجديد">
     <div class="brand-copy">
       <h1>QUIZORA</h1>
-      <span class="brand-version" aria-label="الإصدار 2.4.23">v2.4.23</span>
+      <span class="brand-version" aria-label="الإصدار 2.4.24">v2.4.24</span>
     </div>
   </div>
   <div id="headerQuotaBadge" class="header-quota-badge">
@@ -2502,7 +2502,7 @@
       <span>التحديثات والروابط الجديدة تُنشر في الجروب مباشرة أولاً بأول</span>
     </div>
     
-    <div class="server-offline-version">QUIZORA • v2.4.23</div>
+    <div class="server-offline-version">QUIZORA • v2.4.24</div>
   </main>
 </div>
 
@@ -3557,8 +3557,7 @@
         if (res.ok) {
           return res.json().then(function(data) {
             if (data && data.ok && data.user) {
-              var hasSub = hasActiveSubscription() || Boolean(data.user.has_subscription);
-              var cachedQuota = restoreQuotaCache();
+              var hasSub = Boolean(data.user.has_subscription);
               var remainingSeconds = Number(data.user.remaining_seconds) || 0;
               var canSolve = data.user.can_solve !== false;
               if (hasSub) {
@@ -3573,14 +3572,10 @@
                     }
                   }));
                 } catch(e){}
-              } else if (
-                cachedQuota &&
-                cachedQuota.can_solve === false &&
-                (Number(cachedQuota.remaining_seconds) || 0) > 0 &&
-                canSolve
-              ) {
-                remainingSeconds = cachedQuota.remaining_seconds;
-                canSolve = false;
+              } else {
+                try {
+                  localStorage.removeItem("quizora_subscription_cache");
+                } catch(e){}
               }
               state.userQuota = {
                 can_solve: hasSub ? true : canSolve,
@@ -3750,8 +3745,9 @@
     });
   }
 
-  var APP_VERSION = "2.4.23";
+  var APP_VERSION = "2.4.24";
   var watchdogFailCount = 0;
+  var watchdogQuotaTicks = 0;
   function liveHealthWatchdog(){
     if (navigator.onLine === false) {
       showMaintenanceOnMain(true);
@@ -3774,9 +3770,10 @@
           return;
         }
         showMaintenanceOnMain(false);
-        if (state.userQuota && state.userQuota.unavailable) {
-          var u = getStoredUser();
-          if (u && u.phone) checkUserStatusOnline(u.phone);
+        watchdogQuotaTicks++;
+        var u = getStoredUser();
+        if (u && u.phone && state.userQuota && (state.userQuota.unavailable || (!state.userQuota.can_solve && watchdogQuotaTicks % 3 === 0))) {
+          checkUserStatusOnline(u.phone);
         }
         if (payload.version && payload.version !== APP_VERSION) {
           var lastReloadedVersion = sessionStorage.getItem("quizora_reloaded_ver");

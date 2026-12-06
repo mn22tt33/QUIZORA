@@ -959,6 +959,75 @@ class CompletionReportingTests(unittest.TestCase):
         self.assertIn("اكتمل", message)
         solver._solve_chapter.assert_not_called()
 
+    def test_spx_does_not_claim_success_when_locked_items_remain_unsolved(self):
+        partial = {"data": {"units": [{"id": 1, "items": [
+            {"id": 11, "item_type": "chapter", "is_unlocked": False, "is_completed": True},
+            {"id": 12, "item_type": "chapter", "is_unlocked": False, "is_completed": False},
+        ]}]}}
+        solver = self._spx_solver(partial["data"]["units"][0]["items"][0])
+        solver._ok = lambda response: (partial, 200)
+
+        with patch.object(spx_solver.time, "sleep"):
+            ok, message = solver.run("local", "local")
+
+        self.assertFalse(ok)
+        self.assertIn("1/2", message)
+
+    def test_spx_waits_for_next_unit_unlock_propagation_and_finishes_all_items(self):
+        step1 = {"data": {"units": [{"id": 1, "items": [
+            {"id": 11, "item_type": "chapter", "is_unlocked": True, "is_completed": False},
+            {"id": 12, "item_type": "chapter", "is_unlocked": False, "is_completed": False},
+        ]}]}}
+        # SPX تأخرت لحظياً في فتح البند 12 بعد إتمام 11
+        delayed = {"data": {"units": [{"id": 1, "items": [
+            {"id": 11, "item_type": "chapter", "is_unlocked": False, "is_completed": True},
+            {"id": 12, "item_type": "chapter", "is_unlocked": False, "is_completed": False},
+        ]}]}}
+        unlocked = {"data": {"units": [{"id": 1, "items": [
+            {"id": 11, "item_type": "chapter", "is_unlocked": False, "is_completed": True},
+            {"id": 12, "item_type": "chapter", "is_unlocked": True, "is_completed": False},
+        ]}]}}
+        done_all = {"data": {"units": [{"id": 1, "items": [
+            {"id": 11, "item_type": "chapter", "is_unlocked": False, "is_completed": True},
+            {"id": 12, "item_type": "chapter", "is_unlocked": False, "is_completed": True},
+        ]}]}}
+        solver = self._spx_solver(step1["data"]["units"][0]["items"][0])
+        responses = iter([step1, delayed, unlocked, done_all])
+        solver._ok = lambda response: (next(responses), 200)
+        solver._solve_chapter = Mock(return_value=True)
+
+        with patch.object(spx_solver.time, "sleep"):
+            ok, message = solver.run("local", "local")
+
+        self.assertTrue(ok)
+        self.assertIn("اكتمل", message)
+        self.assertEqual(solver._solve_chapter.call_count, 2)
+
+    def test_paid_subscription_solve_does_not_lock_daily_free_trial(self):
+        acct = {"mode": "spx", "detail": "الثقافة المالية", "code": "471202366", "_owner_phone": "01012345678"}
+        users = {
+            "01012345678": {
+                "id": "u_01012345678",
+                "phone": "01012345678",
+                "name": "طالب",
+                "subscription_active": True,
+                "subscription_status": "active",
+                "subscription_remaining": 1,
+                "subscription_used": 0,
+            }
+        }
+        saved_users = {}
+        with patch.object(server, "_load_auth_users", return_value=users), \
+             patch.object(server, "_save_auth_users", side_effect=lambda u: saved_users.update(u)), \
+             patch.object(server, "_save_success_quota") as mock_save_quota, \
+             patch.object(server, "_load_success_quota", return_value={}):
+            server._record_user_successful_solve(acct, 1700000000.0)
+            mock_save_quota.assert_not_called()
+            self.assertFalse(saved_users["01012345678"].get("subscription_active"))
+            self.assertEqual(saved_users["01012345678"].get("subscription_remaining"), 0)
+            # بعد انتهاء الباقة، لا يجب حظر المحاولة اليومية بسبب حل تم عبر الباقة
+            self.assertIsNone(server._get_success_solve("01012345678", saved_users["01012345678"]))
+
 
     def test_qureo_stored_key_maps_lecture_steps_for_javascript(self):
         solver = qureo_solver.QureoSolver.__new__(qureo_solver.QureoSolver)

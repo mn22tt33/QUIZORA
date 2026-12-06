@@ -667,7 +667,7 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">Q</div>
-        <div><p class="brand-name">QUIZORA</p><p class="brand-subtitle">لوحة إدارة التشغيل • v2.4.23</p></div>
+        <div><p class="brand-name">QUIZORA</p><p class="brand-subtitle">لوحة إدارة التشغيل • v2.4.24</p></div>
       </div>
       <div class="topbar-actions"></div>
     </header>
@@ -1517,12 +1517,21 @@
             : "🎁 <span style='color:#FBBF24;'>محاولات غير محدودة (هدية عامة لجميع المستخدمين)</span>";
         }
         if (resetBtn) resetBtn.style.display = "none";
-      } else if (user.can_solve) {
+      } else if (user.can_solve && !user.free_trial_used) {
         if (quotaEl) {
           quotaEl.textContent = "🟢 متاح له الحل الآن";
           quotaEl.style.color = "#10B981";
         }
         if (resetBtn) resetBtn.style.display = "none";
+      } else if (user.can_solve && user.free_trial_used) {
+        var fh2 = Math.floor((user.free_trial_remaining_seconds || 0) / 3600);
+        var fm2 = Math.floor(((user.free_trial_remaining_seconds || 0) % 3600) / 60);
+        var fRem = (fh2 > 0 ? (fh2 + " س و ") : "") + fm2 + " د";
+        if (quotaEl) {
+          quotaEl.textContent = "🟢 متاح بالباقة (المحاولة اليومية متبقٍ لها: " + fRem + ")";
+          quotaEl.style.color = "#10B981";
+        }
+        if (resetBtn) resetBtn.style.display = "block";
       } else {
         var h = Math.floor((user.remaining_seconds || 0) / 3600);
         var m = Math.floor(((user.remaining_seconds || 0) % 3600) / 60);

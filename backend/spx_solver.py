@@ -558,6 +558,7 @@ class Solver:
                 return False, f"لا تملك صلاحية على مادة «{self.subject_name}»."
 
             item_attempts = {}
+            propagation_waits = 0
 
             while not self.is_stopped():
                 r = self.context.request.get(
@@ -596,8 +597,7 @@ class Solver:
                         k for k, att in item_attempts.items()
                         if att >= MAX_ITEM_ATTEMPTS
                     ]
-                    # إذا كانت البنود مكتملة أو تم حل بنود بنجاح ولا يوجد أي بند متعثر: المنهج مكتمل 100%
-                    if (total > 0 and done >= total) or (len(failed_items) == 0 and not pending):
+                    if total > 0 and done >= total:
                         self.log("تم التحقق من اكتمال كافة بنود المادة بنجاح.", "success")
                         if self.on_progress:
                             try:
@@ -617,6 +617,17 @@ class Solver:
                         if retries <= 3:
                             time.sleep(1)
                             continue
+                        return False, "لم تُرجع المنصة أي بنود لهذه المادة."
+
+                    if total > 0 and done < total and len(failed_items) == 0 and propagation_waits < 4:
+                        # قد تتأخر المنصة لحظياً في فتح الوحدة/البند التالي بعد إتمام آخر بند — ننتظر التحديث قبل الإنهاء
+                        propagation_waits += 1
+                        self.log(
+                            f"بانتظار فتح بقية البنود على المنصة ({done}/{total}) — فحص {propagation_waits}/4...",
+                            "info",
+                        )
+                        time.sleep(1.5)
+                        continue
 
                     incomplete = max(total - done, 0)
                     failed_count = len(failed_items)
@@ -630,6 +641,7 @@ class Solver:
                         "راجع سجل البنود المتعذرة ثم أعد المحاولة."
                     )
 
+                propagation_waits = 0
                 # نحل كل البنود المفتوحة دفعة واحدة قبل إعادة طلب المنهج (أقل طلبات وأسرع)
                 for uid, it in pending:
                     if self.is_stopped():
@@ -651,6 +663,7 @@ class Solver:
                             ok = self._solve_test(iid)
                         else:
                             ok = False
+                            item_attempts[item_key] = MAX_ITEM_ATTEMPTS
                             self.log(f"نوع بند غير مدعوم: {itype} — تجاوز.", "warning")
                     except Exception as e:
                         if self.is_stopped():
@@ -667,6 +680,12 @@ class Solver:
 
                     if ok:
                         self.solved += 1
+                        done = min(total, done + 1)
+                        if self.on_progress:
+                            try:
+                                self.on_progress(done, total, title)
+                            except Exception:
+                                pass
                     elif item_attempt < MAX_ITEM_ATTEMPTS:
                         self.log(
                             f"إعادة المحاولة للبند {itype} #{iid} "
