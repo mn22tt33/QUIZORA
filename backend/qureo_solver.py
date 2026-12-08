@@ -1427,11 +1427,24 @@ class QureoSolver:
                     lid_s = str(lid)
                     seq_prefix = lid_s[:-1] if len(lid_s) >= 2 else ""
                     cand_keys = []
-                    if seq_prefix:
-                        seq_k = f"{seq_prefix}{lq_step_idx:02d}"
-                        cand_keys.append(seq_k)
                     if matched_bank_key and matched_bank_key not in cand_keys:
                         cand_keys.append(matched_bank_key)
+                    if seq_prefix:
+                        seq_k = f"{seq_prefix}{lq_step_idx:02d}"
+                        if seq_k not in cand_keys:
+                            cand_keys.append(seq_k)
+                    # إضافة مفاتيح البنك التي تبدأ برقم المحاضرة الكامل (مهم لمسار JavaScript 900xx مثل 9002602012)
+                    lid_prefix_keys = sorted(
+                        str(k)
+                        for k in key.keys()
+                        if isinstance(k, str)
+                        and not k.startswith("_")
+                        and k.startswith(lid_s)
+                        and len(k) > len(lid_s)
+                    )
+                    for lpk in lid_prefix_keys:
+                        if lpk not in cand_keys:
+                            cand_keys.append(lpk)
                     if seq_prefix:
                         for q_i in range(1, 20):
                             qk = f"{seq_prefix}{q_i:02d}"
@@ -1476,7 +1489,11 @@ class QureoSolver:
                     elif best_pair is not None and best_score > 0:
                         stored = best_pair
                         matched_bank_key = best_k
-                    elif fallback_pair is not None:
+                    elif fallback_pair is not None and (
+                        chapter_number >= 500000
+                        or matched_bank_key
+                        or not any(isinstance(c, dict) and (c.get("model_answer") or c.get("code")) for c in body_codes)
+                    ):
                         # إذا لم تظهر علامات مقتبسة متناقضة في أي مرشح، نعتمد الترتيب التسلسلي غير المتناقض
                         stored = fallback_pair
                         matched_bank_key = fallback_k

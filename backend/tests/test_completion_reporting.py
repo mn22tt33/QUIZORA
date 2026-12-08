@@ -1760,6 +1760,66 @@ class CompletionReportingTests(unittest.TestCase):
             [{"name": "fitbBlock1", "code": '"Hello JS"'}],
         )
 
+    def test_qureo_js_chapters_26_and_36_solve_and_replace_incomplete_answers(self):
+        solver = qureo_solver.QureoSolver.__new__(qureo_solver.QureoSolver)
+        solver._course_code = "javascript"
+        solver.answers = {
+            "90026": {
+                "9002602012": ["code", "let tempList = [36.2, 36.5, 36.3, 36.8, 36.4, 36.9, 37.0];"],
+                "9002603015": ["code", "let tempList = [36.0, 36.5];\nconsole.log(tempList.length);"],
+                "9002603021": ["code", "let tempList = [36.0, 36.5];\nlet sum = 0;"],
+            },
+            "90036": {
+                "9003601008": ["code", '<h1>Sports Festival Program</h1>\n<img src="sports.png">'],
+                "9003601016": ["code", '<p>My favorite fruit is <span class="apple">Apple</span></p>'],
+            },
+        }
+        solver.answer_file = "unused.json"
+        solver._bank_lock = threading.Lock()
+        submitted = {}
+
+        def fake_req(method, path, payload=None):
+            if method == "PUT" and "/lecture-talks/" in str(path):
+                submitted[path] = payload
+            return SimpleNamespace(status=200)
+
+        solver._req = fake_req
+        solver.api_get_json = Mock(return_value=None)
+
+        # 1) 90026030 مع existing_ans ناقص (default_code فقط) -> يستبدله بالكود الصحيح
+        talks_26 = [
+            {
+                "id": 99926031,
+                "type": "try",
+                "value": {"try": {"lang": "javascript", "answer": "let tempList = [36.0, 36.5];"}},
+                "body": {
+                    "serif": "اكتب البرنامج كما يلي: console.log(tempList.length);",
+                    "codes": [{"default_code": "let tempList = [36.0, 36.5];"}],
+                },
+            }
+        ]
+        self.assertEqual(solver._solve_lecture_talks(90026030, 90026, talks=talks_26), 1)
+        self.assertIn(
+            "console.log(tempList.length);",
+            submitted["/api/study/students/lecture-talks/99926031"]["value"]["try"]["answer"],
+        )
+
+        # 2) 90036010 (HTML) -> يختار 9003601008 ويرسله بلغة html
+        talks_36 = [
+            {
+                "id": 99936011,
+                "type": "try",
+                "body": {
+                    "serif": "استخدم وسم h1 لعرض Sports Festival Program ووسم img لعرض sports.png",
+                    "codes": [{}],
+                },
+            }
+        ]
+        self.assertEqual(solver._solve_lecture_talks(90036010, 90036, talks=talks_36), 1)
+        pl_36 = submitted["/api/study/students/lecture-talks/99936011"]["value"]["try"]
+        self.assertEqual(pl_36["lang"], "html")
+        self.assertIn("Sports Festival Program", pl_36["answer"])
+
 
 if __name__ == "__main__":
     unittest.main()
