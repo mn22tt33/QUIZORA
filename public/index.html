@@ -2417,9 +2417,10 @@ gtag("consent","default",{"ad_storage":"denied","ad_user_data":"denied","ad_pers
             <span class="track-copy"><b>حكومي</b><small class="track-coverage">(التعليم الفني والأزهري)</small></span>
             <span class="selection-check" aria-hidden="true">✓</span>
           </button>
-          <button type="button" class="track-card is-disabled" data-track="languages" disabled aria-disabled="true" title="قسم اللغات مغلق حالياً" style="cursor:not-allowed;opacity:0.55;filter:grayscale(0.6);">
+          <button type="button" class="track-card" data-track="languages" aria-pressed="false">
             <span class="track-symbol track-symbol-alt" aria-hidden="true">EN</span>
-            <span class="track-copy"><b>لغات</b><small style="color:#ef4444;font-weight:700;">مغلق مؤقتاً</small></span>
+            <span class="track-copy"><b>لغات</b><small class="track-coverage">(مدارس اللغات والتجريبي)</small></span>
+            <span class="selection-check" aria-hidden="true">✓</span>
           </button>
         </div>
       </section>
@@ -4163,22 +4164,10 @@ gtag("consent","default",{"ad_storage":"denied","ad_user_data":"denied","ad_pers
   }
 
   function renderStep1(){
-    if (state.track === "languages") {
-      state.track = "general";
-      state.lang = "ar";
-      state.subject = "7";
-    }
     $$(".track-card").forEach(function(card){
       var t = card.getAttribute("data-track");
-      if (t === "languages") {
-        card.disabled = true;
-        card.classList.add("is-disabled");
-        card.setAttribute("aria-disabled", "true");
-        card.classList.remove("selected");
-        card.setAttribute("aria-pressed", "false");
-        return;
-      }
       card.disabled = false;
+      card.classList.remove("is-disabled");
       card.removeAttribute("aria-disabled");
       var selected = (t === (state.track || "general"));
       card.classList.toggle("selected", selected);
@@ -5037,7 +5026,7 @@ gtag("consent","default",{"ad_storage":"denied","ad_user_data":"denied","ad_pers
   /* ===== Events ===== */
   document.addEventListener("click", function(e){
     var trackCard = e.target.closest(".track-card");
-    if (trackCard && !trackCard.disabled && trackCard.getAttribute("data-track") !== "languages"){
+    if (trackCard && !trackCard.disabled){
       var selectedTrack = trackCard.getAttribute("data-track");
       if (state.track !== selectedTrack) invalidateResults();
       state.track = selectedTrack;
