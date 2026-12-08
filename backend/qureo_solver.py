@@ -1254,7 +1254,7 @@ class QureoSolver:
                 stored_entry = key.get(talk_id) or key.get(tid_str)
                 if stored_entry is not None:
                     matched_bank_key = tid_str
-            if not stored_entry and chapter_number < 500000:
+            if not stored_entry:
                 for k, v in key.items():
                     k_str = str(k)
                     if (
@@ -1324,7 +1324,7 @@ class QureoSolver:
                 # أ) فحص بنك الإجابات المخزن أولاً (إجابات المستخدم المعتمدة)
                 stored = stored_entry
                 stored_choice_key = matched_bank_key or tid_str
-                if chapter_number >= 500000 and str(lid)[:-1].isdigit():
+                if str(lid)[:-1].isdigit():
                     seq_k = f"{str(lid)[:-1]}{lq_step_idx:02d}"
                     if seq_k not in test_ids and seq_k not in synthetic_keys:
                         cand_seq = key.get(seq_k)
@@ -1421,9 +1421,9 @@ class QureoSolver:
                     stored = None
                     matched_bank_key = None
 
-                # في مسار Python: المفاتيح المتسلسلة للدرس (lq_key مثل 5110010402) + مطابقة المتغيرات والأرقام والنصوص
+                # المطابقة التسلسلية والدلالية للدرس (Python و JavaScript العام وباقي اللغات)
                 # حتى لا يُكتب كود سؤال مكان سؤال آخر أبداً ولو تغير ترتيب خطوة في الدرس!
-                if chapter_number >= 500000:
+                if True:
                     lid_s = str(lid)
                     seq_prefix = lid_s[:-1] if len(lid_s) >= 2 else ""
                     cand_keys = []
@@ -1587,6 +1587,42 @@ class QureoSolver:
                 default_lang = "python" if "python" in str(getattr(self, "_course_code", "") or "").lower() or chapter_number >= 500000 else "javascript"
 
                 if phs:
+                    # محاولة استخراج قيم الفراغات بدقة من قالب الكود (مثل console.log(@@fitbBlock1@@);)
+                    extracted_ph_map = {}
+                    if code_val:
+                        tpl_cand = ""
+                        for bc in body_codes:
+                            if isinstance(bc, dict):
+                                for tf in ("default_code", "initial_code", "preset_code", "code", "starter_code", "template"):
+                                    tv = bc.get(tf)
+                                    if isinstance(tv, str) and "@@" in tv:
+                                        tpl_cand = tv
+                                        break
+                            if tpl_cand:
+                                break
+                        if tpl_cand and "@@" in tpl_cand:
+                            pattern_parts = []
+                            last_pos = 0
+                            ph_tokens = list(re.finditer(r"@@([A-Za-z0-9_]+)@@", tpl_cand))
+                            if ph_tokens:
+                                for tm in ph_tokens:
+                                    literal_seg = re.escape(tpl_cand[last_pos:tm.start()])
+                                    literal_seg = re.sub(r"(?:\\ )+", r"\\s*", literal_seg)
+                                    pattern_parts.append(literal_seg)
+                                    pname = tm.group(1)
+                                    pattern_parts.append(f"(?P<{pname}>.+?)")
+                                    last_pos = tm.end()
+                                tail_seg = re.escape(tpl_cand[last_pos:])
+                                tail_seg = re.sub(r"(?:\\ )+", r"\\s*", tail_seg)
+                                pattern_parts.append(tail_seg)
+                                full_pat = "^\\s*" + "".join(pattern_parts) + "\\s*$"
+                                try:
+                                    mm = re.match(full_pat, str(code_val).strip(), re.DOTALL)
+                                    if mm:
+                                        extracted_ph_map = {k: v.strip() for k, v in mm.groupdict().items() if v and v.strip()}
+                                except re.error:
+                                    pass
+
                     answers = []
                     stored_pa_list = stored_ans.get("answers") if (stored_ans and isinstance(stored_ans.get("answers"), list)) else []
                     for p_idx, p in enumerate(phs):
@@ -1601,6 +1637,8 @@ class QureoSolver:
                                     break
                             if not p_code and p_idx < len(stored_pa_list) and isinstance(stored_pa_list[p_idx], dict):
                                 p_code = stored_pa_list[p_idx].get("code") or ""
+                        if not p_code and p_name in extracted_ph_map:
+                            p_code = extracted_ph_map[p_name]
                         if not p_code and code_val:
                             if "\n" in str(code_val):
                                 lines = [line.strip() for line in str(code_val).split("\n") if line.strip()]
@@ -1633,7 +1671,8 @@ class QureoSolver:
                                 solved_count += 1
                                 continue
                         payload = {"value": {"try_partial": {"lang": lang_str, "answers": answers}}}
-                        r = _submit_with_reset_retry(talk_id, [payload], had_existing=bool(existing_ans))
+                        payload_nolang = {"value": {"try_partial": {"answers": answers}}}
+                        r = _submit_with_reset_retry(talk_id, [payload, payload_nolang], had_existing=bool(existing_ans))
                         if getattr(r, "status", 0) in (200, 201, 204):
                             solved_count += 1
                             print(f"   🧩 [تحدي فراغات الشرح] المحاضرة {lid} - تم إرسال try_partial للفقرة {talk_id}", flush=True)

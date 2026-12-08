@@ -13,7 +13,7 @@ error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED & ~E_NOTICE & ~E_WARN
 $uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $rootDir = dirname(__DIR__);
-$appVersion = '2.4.24';
+$appVersion = '2.4.25';
 $localRunDir = $rootDir . '/.local-run';
 
 if (!is_dir($localRunDir)) {
@@ -47,6 +47,8 @@ if ($uri !== '/' && is_file($publicFile)) {
         'css'  => 'text/css; charset=utf-8',
         'js'   => 'application/javascript; charset=utf-8',
         'json' => 'application/json; charset=utf-8',
+        'xml'  => 'application/xml; charset=utf-8',
+        'txt'  => 'text/plain; charset=utf-8',
         'png'  => 'image/png',
         'jpg'  => 'image/jpeg',
         'jpeg' => 'image/jpeg',

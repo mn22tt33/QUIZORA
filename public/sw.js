@@ -1,13 +1,15 @@
 /* Service Worker — يخلي الأداة قابلة للتثبيت كتطبيق ويشتغل كغلاف سريع.
    البيانات الحساسة وطلبات /api لا تُخزَّن أبدًا. */
-const CACHE = "quizora-shell-v141";
+const CACHE = "quizora-shell-v143";
 const ASSETS = [
   "/manifest.json",
+  "/favicon.ico",
+  "/assets/favicon-16.png",
   "/assets/favicon-32.png",
   "/assets/icon-192.png",
   "/assets/icon-512.png",
   "/assets/icon-maskable-512.png",
-  "/assets/quizora-logo.png",
+  "/assets/quizora-logo-256.png",
   "/assets/three.min.js",
   "/assets/qureo_top.png",
   "/assets/spx_mascot.png",
@@ -30,7 +32,7 @@ self.addEventListener("activate", event => {
     // إخطار كل النوافذ المفتوحة بإعادة التحميل لاستخدام أحدث إصدار فوراً
     const clients = await self.clients.matchAll({ type: "window" });
     for (const client of clients) {
-      client.postMessage({ type: "SW_UPDATED", version: "2.4.24" });
+      client.postMessage({ type: "SW_UPDATED", version: "2.4.25" });
     }
   })());
 });

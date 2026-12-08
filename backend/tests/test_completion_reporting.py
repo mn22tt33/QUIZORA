@@ -1626,5 +1626,140 @@ class CompletionReportingTests(unittest.TestCase):
             [{"name": "fitbBlock1", "code": "height > 132"}],
         )
 
+    def test_tofaas_solver_forward_reverse_concept_and_raw_text(self):
+        try:
+            import tofaas_solver
+        except ImportError:
+            from backend import tofaas_solver
+
+        # 1) Forward JS sandbox execution
+        r1 = tofaas_solver.solve_tofaas_question(
+            question="ما هو الناتج الصحيح؟",
+            code="let a = 4;\nlet b = 6;\nconsole.log(a * 2 + b);",
+            choices=["10", "12", "14", "20"],
+        )
+        self.assertTrue(r1["ok"])
+        self.assertEqual(r1["choice_number"], 3)
+        self.assertEqual(r1["answer_text"], "14")
+
+        # 2) Reverse JS choice evaluation (picking valid JS code among choices)
+        r2 = tofaas_solver.solve_tofaas_question(
+            question="أي كود يطبع Hello بدون أخطاء؟",
+            code="",
+            choices=[
+                "print('Hello')",
+                "console.log('Hello');",
+                "echo 'Hello';",
+                "console.write(Hello)",
+            ],
+        )
+        self.assertTrue(r2["ok"])
+        self.assertEqual(r2["choice_number"], 2)
+
+        # 3) Concept rules
+        r3 = tofaas_solver.solve_tofaas_question(
+            question="أي معامل يُستخدم للمقارنة الصارمة (القيمة والنوع معاً) في JavaScript؟",
+            code="",
+            choices=["=", "==", "===", "!="],
+        )
+        self.assertTrue(r3["ok"])
+        self.assertEqual(r3["choice_number"], 3)
+
+        # 4) Raw pasted text (mobile workflow)
+        raw = (
+            "ما ناتج تنفيذ الحلقة التكرارية التالية؟\n"
+            "let sum = 0;\n"
+            "for (let i = 1; i <= 3; i++) {\n"
+            "  sum += i;\n"
+            "}\n"
+            "console.log(sum);\n"
+            "1. 3\n"
+            "2. 5\n"
+            "3. 6\n"
+            "4. 7\n"
+        )
+        r4 = tofaas_solver.solve_tofaas_question(raw_text=raw)
+        self.assertTrue(r4["ok"])
+        self.assertEqual(r4["choice_number"], 3)
+        self.assertEqual(r4["answer_text"], "6")
+
+        # 5) Multi-line TOFAAS expected output matching (like video example)
+        r5 = tofaas_solver.solve_tofaas_question(
+            question="حدد البرنامج الذي يقوم بإخراج ما يلي:\n120 ين\nتم تطبيق الخصم\n90 ين",
+            code="",
+            choices=[
+                'let breadPrice = "120 ين";\nconsole.log(breadPrice);\nbreadPrice = "90 ين";\nconsole.log(breadPrice);\nconsole.log("تم تطبيق الخصم");\nconsole.log(breadPrice);',
+                'console.log(breadPrice);\nlet breadPrice = "120 ين";\nbreadPrice = "90 ين";\nconsole.log("تم تطبيق الخصم");\nconsole.log(breadPrice);',
+                'let breadPrice = "120 ين";\nconsole.log(breadPrice);\nconsole.log("تم تطبيق الخصم");\nbreadPrice = "90 ين";\nconsole.log(breadPrice);',
+                'breadPrice = "90 ين";\nconsole.log(breadPrice);\nconsole.log("تم تطبيق الخصم");\nlet breadPrice = "120 ين";\nconsole.log(breadPrice);',
+            ],
+        )
+        self.assertTrue(r5["ok"])
+        self.assertEqual(r5["choice_number"], 3)
+
+    def test_tofaas_proxy_allowlist_and_html_injection(self):
+        try:
+            import tofaas_proxy
+        except ImportError:
+            from backend import tofaas_proxy
+
+        self.assertTrue(tofaas_proxy.is_allowed_host("egy.programming-testing.com"))
+        self.assertTrue(tofaas_proxy.is_allowed_host("egy-learning.programming-sc.com"))
+        self.assertFalse(tofaas_proxy.is_allowed_host("evil.example.com"))
+
+        sample_html = (
+            '<html><head><meta http-equiv="Content-Security-Policy" content="default-src *"></head>'
+            '<body><a href="/exam/1">Start</a><script src="https://egy.programming-testing.com/app.js"></script></body></html>'
+        )
+        rewritten = tofaas_proxy._rewrite_html(sample_html, "egy.programming-testing.com")
+        self.assertIn('href="/tofaas-proxy/egy.programming-testing.com/exam/1"', rewritten)
+        self.assertIn('src="/tofaas-proxy/egy.programming-testing.com/app.js"', rewritten)
+        self.assertIn('<script src="/tofaas-card.js"></script></body>', rewritten)
+        self.assertNotIn("Content-Security-Policy", rewritten)
+
+    def test_qureo_general_js_extracts_placeholder_from_template_and_seq_key(self):
+        solver = qureo_solver.QureoSolver.__new__(qureo_solver.QureoSolver)
+        solver._course_code = "javascript"
+        solver.answers = {
+            "30001": {
+                "300010101": ["description", 'console.log("Hello JS");'],
+            }
+        }
+        solver.answer_file = "unused.json"
+        solver._bank_lock = threading.Lock()
+        submitted = {}
+
+        def fake_req(method, path, payload=None):
+            if method == "PUT" and "/lecture-talks/" in str(path):
+                submitted[path] = payload
+                return SimpleNamespace(status=200)
+            return SimpleNamespace(status=200)
+
+        solver._req = fake_req
+        solver.api_get_json = Mock(return_value=None)
+
+        talks = [
+            {
+                "id": 999888,
+                "type": "try",
+                "body": {
+                    "serif": 'اطبع "Hello JS"',
+                    "codes": [
+                        {
+                            "default_code": "console.log(@@fitbBlock1@@);",
+                            "placeholders": [{"name": "fitbBlock1"}],
+                        }
+                    ],
+                },
+            }
+        ]
+        cnt = solver._solve_lecture_talks(30001010, 30001, talks=talks)
+        self.assertEqual(cnt, 1)
+        self.assertEqual(
+            submitted["/api/study/students/lecture-talks/999888"]["value"]["try_partial"]["answers"],
+            [{"name": "fitbBlock1", "code": '"Hello JS"'}],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -61,7 +61,7 @@ _ORIG_STDOUT = sys.stdout
 
 PORT_BASE = int(os.environ.get("PORT", "8700"))
 _server_port = PORT_BASE
-VERSION = "2.4.24"
+VERSION = "2.4.25"
 MAX_ACCOUNTS = 5000
 MAX_LOG_LINES = 800
 STATUS_LOG_LINES = 120
@@ -596,6 +596,15 @@ STATIC_ROUTES = {
     "/admin.html": ("backend/admin.html", "text/html; charset=utf-8"),
     "/maintenance": ("public/maintenance.html", "text/html; charset=utf-8"),
     "/maintenance.html": ("public/maintenance.html", "text/html; charset=utf-8"),
+    "/privacy.html": ("public/privacy.html", "text/html; charset=utf-8"),
+    "/terms.html": ("public/terms.html", "text/html; charset=utf-8"),
+    "/tofaas": ("public/tofaas.html", "text/html; charset=utf-8"),
+    "/tofaas.html": ("public/tofaas.html", "text/html; charset=utf-8"),
+    "/tofaas-card.js": ("public/tofaas-card.js", "application/javascript; charset=utf-8"),
+    "/ads.txt": ("public/ads.txt", "text/plain; charset=utf-8"),
+    "/robots.txt": ("public/robots.txt", "text/plain; charset=utf-8"),
+    "/sitemap.xml": ("public/sitemap.xml", "application/xml; charset=utf-8"),
+    "/favicon.ico": ("public/favicon.ico", "image/x-icon"),
     "/site_status.json": ("public/site_status.json", "application/json; charset=utf-8"),
     "/manifest.json": ("public/manifest.json", "application/manifest+json; charset=utf-8"),
     "/sw.js": ("public/sw.js", "application/javascript; charset=utf-8"),
@@ -607,7 +616,10 @@ STATIC_ROUTES = {
     "/icon-512.png": ("public/assets/icon-512.png", "image/png"),
     "/icon-maskable-512.png": ("public/assets/icon-maskable-512.png", "image/png"),
     "/apple-touch-icon.png": ("public/assets/apple-touch-icon.png", "image/png"),
+    "/assets/favicon-16.png": ("public/assets/favicon-16.png", "image/png"),
     "/quizora-logo.png": ("public/assets/quizora-logo.png", "image/png"),
+    "/assets/quizora-logo-256.png": ("public/assets/quizora-logo-256.png", "image/png"),
+    "/assets/social-preview.jpg": ("public/assets/social-preview.jpg", "image/jpeg"),
 }
 STATIC_ROUTES.update({
     "/assets/three.min.js": STATIC_ROUTES["/three.min.js"],
@@ -617,6 +629,7 @@ STATIC_ROUTES.update({
     "/assets/icon-512.png": STATIC_ROUTES["/icon-512.png"],
     "/assets/icon-maskable-512.png": STATIC_ROUTES["/icon-maskable-512.png"],
     "/assets/apple-touch-icon.png": STATIC_ROUTES["/apple-touch-icon.png"],
+    "/assets/favicon-32.png": ("public/assets/favicon-32.png", "image/png"),
     "/assets/quizora-logo.png": STATIC_ROUTES["/quizora-logo.png"],
 })
 
@@ -2327,8 +2340,21 @@ def make_handler():
 
         def _cors_headers(self):
             origin = (self.headers.get("Origin") or "").rstrip("/")
-            if origin in CORS_ALLOWED_ORIGINS or origin.endswith(".trycloudflare.com") or origin.endswith(".workers.dev"):
-                self.send_header("Access-Control-Allow-Origin", origin)
+            path_only = urlsplit(self.path).path
+            allow_origin = None
+            if (
+                origin in CORS_ALLOWED_ORIGINS
+                or origin.endswith(".trycloudflare.com")
+                or origin.endswith(".workers.dev")
+                or origin.startswith("chrome-extension://")
+                or origin.startswith("moz-extension://")
+                or origin.startswith("extension://")
+            ):
+                allow_origin = origin
+            elif path_only.startswith("/api/tofaas/") and origin:
+                allow_origin = origin
+            if allow_origin:
+                self.send_header("Access-Control-Allow-Origin", allow_origin)
                 self.send_header("Vary", "Origin")
                 self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
                 # تنبيه هام للمطور القادم (Developer Warning - CORS Headers):
@@ -3514,6 +3540,13 @@ def make_handler():
 
         def do_GET(self):
             parsed_path = urlsplit(self.path)
+            if parsed_path.path == "/tofaas-proxy" or parsed_path.path.startswith("/tofaas-proxy/"):
+                try:
+                    import tofaas_proxy
+                except ImportError:
+                    from backend import tofaas_proxy
+                if tofaas_proxy.handle_tofaas_proxy(self, "GET"):
+                    return
             if parsed_path.path == "/api/subscription":
                 authenticated, user = self._require_subscription_user()
                 if not authenticated:
@@ -3924,6 +3957,8 @@ def make_handler():
             if self.path == "/api/game_results":
                 self._json(403, {"ok": False, "error": "هذه البيانات غير متاحة عبر الخدمة العامة."})
                 return
+            if self._forward_tofaas_proxy("GET", fallback=True):
+                return
             self._json(404, {"error": "not found"})
 
         def do_OPTIONS(self):
@@ -3939,9 +3974,67 @@ def make_handler():
                 raise ValueError("حجم الطلب أكبر من الحد المسموح.")
             return json.loads(self.rfile.read(length).decode("utf-8") or "{}")
 
+        def _forward_tofaas_proxy(self, method, fallback=False):
+            path = urlsplit(self.path).path
+            if path == "/tofaas-proxy" or path.startswith("/tofaas-proxy/"):
+                try:
+                    import tofaas_proxy
+                except ImportError:
+                    from backend import tofaas_proxy
+                return tofaas_proxy.handle_tofaas_proxy(self, method)
+            if fallback and not path.startswith("/api/tofaas/"):
+                try:
+                    import tofaas_proxy
+                except ImportError:
+                    from backend import tofaas_proxy
+                inferred = tofaas_proxy.infer_tofaas_host(self)
+                if inferred:
+                    return tofaas_proxy.handle_tofaas_proxy(self, method, override_host=inferred)
+            return False
+
+        def do_PUT(self):
+            if self._forward_tofaas_proxy("PUT", fallback=True):
+                return
+            self._json(404, {"error": "not found"})
+
+        def do_PATCH(self):
+            if self._forward_tofaas_proxy("PATCH", fallback=True):
+                return
+            self._json(404, {"error": "not found"})
+
+        def do_DELETE(self):
+            if self._forward_tofaas_proxy("DELETE", fallback=True):
+                return
+            self._json(404, {"error": "not found"})
+
         def do_POST(self):
             global _local_solved_events, _local_solved_count
+            if self._forward_tofaas_proxy("POST"):
+                return
             route = urlsplit(self.path).path
+            if route == "/api/tofaas/solve":
+                try:
+                    data = self._read_json()
+                    if not isinstance(data, dict):
+                        raise ValueError("Invalid body")
+                    try:
+                        import tofaas_solver
+                    except ImportError:
+                        from backend import tofaas_solver
+                    result = tofaas_solver.solve_tofaas_question(
+                        question=str(data.get("question") or ""),
+                        code=str(data.get("code") or ""),
+                        choices=data.get("choices") or [],
+                        raw_text=str(data.get("raw_text") or ""),
+                        question_image=str(data.get("question_image") or ""),
+                        choice_images=data.get("choice_images") or [],
+                    )
+                    self._json(200 if result.get("ok") else 400, result)
+                except (ValueError, json.JSONDecodeError):
+                    self._json(400, {"ok": False, "error": "بيانات السؤال غير صالحة."})
+                except Exception as err:
+                    self._json(500, {"ok": False, "error": f"تعذر تحليل السؤال: {err}"})
+                return
             if route == "/api/subscription/verify":
                 try:
                     data = self._read_json()
@@ -4924,6 +5017,8 @@ def make_handler():
                         )
                     ]
                 self._json(200, {"ok": True, "message": "تم مسح العمليات المكتملة."})
+                return
+            if self._forward_tofaas_proxy("POST", fallback=True):
                 return
             self._json(404, {"error": "not found"})
 

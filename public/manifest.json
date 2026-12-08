@@ -1,7 +1,7 @@
 {
   "name": "QUIZORA",
   "short_name": "QUIZORA",
-  "description": "حل الثقافة المالية وQureo من موبايلك — أكواد كتير، متابعة وسجل مباشر.",
+  "description": "QUIZORA منصة تعليمية لمتابعة خدمات Qureo والبرمجة والثقافة المالية SPX، مع متابعة مباشرة للطلبات.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/",

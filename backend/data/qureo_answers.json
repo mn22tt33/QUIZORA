@@ -58485,47 +58485,51 @@
     "desc": "شفافية العناوين 0.5"
    }
   },
-  "90043010": [
-   "choice",
-   900430101
-  ],
-  "90043020": [
-   "choice",
-   900430201
-  ],
-  "90043030": [
-   "choice",
-   900430301
-  ],
-  "90043040": [
-   "choice",
-   900430401
-  ],
-  "90043050": [
-   "choice",
-   900430501
-  ],
+  "90043010": {
+   "kind": "choice",
+   "value": 900430101
+  },
+  "90043020": {
+   "kind": "choice",
+   "value": 900430201
+  },
+  "90043030": {
+   "kind": "choice",
+   "value": 900430301
+  },
+  "90043040": {
+   "kind": "choice",
+   "value": 900430401
+  },
+  "90043050": {
+   "kind": "choice",
+   "value": 900430501
+  },
   "name": "CSS(3)",
-  "9004310": [
-   "code",
-   "span {\ncolor: green;\n}"
-  ],
-  "9004320": [
-   "choice",
-   90043201
-  ],
-  "9004330": [
-   "choice",
-   90043301
-  ],
-  "9004340": [
-   "choice",
-   90043401
-  ],
-  "9004350": [
-   "choice",
-   90043501
-  ],
+  "9004310": {
+   "kind": "code",
+   "value": "span {\ncolor: green;\n}"
+  },
+  "9004320": {
+   "kind": "choice",
+   "value": 90043201,
+   "text": "أصفر"
+  },
+  "9004330": {
+   "kind": "choice",
+   "value": 90043301,
+   "text": "#ffff00"
+  },
+  "9004340": {
+   "kind": "choice",
+   "value": 90043401,
+   "text": "opacity: 0.6;"
+  },
+  "9004350": {
+   "kind": "choice",
+   "value": 90043501,
+   "text": "شفاف"
+  },
   "900430102": [
    "code",
    "span {\n  color: orange;\n}"
@@ -58664,47 +58668,51 @@
     "desc": "لون نص footer"
    }
   },
-  "90044010": [
-   "choice",
-   900440101
-  ],
-  "90044020": [
-   "choice",
-   900440201
-  ],
-  "90044040": [
-   "choice",
-   900440401
-  ],
-  "90044050": [
-   "choice",
-   900440501
-  ],
-  "90044030": [
-   "code",
-   "<div class=\"mountains\">\n  <h1>World Mountains</h1>\n  <ul>\n    <li>Mount Everest</li>\n    <li>Mount McKinley</li>\n    <li>Mount Kilimanjaro</li>\n  </ul>\n</div>"
-  ],
+  "90044010": {
+   "kind": "choice",
+   "value": 900440101
+  },
+  "90044020": {
+   "kind": "choice",
+   "value": 900440201
+  },
+  "90044040": {
+   "kind": "choice",
+   "value": 900440401
+  },
+  "90044050": {
+   "kind": "choice",
+   "value": 900440501
+  },
+  "90044030": {
+   "kind": "code",
+   "value": "<div class=\"mountains\">\n  <h1>World Mountains</h1>\n  <ul>\n    <li>Mount Everest</li>\n    <li>Mount McKinley</li>\n    <li>Mount Kilimanjaro</li>\n  </ul>\n</div>"
+  },
   "name": "إنشاء موقع ويب",
-  "9004410": [
-   "choice",
-   90044101
-  ],
-  "9004420": [
-   "choice",
-   90044201
-  ],
-  "9004430": [
-   "code",
-   "<div class=\"mountains\">\n  <h1>World Mountains</h1>\n  <ul>\n    <li>Mount Everest</li>\n    <li>Mount McKinley</li>\n    <li>Mount Kilimanjaro</li>\n  </ul>\n</div>"
-  ],
-  "9004440": [
-   "choice",
-   90044401
-  ],
-  "9004450": [
-   "choice",
-   90044501
-  ],
+  "9004410": {
+   "kind": "choice",
+   "value": 90044101,
+   "text": "<img src=\"mountain_hut.png\" alt=\"Mountain hut photo\">"
+  },
+  "9004420": {
+   "kind": "choice",
+   "value": 90044201,
+   "text": "<header> </header>"
+  },
+  "9004430": {
+   "kind": "code",
+   "value": "<div class=\"mountains\">\n  <h1>World Mountains</h1>\n  <ul>\n    <li>Mount Everest</li>\n    <li>Mount McKinley</li>\n    <li>Mount Kilimanjaro</li>\n  </ul>\n</div>"
+  },
+  "9004440": {
+   "kind": "choice",
+   "value": 90044401,
+   "text": "<footer> </footer>"
+  },
+  "9004450": {
+   "kind": "choice",
+   "value": 90044501,
+   "text": "footer{\nbackground-color: #e0a241;\n}"
+  },
   "900440101": [
    "code",
    "<h1>CAFE MENU</h1>\n<ul>\n  <li>About the Cafe</li>\n  <li>Menu</li>\n</ul>"
@@ -58837,63 +58845,69 @@
     "desc": "هيكلية مطعم باستا"
    }
   },
-  "90045010": [
-   "choice",
-   900450101
-  ],
-  "90045020": [
-   "choice",
-   900450201
-  ],
-  "90045030": [
-   "choice",
-   900450301
-  ],
-  "90045040": [
-   "choice",
-   900450401
-  ],
-  "90045060": [
-   "choice",
-   900450601
-  ],
-  "90045070": [
-   "choice",
-   900450701
-  ],
-  "90045050": [
-   "code",
-   "<div class=\"mountains\">\n  <h1>Mountains of the World</h1>\n  <ul>\n    <li>Mount Everest</li>\n    <li>Mount McKinley</li>\n    <li>Mount Kilimanjaro</li>\n  </ul>\n</div>"
-  ],
+  "90045010": {
+   "kind": "choice",
+   "value": 900450101
+  },
+  "90045020": {
+   "kind": "choice",
+   "value": 900450201
+  },
+  "90045030": {
+   "kind": "choice",
+   "value": 900450301
+  },
+  "90045040": {
+   "kind": "choice",
+   "value": 900450401
+  },
+  "90045060": {
+   "kind": "choice",
+   "value": 900450601
+  },
+  "90045070": {
+   "kind": "choice",
+   "value": 900450701
+  },
+  "90045050": {
+   "kind": "code",
+   "value": "<div class=\"mountains\">\n  <h1>Mountains of the World</h1>\n  <ul>\n    <li>Mount Everest</li>\n    <li>Mount McKinley</li>\n    <li>Mount Kilimanjaro</li>\n  </ul>\n</div>"
+  },
   "name": "مراجعة الفهم (الفصل 45)",
-  "9004510": [
-   "choice",
-   90045101
-  ],
-  "9004520": [
-   "choice",
-   90045201
-  ],
-  "9004530": [
-   "choice",
-   90045301
-  ],
-  "9004540": [
-   "choice",
-   90045401
-  ],
-  "9004550": [
-   "code",
-   "<div class=\"mountains\">\n  <h1>Mountains of the World</h1>\n  <ul>\n    <li>Mount Everest</li>\n    <li>Mount McKinley</li>\n    <li>Mount Kilimanjaro</li>\n  </ul>\n</div>"
-  ],
-  "9004560": [
-   "choice",
-   90045601
-  ],
-  "9004570": [
-   "choice",
-   90045701
-  ],
+  "9004510": {
+   "kind": "choice",
+   "value": 90045101,
+   "text": "أصفر"
+  },
+  "9004520": {
+   "kind": "choice",
+   "value": 90045201,
+   "text": "#ffff00"
+  },
+  "9004530": {
+   "kind": "choice",
+   "value": 90045301,
+   "text": "شفاف"
+  },
+  "9004540": {
+   "kind": "choice",
+   "value": 90045401,
+   "text": "<header> </header>"
+  },
+  "9004550": {
+   "kind": "code",
+   "value": "<div class=\"mountains\">\n  <h1>Mountains of the World</h1>\n  <ul>\n    <li>Mount Everest</li>\n    <li>Mount McKinley</li>\n    <li>Mount Kilimanjaro</li>\n  </ul>\n</div>"
+  },
+  "9004560": {
+   "kind": "choice",
+   "value": 90045601,
+   "text": "footer{\nbackground-color: #e0a241;\n}"
+  },
+  "9004570": {
+   "kind": "choice",
+   "value": 90045701,
+   "text": "<footer> </footer>"
+  },
   "900450101": [
    "code",
    "h1 {\n  color: rgb(0, 0, 255);\n}"
@@ -58975,47 +58989,50 @@
     "desc": "استدعاء الدالة checkWinningNum"
    }
   },
-  "90046010": [
-   "choice",
-   900460101
-  ],
-  "90046030": [
-   "choice",
-   900460301
-  ],
-  "90046050": [
-   "choice",
-   900460501
-  ],
-  "90046020": [
-   "code",
-   "const numList = [2, 4, 6, 8];\nfor (const num of numList) {\n  console.log(num);\n}"
-  ],
-  "90046040": [
-   "code",
-   "for (let i = 1; i < 5; i++) {\n  if (i % 3 == 0) {\n    console.log(i);\n  }\n}"
-  ],
+  "90046010": {
+   "kind": "choice",
+   "value": 900460101
+  },
+  "90046030": {
+   "kind": "choice",
+   "value": 900460301
+  },
+  "90046050": {
+   "kind": "choice",
+   "value": 900460501
+  },
+  "90046020": {
+   "kind": "code",
+   "value": "const numList = [2, 4, 6, 8];\nfor (const num of numList) {\n  console.log(num);\n}"
+  },
+  "90046040": {
+   "kind": "code",
+   "value": "for (let i = 1; i < 5; i++) {\n  if (i % 3 == 0) {\n    console.log(i);\n  }\n}"
+  },
   "name": "for of ودوال",
-  "9004610": [
-   "choice",
-   90046101
-  ],
-  "9004620": [
-   "code",
-   "const numList = [2, 4, 6, 8];\nfor (const num of numList) {\n  console.log(num);\n}"
-  ],
-  "9004630": [
-   "choice",
-   90046301
-  ],
-  "9004640": [
-   "code",
-   "for (let i = 1; i < 5; i++) {\n  if (i % 3 == 0) {\n    console.log(i);\n  }\n}"
-  ],
-  "9004650": [
-   "choice",
-   90046501
-  ],
+  "9004610": {
+   "kind": "choice",
+   "value": 90046101,
+   "text": "3"
+  },
+  "9004620": {
+   "kind": "code",
+   "value": "const numList = [2, 4, 6, 8];\nfor (const num of numList) {\n  console.log(num);\n}"
+  },
+  "9004630": {
+   "kind": "choice",
+   "value": 90046301,
+   "text": "من بين القيم من 0 إلى 6، عدد القيم التي تقبل القسمة على 2"
+  },
+  "9004640": {
+   "kind": "code",
+   "value": "for (let i = 1; i < 5; i++) {\n  if (i % 3 == 0) {\n    console.log(i);\n  }\n}"
+  },
+  "9004650": {
+   "kind": "choice",
+   "value": 90046501,
+   "text": "10"
+  },
   "900460102": [
    "code",
    "const numList = [128, 254, 458, 547, 125, 305, 581, 12, 783, 429];\n\nfor (const num of numList) {\nif (num % 7 == 0) {\nconsole.log(num);\n}\n}"
@@ -59100,47 +59117,49 @@
     "desc": "نفي شرط توفر المقاعد"
    }
   },
-  "90047030": [
-   "choice",
-   900470301
-  ],
-  "90047050": [
-   "choice",
-   900470501
-  ],
-  "90047010": [
-   "code",
-   "const weather = \"sunny\";\n\nswitch (weather) {\n  case \"sunny\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"cloudy\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"rainy\":\n    console.log(\"Let's stay home\");\n    break;\n}"
-  ],
-  "90047020": [
-   "code",
-   "const weather = \"sunny\";\n\nswitch (weather) {\n  case \"sunny\":\n  case \"cloudy\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"rainy\":\n    console.log(\"Let's stay home\");\n    break;\n}"
-  ],
-  "90047040": [
-   "code",
-   "for (let i = 1; i <= 10; i++) {\n  switch (i % 3) {\n    case 0:\n      console.log(\"Student \" + i + \" is in Group C\");\n      break;\n    case 1:\n      console.log(\"Student \" + i + \" is in Group A\");\n      break;\n    case 2:\n      console.log(\"Student \" + i + \" is in Group B\");\n      break;\n  }\n}"
-  ],
+  "90047030": {
+   "kind": "choice",
+   "value": 900470301
+  },
+  "90047050": {
+   "kind": "choice",
+   "value": 900470501
+  },
+  "90047010": {
+   "kind": "code",
+   "value": "const weather = \"sunny\";\n\nswitch (weather) {\n  case \"sunny\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"cloudy\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"rainy\":\n    console.log(\"Let's stay home\");\n    break;\n}"
+  },
+  "90047020": {
+   "kind": "code",
+   "value": "const weather = \"sunny\";\n\nswitch (weather) {\n  case \"sunny\":\n  case \"cloudy\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"rainy\":\n    console.log(\"Let's stay home\");\n    break;\n}"
+  },
+  "90047040": {
+   "kind": "code",
+   "value": "for (let i = 1; i <= 10; i++) {\n  switch (i % 3) {\n    case 0:\n      console.log(\"Student \" + i + \" is in Group C\");\n      break;\n    case 1:\n      console.log(\"Student \" + i + \" is in Group A\");\n      break;\n    case 2:\n      console.log(\"Student \" + i + \" is in Group B\");\n      break;\n  }\n}"
+  },
   "name": "switch statements",
-  "9004710": [
-   "code",
-   "const weather = \"sunny\";\n\nswitch (weather) {\n  case \"sunny\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"cloudy\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"rainy\":\n    console.log(\"Let's stay home\");\n    break;\n}"
-  ],
-  "9004720": [
-   "code",
-   "const weather = \"sunny\";\n\nswitch (weather) {\n  case \"sunny\":\n  case \"cloudy\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"rainy\":\n    console.log(\"Let's stay home\");\n    break;\n}"
-  ],
-  "9004730": [
-   "choice",
-   90047301
-  ],
-  "9004740": [
-   "code",
-   "for (let i = 1; i <= 10; i++) {\n  switch (i % 3) {\n    case 0:\n      console.log(\"Student \" + i + \" is in Group C\");\n      break;\n    case 1:\n      console.log(\"Student \" + i + \" is in Group A\");\n      break;\n    case 2:\n      console.log(\"Student \" + i + \" is in Group B\");\n      break;\n  }\n}"
-  ],
-  "9004750": [
-   "choice",
-   90047501
-  ],
+  "9004710": {
+   "kind": "code",
+   "value": "const weather = \"sunny\";\n\nswitch (weather) {\n  case \"sunny\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"cloudy\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"rainy\":\n    console.log(\"Let's stay home\");\n    break;\n}"
+  },
+  "9004720": {
+   "kind": "code",
+   "value": "const weather = \"sunny\";\n\nswitch (weather) {\n  case \"sunny\":\n  case \"cloudy\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"rainy\":\n    console.log(\"Let's stay home\");\n    break;\n}"
+  },
+  "9004730": {
+   "kind": "choice",
+   "value": 90047301,
+   "text": "strawberry\norange\napple"
+  },
+  "9004740": {
+   "kind": "code",
+   "value": "for (let i = 1; i <= 10; i++) {\n  switch (i % 3) {\n    case 0:\n      console.log(\"Student \" + i + \" is in Group C\");\n      break;\n    case 1:\n      console.log(\"Student \" + i + \" is in Group A\");\n      break;\n    case 2:\n      console.log(\"Student \" + i + \" is in Group B\");\n      break;\n  }\n}"
+  },
+  "9004750": {
+   "kind": "choice",
+   "value": 90047501,
+   "text": "No output"
+  },
   "900470102": [
    "code",
    "const target = 1;\n\nswitch (target){\n  case 4:\n    console.log(\"Video game Get\");\n    break;\n  case 8:\n    console.log(\"Video game Get\");\n    break;\n  case 1:\n    console.log(\"Candy Assortment Get\");\n    break;\n  case 7:\n    console.log(\"Candy Assortment Get\");\n    break;\n  default:\n    console.log(\"Sticker Get\");\n    break;\n}"
@@ -59247,63 +59266,67 @@
     "desc": "نفي الشرط sold out"
    }
   },
-  "90048010": [
-   "choice",
-   900480101
-  ],
-  "90048030": [
-   "choice",
-   900480301
-  ],
-  "90048040": [
-   "choice",
-   900480401
-  ],
-  "90048070": [
-   "choice",
-   900480701
-  ],
-  "90048020": [
-   "code",
-   "const numList = [2, 4, 6, 8];\nfor (const num of numList) {\n  console.log(num);\n}"
-  ],
-  "90048050": [
-   "code",
-   "const weather = \"sunny\";\n\nswitch (weather) {\n  case \"sunny\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"cloudy\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"rainy\":\n    console.log(\"Let's stay home\");\n    break;\n}"
-  ],
-  "90048060": [
-   "code",
-   "for (let i = 1; i <= 10; i++) {\n  switch (i % 3) {\n    case 0:\n      console.log(\"Student \" + i + \" is in Group C\");\n      break;\n    case 1:\n      console.log(\"Student \" + i + \" is in Group A\");\n      break;\n    case 2:\n      console.log(\"Student \" + i + \" is in Group B\");\n      break;\n  }\n}"
-  ],
+  "90048010": {
+   "kind": "choice",
+   "value": 900480101
+  },
+  "90048030": {
+   "kind": "choice",
+   "value": 900480301
+  },
+  "90048040": {
+   "kind": "choice",
+   "value": 900480401
+  },
+  "90048070": {
+   "kind": "choice",
+   "value": 900480701
+  },
+  "90048020": {
+   "kind": "code",
+   "value": "const numList = [2, 4, 6, 8];\nfor (const num of numList) {\n  console.log(num);\n}"
+  },
+  "90048050": {
+   "kind": "code",
+   "value": "const weather = \"sunny\";\n\nswitch (weather) {\n  case \"sunny\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"cloudy\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"rainy\":\n    console.log(\"Let's stay home\");\n    break;\n}"
+  },
+  "90048060": {
+   "kind": "code",
+   "value": "for (let i = 1; i <= 10; i++) {\n  switch (i % 3) {\n    case 0:\n      console.log(\"Student \" + i + \" is in Group C\");\n      break;\n    case 1:\n      console.log(\"Student \" + i + \" is in Group A\");\n      break;\n    case 2:\n      console.log(\"Student \" + i + \" is in Group B\");\n      break;\n  }\n}"
+  },
   "name": "مراجعة الفصلين 46–47",
-  "9004810": [
-   "choice",
-   90048101
-  ],
-  "9004820": [
-   "code",
-   "const numList = [2, 4, 6, 8];\nfor (const num of numList) {\n  console.log(num);\n}"
-  ],
-  "9004830": [
-   "choice",
-   90048301
-  ],
-  "9004840": [
-   "choice",
-   90048401
-  ],
-  "9004850": [
-   "code",
-   "const weather = \"sunny\";\n\nswitch (weather) {\n  case \"sunny\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"cloudy\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"rainy\":\n    console.log(\"Let's stay home\");\n    break;\n}"
-  ],
-  "9004860": [
-   "code",
-   "for (let i = 1; i <= 10; i++) {\n  switch (i % 3) {\n    case 0:\n      console.log(\"Student \" + i + \" is in Group C\");\n      break;\n    case 1:\n      console.log(\"Student \" + i + \" is in Group A\");\n      break;\n    case 2:\n      console.log(\"Student \" + i + \" is in Group B\");\n      break;\n  }\n}"
-  ],
-  "9004870": [
-   "choice",
-   90048701
-  ],
+  "9004810": {
+   "kind": "choice",
+   "value": 90048101,
+   "text": "3"
+  },
+  "9004820": {
+   "kind": "code",
+   "value": "const numList = [2, 4, 6, 8];\nfor (const num of numList) {\n  console.log(num);\n}"
+  },
+  "9004830": {
+   "kind": "choice",
+   "value": 90048301,
+   "text": "عدد القيم من 0 إلى 6 التي تقبل القسمة على 2"
+  },
+  "9004840": {
+   "kind": "choice",
+   "value": 90048401,
+   "text": "10"
+  },
+  "9004850": {
+   "kind": "code",
+   "value": "const weather = \"sunny\";\n\nswitch (weather) {\n  case \"sunny\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"cloudy\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"rainy\":\n    console.log(\"Let's stay home\");\n    break;\n}"
+  },
+  "9004860": {
+   "kind": "code",
+   "value": "for (let i = 1; i <= 10; i++) {\n  switch (i % 3) {\n    case 0:\n      console.log(\"Student \" + i + \" is in Group C\");\n      break;\n    case 1:\n      console.log(\"Student \" + i + \" is in Group A\");\n      break;\n    case 2:\n      console.log(\"Student \" + i + \" is in Group B\");\n      break;\n  }\n}"
+  },
+  "9004870": {
+   "kind": "choice",
+   "value": 90048701,
+   "text": "No output"
+  },
   "900480102": [
    "code",
    "const numList = [128, 254, 458, 547, 125, 305, 581, 12, 783, 429];\n\nfor (const num of numList) {\nif (num % 7 == 0) {\nconsole.log(num);\n}\n}"
@@ -59396,47 +59419,49 @@
     "desc": "تخطي سنة 2050 بـ continue"
    }
   },
-  "90049020": [
-   "choice",
-   900490201
-  ],
-  "90049040": [
-   "choice",
-   900490401
-  ],
-  "90049010": [
-   "code",
-   "let num = 0;\nlet count = 0;\n\nwhile (num < 100) {\n  num += 7;\n  count++;\n}\nconsole.log(count);"
-  ],
-  "90049030": [
-   "code",
-   "let year = 2024;\n\nwhile (year <= 2200) {\n  if (year % 4 == 0) {\n    console.log(year + \" is an Olympic year\");\n  }\n  year += 1;\n}"
-  ],
-  "90049050": [
-   "code",
-   "let a = 0;\nlet b = 0;\n\nwhile (a <= 10) {\n  if (a == 5) {\n    a = a + 1;\n    continue;\n  }\n  b = b + 1;\n  a = a + 1;\n}\nconsole.log(\"a: \"+ a +\" times\");\nconsole.log(\"b: \"+ b +\" times\");"
-  ],
+  "90049020": {
+   "kind": "choice",
+   "value": 900490201
+  },
+  "90049040": {
+   "kind": "choice",
+   "value": 900490401
+  },
+  "90049010": {
+   "kind": "code",
+   "value": "let num = 0;\nlet count = 0;\n\nwhile (num < 100) {\n  num += 7;\n  count++;\n}\nconsole.log(count);"
+  },
+  "90049030": {
+   "kind": "code",
+   "value": "let year = 2024;\n\nwhile (year <= 2200) {\n  if (year % 4 == 0) {\n    console.log(year + \" is an Olympic year\");\n  }\n  year += 1;\n}"
+  },
+  "90049050": {
+   "kind": "code",
+   "value": "let a = 0;\nlet b = 0;\n\nwhile (a <= 10) {\n  if (a == 5) {\n    a = a + 1;\n    continue;\n  }\n  b = b + 1;\n  a = a + 1;\n}\nconsole.log(\"a: \"+ a +\" times\");\nconsole.log(\"b: \"+ b +\" times\");"
+  },
   "name": "while statements و continue",
-  "9004910": [
-   "code",
-   "let num = 0;\nlet count = 0;\n\nwhile (num < 100) {\n  num += 7;\n  count++;\n}\nconsole.log(count);"
-  ],
-  "9004920": [
-   "choice",
-   90049201
-  ],
-  "9004930": [
-   "code",
-   "let year = 2024;\n\nwhile (year <= 2200) {\n  if (year % 4 == 0) {\n    console.log(year + \" is an Olympic year\");\n  }\n  year += 1;\n}"
-  ],
-  "9004940": [
-   "choice",
-   90049401
-  ],
-  "9004950": [
-   "code",
-   "let a = 0;\nlet b = 0;\n\nwhile (a <= 10) {\n  if (a == 5) {\n    a = a + 1;\n    continue;\n  }\n  b = b + 1;\n  a = a + 1;\n}\nconsole.log(\"a: \"+ a +\" times\");\nconsole.log(\"b: \"+ b +\" times\");"
-  ],
+  "9004910": {
+   "kind": "code",
+   "value": "let num = 0;\nlet count = 0;\n\nwhile (num < 100) {\n  num += 7;\n  count++;\n}\nconsole.log(count);"
+  },
+  "9004920": {
+   "kind": "choice",
+   "value": 90049201,
+   "text": "3\n6\n9"
+  },
+  "9004930": {
+   "kind": "code",
+   "value": "let year = 2024;\n\nwhile (year <= 2200) {\n  if (year % 4 == 0) {\n    console.log(year + \" is an Olympic year\");\n  }\n  year += 1;\n}"
+  },
+  "9004940": {
+   "kind": "choice",
+   "value": 90049401,
+   "text": "Count: 0\nCount: 1\nCount: 3\nCount: 4"
+  },
+  "9004950": {
+   "kind": "code",
+   "value": "let a = 0;\nlet b = 0;\n\nwhile (a <= 10) {\n  if (a == 5) {\n    a = a + 1;\n    continue;\n  }\n  b = b + 1;\n  a = a + 1;\n}\nconsole.log(\"a: \"+ a +\" times\");\nconsole.log(\"b: \"+ b +\" times\");"
+  },
   "900490101": [
    "code",
    "let distance = 0;"
@@ -59530,47 +59555,50 @@
     "desc": "متوسط مسافة المشي اليومية"
    }
   },
-  "90050010": [
-   "choice",
-   900500101
-  ],
-  "90050020": [
-   "choice",
-   900500201
-  ],
-  "90050040": [
-   "choice",
-   900500401
-  ],
-  "90050030": [
-   "code",
-   "const scoreList = [40, 55, 67, 52, 120];\nlet sum = 0;\n\nfor (const score of scoreList) {\n  sum = sum + score;\n}\nconsole.log(sum);"
-  ],
-  "90050050": [
-   "code",
-   "const scoreList = [40, 55, 67, 52, 120];\nlet sum = 0;\nfor (const score of scoreList) {\n  sum += score;\n}\nconsole.log(sum / scoreList.length);"
-  ],
+  "90050010": {
+   "kind": "choice",
+   "value": 900500101
+  },
+  "90050020": {
+   "kind": "choice",
+   "value": 900500201
+  },
+  "90050040": {
+   "kind": "choice",
+   "value": 900500401
+  },
+  "90050030": {
+   "kind": "code",
+   "value": "const scoreList = [40, 55, 67, 52, 120];\nlet sum = 0;\n\nfor (const score of scoreList) {\n  sum = sum + score;\n}\nconsole.log(sum);"
+  },
+  "90050050": {
+   "kind": "code",
+   "value": "const scoreList = [40, 55, 67, 52, 120];\nlet sum = 0;\nfor (const score of scoreList) {\n  sum += score;\n}\nconsole.log(sum / scoreList.length);"
+  },
   "name": "مراجعة المصفوفات و length",
-  "9005010": [
-   "choice",
-   90050101
-  ],
-  "9005020": [
-   "choice",
-   90050201
-  ],
-  "9005030": [
-   "code",
-   "const scoreList = [40, 55, 67, 52, 120];\nlet sum = 0;\n\nfor (const score of scoreList) {\n  sum = sum + score;\n}\nconsole.log(sum);"
-  ],
-  "9005040": [
-   "choice",
-   90050401
-  ],
-  "9005050": [
-   "code",
-   "const scoreList = [40, 55, 67, 52, 120];\nlet sum = 0;\nfor (const score of scoreList) {\n  sum += score;\n}\nconsole.log(sum / scoreList.length);"
-  ],
+  "9005010": {
+   "kind": "choice",
+   "value": 90050101,
+   "text": "55"
+  },
+  "9005020": {
+   "kind": "choice",
+   "value": 90050201,
+   "text": "const score of scoreList"
+  },
+  "9005030": {
+   "kind": "code",
+   "value": "const scoreList = [40, 55, 67, 52, 120];\nlet sum = 0;\n\nfor (const score of scoreList) {\n  sum = sum + score;\n}\nconsole.log(sum);"
+  },
+  "9005040": {
+   "kind": "choice",
+   "value": 90050401,
+   "text": "4"
+  },
+  "9005050": {
+   "kind": "code",
+   "value": "const scoreList = [40, 55, 67, 52, 120];\nlet sum = 0;\nfor (const score of scoreList) {\n  sum += score;\n}\nconsole.log(sum / scoreList.length);"
+  },
   "900500101": [
    "code",
    "const distanceList = [4500, 5600, 2400, 3800, 4200, 6700, 3400];\nconst stepCount = distanceList[0] / 0.7;\nconsole.log(stepCount);"
@@ -59655,47 +59683,49 @@
     "desc": "خطوات أسبوع كامل"
    }
   },
-  "90051020": [
-   "choice",
-   900510201
-  ],
-  "90051010": [
-   "code",
-   "let year = 2024;\n\nwhile (year <= 2200) {\n  if (year % 4 == 0) {\n    console.log(year + \" is an Olympic year\");\n  }\n  year += 1;\n}"
-  ],
-  "90051030": [
-   "code",
-   "let a = 0;\nlet b = 0;\n\nwhile (a <= 10) {\n  if (a == 5) {\n    a = a + 1;\n    continue;\n  }\n  b = b + 1;\n  a = a + 1;\n}\nconsole.log(\"a: \"+ a +\" times\");\nconsole.log(\"b: \"+ b +\" times\");"
-  ],
-  "90051040": [
-   "code",
-   "const scoreList = [40, 55, 67, 52, 120];\nlet sum = 0;\n\nfor (const score of scoreList) {\n  sum = sum + score;\n}\nconsole.log(sum);"
-  ],
-  "90051050": [
-   "code",
-   "const scoreList = [40, 55, 67, 52, 120];\nlet sum = 0;\nfor (const score of scoreList) {\n  sum += score;\n}\nconsole.log(sum / scoreList.length);"
-  ],
+  "90051020": {
+   "kind": "choice",
+   "value": 900510201
+  },
+  "90051010": {
+   "kind": "code",
+   "value": "let year = 2024;\n\nwhile (year <= 2200) {\n  if (year % 4 == 0) {\n    console.log(year + \" is an Olympic year\");\n  }\n  year += 1;\n}"
+  },
+  "90051030": {
+   "kind": "code",
+   "value": "let a = 0;\nlet b = 0;\n\nwhile (a <= 10) {\n  if (a == 5) {\n    a = a + 1;\n    continue;\n  }\n  b = b + 1;\n  a = a + 1;\n}\nconsole.log(\"a: \"+ a +\" times\");\nconsole.log(\"b: \"+ b +\" times\");"
+  },
+  "90051040": {
+   "kind": "code",
+   "value": "const scoreList = [40, 55, 67, 52, 120];\nlet sum = 0;\n\nfor (const score of scoreList) {\n  sum = sum + score;\n}\nconsole.log(sum);"
+  },
+  "90051050": {
+   "kind": "code",
+   "value": "const scoreList = [40, 55, 67, 52, 120];\nlet sum = 0;\nfor (const score of scoreList) {\n  sum += score;\n}\nconsole.log(sum / scoreList.length);"
+  },
   "name": "مراجعة الفصلين 49 و50",
-  "9005110": [
-   "code",
-   "let year = 2024;\n\nwhile (year <= 2200) {\n  if (year % 4 == 0) {\n    console.log(year + \" is an Olympic year\");\n  }\n  year += 1;\n}"
-  ],
-  "9005120": [
-   "choice",
-   90051201
-  ],
-  "9005130": [
-   "code",
-   "let a = 0;\nlet b = 0;\n\nwhile (a <= 10) {\n  if (a == 5) {\n    a = a + 1;\n    continue;\n  }\n  b = b + 1;\n  a = a + 1;\n}\nconsole.log(\"a: \"+ a +\" times\");\nconsole.log(\"b: \"+ b +\" times\");"
-  ],
-  "9005140": [
-   "choice",
-   90051401
-  ],
-  "9005150": [
-   "code",
-   "const scoreList = [40, 55, 67, 52, 120];\nlet sum = 0;\nfor (const score of scoreList) {\n  sum += score;\n}\nconsole.log(sum / scoreList.length);"
-  ],
+  "9005110": {
+   "kind": "code",
+   "value": "let year = 2024;\n\nwhile (year <= 2200) {\n  if (year % 4 == 0) {\n    console.log(year + \" is an Olympic year\");\n  }\n  year += 1;\n}"
+  },
+  "9005120": {
+   "kind": "choice",
+   "value": 90051201,
+   "text": "Count: 0\nCount: 1\nCount: 3\nCount: 4"
+  },
+  "9005130": {
+   "kind": "code",
+   "value": "let a = 0;\nlet b = 0;\n\nwhile (a <= 10) {\n  if (a == 5) {\n    a = a + 1;\n    continue;\n  }\n  b = b + 1;\n  a = a + 1;\n}\nconsole.log(\"a: \"+ a +\" times\");\nconsole.log(\"b: \"+ b +\" times\");"
+  },
+  "9005140": {
+   "kind": "choice",
+   "value": 90051401,
+   "text": "const score of scoreList"
+  },
+  "9005150": {
+   "kind": "code",
+   "value": "const scoreList = [40, 55, 67, 52, 120];\nlet sum = 0;\nfor (const score of scoreList) {\n  sum += score;\n}\nconsole.log(sum / scoreList.length);"
+  },
   "900510101": [
    "code",
    "let distance = 0;\nwhile (distance < 100) {\n  distance = distance + 6;\n  console.log(\"Walked a total of \" + distance + \"km\");\n}"
@@ -59802,55 +59832,59 @@
     "desc": "عكس وعرض قائمة الترتيب"
    }
   },
-  "90052010": [
-   "choice",
-   900520101
-  ],
-  "90052020": [
-   "choice",
-   900520201
-  ],
-  "90052030": [
-   "choice",
-   900520301
-  ],
-  "90052040": [
-   "choice",
-   900520401
-  ],
-  "90052050": [
-   "code",
-   "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nconsole.log(guestList.includes(\"Wilson\"));"
-  ],
-  "90052060": [
-   "code",
-   "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nguestList.sort();\nconsole.log(guestList);"
-  ],
+  "90052010": {
+   "kind": "choice",
+   "value": 900520101
+  },
+  "90052020": {
+   "kind": "choice",
+   "value": 900520201
+  },
+  "90052030": {
+   "kind": "choice",
+   "value": 900520301
+  },
+  "90052040": {
+   "kind": "choice",
+   "value": 900520401
+  },
+  "90052050": {
+   "kind": "code",
+   "value": "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nconsole.log(guestList.includes(\"Wilson\"));"
+  },
+  "90052060": {
+   "kind": "code",
+   "value": "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nguestList.sort();\nconsole.log(guestList);"
+  },
   "name": "مصفوفات متقدمة (includes, indexOf, sort, reverse)",
-  "9005210": [
-   "choice",
-   90052101
-  ],
-  "9005220": [
-   "choice",
-   90052201
-  ],
-  "9005230": [
-   "choice",
-   90052301
-  ],
-  "9005240": [
-   "choice",
-   90052401
-  ],
-  "9005250": [
-   "code",
-   "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nconsole.log(guestList.includes(\"Wilson\"));"
-  ],
-  "9005260": [
-   "code",
-   "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nguestList.sort();\nconsole.log(guestList);"
-  ],
+  "9005210": {
+   "kind": "choice",
+   "value": 90052101,
+   "text": "false"
+  },
+  "9005220": {
+   "kind": "choice",
+   "value": 90052201,
+   "text": "1"
+  },
+  "9005230": {
+   "kind": "choice",
+   "value": 90052301,
+   "text": "fruitList.sort();"
+  },
+  "9005240": {
+   "kind": "choice",
+   "value": 90052401,
+   "text": "numList.reverse();"
+  },
+  "9005250": {
+   "kind": "code",
+   "value": "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nconsole.log(guestList.includes(\"Wilson\"));"
+  },
+  "9005260": {
+   "kind": "code",
+   "value": "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nguestList.sort();\nconsole.log(guestList);"
+  },
   "900520101": [
    "code",
    "const wordList = [\"dog\", \"dog\", \"dog\", \"dog\", \"dog\", \"dag\", \"dog\", \"dog\"];\n\nconsole.log(wordList.includes(\"dag\"));"
@@ -59981,55 +60015,59 @@
     "desc": "إضافة Cody في البداية بـ unshift"
    }
   },
-  "90053010": [
-   "choice",
-   900530101
-  ],
-  "90053020": [
-   "choice",
-   900530201
-  ],
-  "90053030": [
-   "choice",
-   900530301
-  ],
-  "90053040": [
-   "choice",
-   900530401
-  ],
-  "90053050": [
-   "code",
-   "let letterList = [\"p\", \"r\", \"o\", \"g\", \"r\", \"a\", \"m\", \"y\"];\n\nletterList.pop();\nconsole.log(letterList);"
-  ],
-  "90053060": [
-   "code",
-   "let colorList = [\"red\", \"blue\", \"yellow\"];\n\ncolorList.unshift(\"green\");\nconsole.log(colorList);"
-  ],
+  "90053010": {
+   "kind": "choice",
+   "value": 900530101
+  },
+  "90053020": {
+   "kind": "choice",
+   "value": 900530201
+  },
+  "90053030": {
+   "kind": "choice",
+   "value": 900530301
+  },
+  "90053040": {
+   "kind": "choice",
+   "value": 900530401
+  },
+  "90053050": {
+   "kind": "code",
+   "value": "let letterList = [\"p\", \"r\", \"o\", \"g\", \"r\", \"a\", \"m\", \"y\"];\n\nletterList.pop();\nconsole.log(letterList);"
+  },
+  "90053060": {
+   "kind": "code",
+   "value": "let colorList = [\"red\", \"blue\", \"yellow\"];\n\ncolorList.unshift(\"green\");\nconsole.log(colorList);"
+  },
   "name": "تعديل عناصر المصفوفة (push, pop, shift, unshift)",
-  "9005310": [
-   "choice",
-   90053101
-  ],
-  "9005320": [
-   "choice",
-   90053201
-  ],
-  "9005330": [
-   "choice",
-   90053301
-  ],
-  "9005340": [
-   "choice",
-   90053401
-  ],
-  "9005350": [
-   "code",
-   "let letterList = [\"p\", \"r\", \"o\", \"g\", \"r\", \"a\", \"m\", \"y\"];\n\nletterList.pop();\nconsole.log(letterList);"
-  ],
-  "9005360": [
-   "code",
-   "let colorList = [\"red\", \"blue\", \"yellow\"];\n\ncolorList.unshift(\"green\");\nconsole.log(colorList);"
-  ],
+  "9005310": {
+   "kind": "choice",
+   "value": 90053101,
+   "text": "letterList.push(\"dog\");"
+  },
+  "9005320": {
+   "kind": "choice",
+   "value": 90053201,
+   "text": "letterList.pop();"
+  },
+  "9005330": {
+   "kind": "choice",
+   "value": 90053301,
+   "text": "cat,bird"
+  },
+  "9005340": {
+   "kind": "choice",
+   "value": 90053401,
+   "text": "letterList.unshift(\"diary\");"
+  },
+  "9005350": {
+   "kind": "code",
+   "value": "let letterList = [\"p\", \"r\", \"o\", \"g\", \"r\", \"a\", \"m\", \"y\"];\n\nletterList.pop();\nconsole.log(letterList);"
+  },
+  "9005360": {
+   "kind": "code",
+   "value": "let colorList = [\"red\", \"blue\", \"yellow\"];\n\ncolorList.unshift(\"green\");\nconsole.log(colorList);"
+  },
   "900530103": [
    "code",
    "const sandwichIngredients = [\"bread\", \"lettuce\", \"tomato\", \"cheese\"];\n\nsandwichIngredients.push(\"mayo\");\nconsole.log(\"Sandwich Ingredients\");\nconsole.log(sandwichIngredients);"
@@ -60176,71 +60214,75 @@
     "desc": "إضافة mushroom في البداية بـ unshift"
    }
   },
-  "90054010": [
-   "choice",
-   900540101
-  ],
-  "90054020": [
-   "choice",
-   900540201
-  ],
-  "90054030": [
-   "choice",
-   900540301
-  ],
-  "90054040": [
-   "choice",
-   900540401
-  ],
-  "90054050": [
-   "code",
-   "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nconsole.log(guestList.includes(\"Wilson\"));"
-  ],
-  "90054060": [
-   "code",
-   "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nguestList.sort();\nconsole.log(guestList);"
-  ],
-  "90054070": [
-   "code",
-   "let letterList = [\"p\", \"r\", \"o\", \"g\", \"r\", \"a\", \"m\", \"y\"];\n\nletterList.pop();\nconsole.log(letterList);"
-  ],
-  "90054080": [
-   "code",
-   "let colorList = [\"red\", \"blue\", \"yellow\"];\n\ncolorList.unshift(\"green\");\nconsole.log(colorList);"
-  ],
+  "90054010": {
+   "kind": "choice",
+   "value": 900540101
+  },
+  "90054020": {
+   "kind": "choice",
+   "value": 900540201
+  },
+  "90054030": {
+   "kind": "choice",
+   "value": 900540301
+  },
+  "90054040": {
+   "kind": "choice",
+   "value": 900540401
+  },
+  "90054050": {
+   "kind": "code",
+   "value": "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nconsole.log(guestList.includes(\"Wilson\"));"
+  },
+  "90054060": {
+   "kind": "code",
+   "value": "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nguestList.sort();\nconsole.log(guestList);"
+  },
+  "90054070": {
+   "kind": "code",
+   "value": "let letterList = [\"p\", \"r\", \"o\", \"g\", \"r\", \"a\", \"m\", \"y\"];\n\nletterList.pop();\nconsole.log(letterList);"
+  },
+  "90054080": {
+   "kind": "code",
+   "value": "let colorList = [\"red\", \"blue\", \"yellow\"];\n\ncolorList.unshift(\"green\");\nconsole.log(colorList);"
+  },
   "name": "مراجعة الفصلين 52-53",
-  "9005410": [
-   "choice",
-   90054101
-  ],
-  "9005420": [
-   "choice",
-   90054201
-  ],
-  "9005430": [
-   "choice",
-   90054301
-  ],
-  "9005440": [
-   "choice",
-   90054401
-  ],
-  "9005450": [
-   "code",
-   "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nconsole.log(guestList.includes(\"Wilson\"));"
-  ],
-  "9005460": [
-   "code",
-   "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nguestList.sort();\nconsole.log(guestList);"
-  ],
-  "9005470": [
-   "code",
-   "let letterList = [\"p\", \"r\", \"o\", \"g\", \"r\", \"a\", \"m\", \"y\"];\n\nletterList.pop();\nconsole.log(letterList);"
-  ],
-  "9005480": [
-   "code",
-   "let colorList = [\"red\", \"blue\", \"yellow\"];\n\ncolorList.unshift(\"green\");\nconsole.log(colorList);"
-  ],
+  "9005410": {
+   "kind": "choice",
+   "value": 90054101,
+   "text": "numList.reverse();"
+  },
+  "9005420": {
+   "kind": "choice",
+   "value": 90054201,
+   "text": "1"
+  },
+  "9005430": {
+   "kind": "choice",
+   "value": 90054301,
+   "text": "orange,banana"
+  },
+  "9005440": {
+   "kind": "choice",
+   "value": 90054401,
+   "text": "letterList.push(\"apple\");"
+  },
+  "9005450": {
+   "kind": "code",
+   "value": "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nconsole.log(guestList.includes(\"Wilson\"));"
+  },
+  "9005460": {
+   "kind": "code",
+   "value": "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nguestList.sort();\nconsole.log(guestList);"
+  },
+  "9005470": {
+   "kind": "code",
+   "value": "let letterList = [\"p\", \"r\", \"o\", \"g\", \"r\", \"a\", \"m\", \"y\"];\n\nletterList.pop();\nconsole.log(letterList);"
+  },
+  "9005480": {
+   "kind": "code",
+   "value": "let colorList = [\"red\", \"blue\", \"yellow\"];\n\ncolorList.unshift(\"green\");\nconsole.log(colorList);"
+  },
   "900540101": [
    "code",
    "const wordList = [\"ball\", \"ball\", \"ball\", \"ball\", \"bell\", \"ball\", \"ball\"];\n\nconsole.log(wordList.includes(\"bell\"));"

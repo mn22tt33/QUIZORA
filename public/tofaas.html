@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>QUIZORA · بوابة حل امتحان توفاس</title>
+  <style>
+    :root {
+      --bg: #070b18;
+      --card: #111936;
+      --border: rgba(129, 140, 248, 0.35);
+      --primary: #6366f1;
+      --primary2: #4f46e5;
+      --green: #22c55e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #1e1b4b 0%, var(--bg) 65%);
+      color: var(--text);
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .shell {
+      width: 100%;
+      max-width: 460px;
+      background: linear-gradient(165deg, var(--card) 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 24px 55px rgba(2, 6, 23, 0.75);
+      overflow: hidden;
+    }
+    .topbar {
+      padding: 15px 18px;
+      background: rgba(15, 23, 42, 0.92);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 900;
+      font-size: 16px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+    .back-link {
+      color: #c7d2fe;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(99, 102, 241, 0.18);
+    }
+    .content {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .hero-note {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #dcfce7;
+    }
+    .launch-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      text-decoration: none;
+      border: 0;
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 16.5px;
+      color: #fff;
+      cursor: pointer;
+      transition: transform .12s;
+    }
+    .launch-btn:active { transform: scale(.98); }
+    .launch-main {
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+      box-shadow: 0 12px 26px rgba(79, 70, 229, 0.42);
+    }
+    .launch-mock {
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+      box-shadow: 0 10px 22px rgba(14, 165, 233, 0.3);
+      font-size: 15px;
+      padding: 14px 16px;
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(148, 163, 184, 0.2);
+    }
+    .btn-ghost {
+      width: 100%;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 11px 13px;
+      background: rgba(148, 163, 184, 0.08);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fallback-box {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+    }
+    .fallback-box.open { display: flex; }
+    textarea {
+      width: 100%;
+      background: #091024;
+      color: #f8fafc;
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .btn-solve {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px;
+      background: #10b981;
+      color: #fff;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .result-card {
+      display: none;
+      background: rgba(15, 23, 42, 0.95);
+      border: 2px solid rgba(34, 197, 94, 0.75);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .result-card.is-error { border-color: rgba(248, 113, 113, 0.65); }
+    .result-num { font-size: 24px; font-weight: 900; color: #4ade80; margin-bottom: 6px; }
+    .result-card.is-error .result-num { color: #fca5a5; font-size: 16px; }
+    .result-text {
+      background: #1e293b;
+      padding: 9px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      word-break: break-word;
+      direction: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand"><span class="dot"></span><span>QUIZORA · بوابة توفاس</span></div>
+      <a class="back-link" href="/">الرجوع للموقع</a>
+    </div>
+
+    <div class="content">
+      <div class="hero-note">
+        ✅ <b>يعمل مباشرة على الهاتف والتابلت والكمبيوتر بدون أي إضافة!</b><br />
+        اضغط لفتح الامتحان، وسيظهر لك زر <b>«⚡ احصل على الإجابة»</b> عائماً أسفل الشاشة داخل صفحة الامتحان نفسها.
+      </div>
+
+      <a class="launch-btn launch-main" id="open-official" href="/tofaas-proxy/egy.programming-testing.com/">
+        🚀 فتح امتحان توفاس الرسمي (أولى بكالوريا)
+      </a>
+
+      <a class="launch-btn launch-mock" id="open-mock" href="/tofaas-proxy/egy.learning.programming-sc.com/">
+        📘 فتح الامتحان التجريبي (Mock Exam)
+      </a>
+
+      <div class="divider">أو</div>
+
+      <button type="button" class="btn-ghost" id="toggle-fallback">📋 حل يدوي سريع (نسخ ولصق السؤال)</button>
+
+      <div class="fallback-box" id="fallback-box">
+        <textarea id="raw-input" rows="4" placeholder="الصق نص السؤال والاختيارات هنا وسيتم الحل فوراً..."></textarea>
+        <button type="button" class="btn-solve" id="solve-btn">🔎 احصل على الإجابة</button>
+        <div class="result-card" id="result-card">
+          <div class="result-num" id="result-num"></div>
+          <div class="result-text" id="result-text"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const apiBase =
+        location.hostname === "127.0.0.1" || location.hostname === "localhost"
+          ? location.origin
+          : "https://api.quizora.online";
+
+      // على الإنتاج نوجه البروكسي إلى السيرفر (apiBase) إذا كان مختلفاً عن الدومين الثابت
+      document.getElementById("open-official").href = apiBase + "/tofaas-proxy/egy.programming-testing.com/";
+      document.getElementById("open-mock").href = apiBase + "/tofaas-proxy/egy.learning.programming-sc.com/";
+
+      const box = document.getElementById("fallback-box");
+      const rawEl = document.getElementById("raw-input");
+      const solveBtn = document.getElementById("solve-btn");
+      const resCard = document.getElementById("result-card");
+      const resNum = document.getElementById("result-num");
+      const resText = document.getElementById("result-text");
+
+      document.getElementById("toggle-fallback").onclick = function () {
+        box.classList.toggle("open");
+        if (box.classList.contains("open")) rawEl.focus();
+      };
+
+      async function solveNow() {
+        const rawText = rawEl.value.trim();
+        if (!rawText) return;
+        solveBtn.disabled = true;
+        solveBtn.textContent = "⏳ جاري الحل...";
+        try {
+          const r = await fetch(apiBase + "/api/tofaas/solve", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ raw_text: rawText })
+          });
+          const d = await r.json();
+          resCard.style.display = "block";
+          if (!d || !d.ok) {
+            resCard.classList.add("is-error");
+            resNum.textContent = "تعذر الحل";
+            resText.textContent = (d && d.error) || "تأكد من لصق السؤال مع الاختيارات.";
+            return;
+          }
+          resCard.classList.remove("is-error");
+          resNum.textContent = "الإجابة رقم: " + d.choice_number;
+          resText.textContent = d.answer_text;
+        } catch (e) {
+          resCard.style.display = "block";
+          resCard.classList.add("is-error");
+          resNum.textContent = "تعذر الاتصال";
+          resText.textContent = "تأكد من تشغيل السيرفر.";
+        } finally {
+          solveBtn.disabled = false;
+          solveBtn.textContent = "🔎 احصل على الإجابة";
+        }
+      }
+
+      solveBtn.onclick = solveNow;
+      rawEl.addEventListener("paste", function () {
+        setTimeout(function () {
+          if (rawEl.value.trim().length > 5) solveNow();
+        }, 60);
+      });
+    })();
+  </script>
+</body>
+</html>
