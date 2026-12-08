@@ -71,12 +71,23 @@ class _UrllibRequest:
 
 
 class _UrllibSession:
-    """جلسة HTTP خالصة (urllib) بديلة عن جلسة Playwright — بدون متصفح ولا مكتبات خارجية."""
+    """جلسة HTTP سريعة مع Keep-Alive (عبر requests.Session مع fallback إلى urllib)."""
     def __init__(self):
         self.jar = http.cookiejar.CookieJar()
         self.opener = urllib.request.build_opener(
             urllib.request.HTTPCookieProcessor(self.jar)
         )
+        self._rs = None
+        try:
+            import requests
+            from requests.adapters import HTTPAdapter
+            sess = requests.Session()
+            adapter = HTTPAdapter(pool_connections=16, pool_maxsize=16)
+            sess.mount("https://", adapter)
+            sess.mount("http://", adapter)
+            self._rs = sess
+        except Exception:
+            self._rs = None
         self.request = _UrllibRequest(self)
 
     def _full(self, url):
@@ -87,7 +98,18 @@ class _UrllibSession:
         body = None
         if data is not None and method != "GET":
             body = data.encode("utf-8") if isinstance(data, str) else data
-        req = urllib.request.Request(self._full(url), data=body, method=method)
+        full_url = self._full(url)
+        if self._rs is not None:
+            try:
+                r = self._rs.request(method, full_url, data=body, headers=headers or {}, timeout=30)
+                try:
+                    parsed = r.json()
+                except Exception:
+                    parsed = None
+                return _UrllibResp(r.status_code, parsed)
+            except Exception:
+                return _UrllibResp(0, None)
+        req = urllib.request.Request(full_url, data=body, method=method)
         for k, v in (headers or {}).items():
             req.add_header(k, v)
         try:
@@ -109,7 +131,11 @@ class _UrllibSession:
             return _UrllibResp(0, None)
 
     def dispose(self):
-        pass
+        if self._rs is not None:
+            try:
+                self._rs.close()
+            except Exception:
+                pass
 # المواد المدعومة. لكل مادة ملفاها الخاصان حتى لا تختلط أرقام الأسئلة بينها.
 SUBJECTS = {
     "7": {
@@ -626,7 +652,7 @@ class Solver:
                             f"بانتظار فتح بقية البنود على المنصة ({done}/{total}) — فحص {propagation_waits}/4...",
                             "info",
                         )
-                        time.sleep(1.5)
+                        time.sleep(0.5)
                         continue
 
                     incomplete = max(total - done, 0)
@@ -698,7 +724,7 @@ class Solver:
                             f"{MAX_ITEM_ATTEMPTS} محاولات.",
                             "error",
                         )
-                    self._bank_save()
+                self._bank_save()
 
             self.log("تم إيقاف العملية بطلب منك — جرى حفظ ما اكتمل.", "info")
             return False, "أوقفت العملية — حفظ ما اكتمل."
@@ -789,6 +815,7 @@ class Solver:
             rid_attempt = resp.get("id")
             tq_list = data.get("test_questions") or []
             unknown = 0
+            answer_jobs = []
             for qi, tq in enumerate(tq_list):
                 qid = tq.get("id")
                 opt = self.bank["test"].get(qid)
@@ -804,11 +831,27 @@ class Solver:
                         opt = opts[(attempts - 1 + qi) % len(opts)]["id"]
                 if opt is None:
                     continue
-                self.context.request.put(
-                    BASE + f"/api/v1/tests/{tid}/questions/{qid}/answer",
-                    headers=self._headers(),
-                    data=json.dumps({"selected_option_id": opt}),
-                )
+                answer_jobs.append((qid, opt))
+
+            if len(answer_jobs) > 1 and self.browser is None:
+                from concurrent.futures import ThreadPoolExecutor
+                hdrs = self._headers()
+                def _send_ans(pair):
+                    q_id, o_id = pair
+                    return self.context.request.put(
+                        BASE + f"/api/v1/tests/{tid}/questions/{q_id}/answer",
+                        headers=hdrs,
+                        data=json.dumps({"selected_option_id": o_id}),
+                    )
+                with ThreadPoolExecutor(max_workers=min(6, len(answer_jobs))) as pool:
+                    list(pool.map(_send_ans, answer_jobs))
+            else:
+                for qid, opt in answer_jobs:
+                    self.context.request.put(
+                        BASE + f"/api/v1/tests/{tid}/questions/{qid}/answer",
+                        headers=self._headers(),
+                        data=json.dumps({"selected_option_id": opt}),
+                    )
             rs = self.context.request.post(BASE + f"/api/v1/tests/{tid}/submit", headers=self._headers(), data="{}")
             ds, _ = self._ok(rs)
             sdata = (ds or {}).get("data") or {}
