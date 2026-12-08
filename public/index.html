@@ -2854,7 +2854,8 @@ gtag("consent","default",{"ad_storage":"denied","ad_user_data":"denied","ad_pers
       { key:"standard_1", name:"باقة طالب واحد", price_egp:15, solves:1, vip:false, description:"حل طالب واحد ويوقف في الدور الطبيعي ويبدأ حسب ترتيبه." },
       { key:"standard_3", name:"باقة 3 طلاب", price_egp:25, solves:3, vip:false, description:"حل 3 طلاب ويوقف في الدور الطبيعي ويبدأ حسب ترتيبه." },
       { key:"standard_5", name:"باقة 5 طلاب", price_egp:40, solves:5, vip:false, description:"حل 5 طلاب ويوقف في الدور الطبيعي ويبدأ حسب ترتيبه." },
-      { key:"standard_10", name:"باقة 10 طلاب", price_egp:70, solves:10, vip:false, description:"حل 10 طلاب ويوقف في الدور الطبيعي ويبدأ حسب ترتيبه." }
+      { key:"standard_10", name:"باقة 10 طلاب", price_egp:70, solves:10, vip:false, description:"حل 10 طلاب ويوقف في الدور الطبيعي ويبدأ حسب ترتيبه." },
+      { key:"g2_bundle_3", name:"باقة تانية بكالوريا الشاملة", price_egp:35, solves:3, vip:false, description:"حل الثقافة المالية + Python + JavaScript لتانية بكالوريا فقط (كل مادة على حدة)." }
     ];
     var vipPlans = [
       { key:"vip_1", name:"طالب واحد", price_egp:25, solves:1, vip:true, description:"حل طالب واحد بدون انتظار الدور." },
@@ -3025,9 +3026,31 @@ gtag("consent","default",{"ad_storage":"denied","ad_user_data":"denied","ad_pers
     return subscriptionRequest;
   }
 
-  function checkSubscriptionAllowance(){
+  function checkSubscriptionAllowance(neededCount, alertId){
     if (!subscriptionStatusData) return true;
     if (subscriptionStatusData.unlimited) return true;
+    var sub = subscriptionStatusData.subscription;
+    if (sub && String(sub.plan_key || "").toLowerCase() === "g2_bundle_3") {
+      if (state.year !== "second") {
+        var msg1 = "باقة تانية بكالوريا الشاملة مخصصة للصف الثاني بكالوريا فقط ولا تعمل مع الصف الأول.";
+        if (alertId) showAlert(alertId, msg1); else toast(msg1);
+        return false;
+      }
+      if (state.type === "both" || state.type === "game" || (state.type === "qureo" && (!state.courses || state.courses.length !== 1))) {
+        var msg2 = "باقة تانية بكالوريا الشاملة تتيح حل كل مادة على حدة (الثقافة المالية أو Python أو JavaScript). اختر مادة واحدة فقط.";
+        if (alertId) showAlert(alertId, msg2); else toast(msg2);
+        return false;
+      }
+      var reqSub = state.type === "spx" ? "spx" : (state.courses && state.courses[0]) || "";
+      var usedSubs = Array.isArray(sub.used_subjects) ? sub.used_subjects : [];
+      if (reqSub && usedSubs.indexOf(reqSub) !== -1) {
+        var names = { spx: "الثقافة المالية", Python: "Python", JavaScript: "JavaScript" };
+        var rem = ["spx", "Python", "JavaScript"].filter(function(s){ return usedSubs.indexOf(s) === -1; }).map(function(s){ return names[s]; });
+        var msg3 = "لقد استخدمت حل مادة (" + (names[reqSub] || reqSub) + ") بالفعل ضمن باقتك. المتبقي لك: " + (rem.length ? rem.join("، ") : "لا يوجد");
+        if (alertId) showAlert(alertId, msg3); else toast(msg3);
+        return false;
+      }
+    }
     return subscriptionStatusData.can_solve === true;
   }
 
@@ -4698,6 +4721,7 @@ gtag("consent","default",{"ad_storage":"denied","ad_user_data":"denied","ad_pers
     var payload = {
       client_id: state.clientId,
       mode: state.type,
+      year: state.year || "",
       accounts: complete.map(function(a){ return { code: a.code, password: a.password }; }),
       concurrency: DEFAULT_CONCURRENCY,
       lang: state.lang,

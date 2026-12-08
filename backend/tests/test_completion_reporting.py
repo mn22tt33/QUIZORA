@@ -1820,6 +1820,37 @@ class CompletionReportingTests(unittest.TestCase):
         self.assertEqual(pl_36["lang"], "html")
         self.assertIn("Sports Festival Program", pl_36["answer"])
 
+    def test_g2_bundle_3_tracks_each_subject_and_expires_after_three(self):
+        users = {
+            "01011223344": {
+                "id": "u_01011223344",
+                "phone": "01011223344",
+                "name": "طالب تانية",
+                "subscription_active": True,
+                "subscription_status": "active",
+                "subscription_plan": "g2_bundle_3",
+                "subscription_solves": 3,
+                "subscription_remaining": 3,
+                "subscription_used": 0,
+                "subscription_used_subjects": [],
+            }
+        }
+        with patch.object(server, "_load_auth_users", return_value=users), \
+             patch.object(server, "_save_auth_users"), \
+             patch.object(server, "_save_success_quota"):
+            server._record_user_successful_solve({"mode": "qureo", "detail": "Python", "_owner_phone": "01011223344"}, 1700000001.0)
+            self.assertEqual(users["01011223344"]["subscription_remaining"], 2)
+            self.assertEqual(users["01011223344"]["subscription_used_subjects"], ["Python"])
+
+            server._record_user_successful_solve({"mode": "spx", "detail": "الثقافة المالية", "_owner_phone": "01011223344"}, 1700000002.0)
+            self.assertEqual(users["01011223344"]["subscription_remaining"], 1)
+            self.assertEqual(users["01011223344"]["subscription_used_subjects"], ["Python", "spx"])
+
+            server._record_user_successful_solve({"mode": "qureo", "detail": "JavaScript", "_owner_phone": "01011223344"}, 1700000003.0)
+            self.assertEqual(users["01011223344"]["subscription_remaining"], 0)
+            self.assertFalse(users["01011223344"]["subscription_active"])
+            self.assertEqual(users["01011223344"]["subscription_used_subjects"], ["Python", "spx", "JavaScript"])
+
 
 if __name__ == "__main__":
     unittest.main()

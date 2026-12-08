@@ -434,6 +434,15 @@ LOCAL_SUBSCRIPTION_PLANS = {
     "vip_5": {"key": "vip_5", "name": "VIP — 5 طلاب (بدون دور) — 50 جنيه", "price_egp": 50, "solves": 5, "vip": True},
     "vip_10": {"key": "vip_10", "name": "VIP — 10 طلاب (بدون دور) — 80 جنيه", "price_egp": 80, "solves": 10, "vip": True},
     "vip_35": {"key": "vip_35", "name": "VIP — 35 طالب (بدون دور) — 250 جنيه", "price_egp": 250, "solves": 35, "vip": True},
+    "g2_bundle_3": {
+        "key": "g2_bundle_3",
+        "name": "باقة تانية بكالوريا الشاملة (الثقافة + JS + Python) — 35 جنيه",
+        "price_egp": 35,
+        "solves": 3,
+        "vip": False,
+        "grade_only": "second",
+        "allowed_subjects": ["spx", "Python", "JavaScript"],
+    },
 }
 
 def _load_subscription_codes():
@@ -1469,6 +1478,20 @@ def _record_user_successful_solve(acct, completed_at):
                     new_rem = rem_solves - 1
                     u["subscription_used"] = int(u.get("subscription_used", 0)) + 1
                     u["subscription_remaining"] = new_rem
+                    if str(u.get("subscription_plan") or "").lower() == "g2_bundle_3":
+                        used_subs = list(u.get("subscription_used_subjects") or [])
+                        acct_mode = str(acct.get("mode") or "").lower()
+                        acct_detail = str(acct.get("detail") or "")
+                        solved_sub = ""
+                        if acct_mode == "spx":
+                            solved_sub = "spx"
+                        elif "Python" in acct_detail:
+                            solved_sub = "Python"
+                        elif "JavaScript" in acct_detail:
+                            solved_sub = "JavaScript"
+                        if solved_sub and solved_sub not in used_subs:
+                            used_subs.append(solved_sub)
+                        u["subscription_used_subjects"] = used_subs
                     if new_rem > 0:
                         _ORIG_STDOUT.write(f"[subscription] تم استهلاك حل ناجح للمستخدم {digits}. المتبقي: {new_rem} حلول.\n")
                     else:
@@ -3580,6 +3603,8 @@ def make_handler():
                             "remaining": rem,
                             "used": int(u_entry.get("subscription_used", 0)),
                             "solves": int(u_entry.get("subscription_solves", rem)),
+                            "used_subjects": list(u_entry.get("subscription_used_subjects") or []),
+                            "grade_only": str(plan_meta.get("grade_only") or ""),
                             "is_vip": plan_k.startswith("vip_") or bool(plan_meta.get("vip")),
                             "status": "active"
                         }
@@ -4198,6 +4223,7 @@ def make_handler():
                         u_rec["subscription_solves"] = solves_count
                         u_rec["subscription_remaining"] = solves_count
                         u_rec["subscription_used"] = 0
+                        u_rec["subscription_used_subjects"] = []
                         u_rec["subscription_started_at"] = time.time()
                         u_rec.pop("subscription_canceled_at", None)
                         all_users[clean_digits] = u_rec
@@ -4859,6 +4885,39 @@ def make_handler():
                     plan_k = str(user_record.get("subscription_plan") or "").lower()
                     if plan_k.startswith("vip_") or user_record.get("is_vip") is True:
                         is_vip_plan = True
+
+                # قيود باقة تانية بكالوريا الشاملة (g2_bundle_3): تانية فقط + مادة واحدة في كل مرة
+                if has_paid_subscription and user_record and str(user_record.get("subscription_plan") or "").lower() == "g2_bundle_3":
+                    req_year = str(data.get("year") or "").strip().lower()
+                    if req_year == "first" or mode == "qureo2" or scope in ("20", "1-20", "42", "1-42") or max_chapters in (20, 42):
+                        self._json(400, {
+                            "ok": False,
+                            "message": "باقة تانية بكالوريا الشاملة مخصصة للصف الثاني بكالوريا فقط، ولا يمكن استخدامها للصف الأول.",
+                        })
+                        return
+                    if mode in ("both", "game"):
+                        self._json(400, {
+                            "ok": False,
+                            "message": "باقة تانية بكالوريا الشاملة تتيح حل كل مادة على حدة (الثقافة المالية أو Python أو JavaScript). اختر مادة واحدة فقط في المرة الواحدة.",
+                        })
+                        return
+                    if mode == "qureo" and len(courses) != 1:
+                        self._json(400, {
+                            "ok": False,
+                            "message": "باقة تانية بكالوريا الشاملة تتيح حل Python أو JavaScript كل مادة على حدة في المرة الواحدة.",
+                        })
+                        return
+                    req_sub = "spx" if mode == "spx" else (courses[0] if courses else "")
+                    used_subs = list(user_record.get("subscription_used_subjects") or [])
+                    if req_sub and req_sub in used_subs:
+                        sub_labels = {"spx": "الثقافة المالية", "Python": "Python", "JavaScript": "JavaScript"}
+                        rem_labels = [sub_labels[s] for s in ("spx", "Python", "JavaScript") if s not in used_subs]
+                        rem_txt = "، ".join(rem_labels) if rem_labels else "لا توجد مواد متبقية"
+                        self._json(400, {
+                            "ok": False,
+                            "message": f"لقد استخدمت حل مادة ({sub_labels.get(req_sub, req_sub)}) بالفعل ضمن باقة تانية بكالوريا الشاملة. المتبقي لك: {rem_txt}.",
+                        })
+                        return
 
                 # التحقق المسبق في الخلفية من صحة كود الطالب وكلمة المرور على منصة Qureo قبل وضعه في الدور
                 if mode in ("qureo", "qureo2", "both", "game"):
