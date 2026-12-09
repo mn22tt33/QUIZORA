@@ -2,227 +2,368 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>QUIZORA · بوابة حل امتحان توفاس</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>QUIZORA Browser · متصفح توفاس</title>
   <style>
-    :root {
-      --bg: #070b18;
-      --card: #111936;
-      --border: rgba(129, 140, 248, 0.35);
-      --primary: #6366f1;
-      --primary2: #4f46e5;
-      --green: #22c55e;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-    }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
+    html, body {
       margin: 0;
-      min-height: 100vh;
-      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
-      background: radial-gradient(circle at top, #1e1b4b 0%, var(--bg) 65%);
-      color: var(--text);
-      padding: 14px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    .shell {
+      padding: 0;
       width: 100%;
-      max-width: 460px;
-      background: linear-gradient(165deg, var(--card) 0%, #0f172a 100%);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      box-shadow: 0 24px 55px rgba(2, 6, 23, 0.75);
+      height: 100%;
       overflow: hidden;
-    }
-    .topbar {
-      padding: 15px 18px;
-      background: rgba(15, 23, 42, 0.92);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-weight: 900;
-      font-size: 16px;
-    }
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 10px var(--green);
-    }
-    .back-link {
-      color: #c7d2fe;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 10px;
-      background: rgba(99, 102, 241, 0.18);
-    }
-    .content {
-      padding: 18px;
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background: #202124;
+      color: #e8eaed;
       display: flex;
       flex-direction: column;
-      gap: 13px;
     }
-    .hero-note {
-      background: rgba(34, 197, 94, 0.1);
-      border: 1px solid rgba(34, 197, 94, 0.28);
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-      line-height: 1.7;
-      color: #dcfce7;
-    }
-    .launch-btn {
+    /* شريط التبويبات - تصميم متصفح Chrome */
+    .tab-strip {
       display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      padding: 6px 8px 0;
+      background: #17181b;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-shrink: 0;
+      min-height: 40px;
+    }
+    .tab-strip::-webkit-scrollbar { display: none; }
+    .tabs-list {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      flex: 1;
+      min-width: 0;
+    }
+    .browser-tab {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      max-width: 220px;
+      min-width: 105px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 9px 9px 0 0;
+      background: #25272b;
+      color: #9aa0a6;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      transition: background .12s;
+    }
+    .browser-tab:hover { background: #2d3036; }
+    .browser-tab.active {
+      background: #323639;
+      color: #f8fafc;
+    }
+    .tab-ico { font-size: 13px; flex-shrink: 0; }
+    .tab-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+    .tab-close {
+      background: transparent;
+      border: 0;
+      color: #9aa0a6;
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      width: 100%;
-      text-decoration: none;
+    }
+    .tab-close:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+    .new-tab-btn {
+      background: transparent;
+      color: #bdc1c6;
       border: 0;
-      border-radius: 16px;
-      padding: 16px 18px;
-      font-family: inherit;
-      font-weight: 900;
-      font-size: 16.5px;
-      color: #fff;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      font-size: 20px;
+      line-height: 1;
       cursor: pointer;
-      transition: transform .12s;
+      margin: 0 4px 3px;
+      flex-shrink: 0;
     }
-    .launch-btn:active { transform: scale(.98); }
-    .launch-main {
-      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
-      box-shadow: 0 12px 26px rgba(79, 70, 229, 0.42);
-    }
-    .launch-mock {
-      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
-      box-shadow: 0 10px 22px rgba(14, 165, 233, 0.3);
-      font-size: 15px;
-      padding: 14px 16px;
-    }
-    .divider {
+    .new-tab-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+
+    /* شريط الأدوات والعنوان */
+    .toolbar {
       display: flex;
       align-items: center;
-      gap: 10px;
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 4px;
+      gap: 6px;
+      padding: 6px 10px;
+      background: #323639;
+      border-bottom: 1px solid #1a1b1e;
+      flex-shrink: 0;
     }
-    .divider::before, .divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: rgba(148, 163, 184, 0.2);
-    }
-    .btn-ghost {
-      width: 100%;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 12px;
-      padding: 11px 13px;
-      background: rgba(148, 163, 184, 0.08);
-      color: #cbd5e1;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
+    .tool-btn {
+      background: transparent;
+      color: #e8eaed;
+      border: 0;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      font-size: 15px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
     }
-    .fallback-box {
+    .tool-btn:hover { background: rgba(255, 255, 255, 0.1); }
+    .tool-pill {
+      background: rgba(99, 102, 241, 0.25);
+      color: #c7d2fe;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tool-pill:hover { background: rgba(99, 102, 241, 0.4); }
+    .omnibox {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #202124;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 2px 12px;
+      min-width: 0;
+      height: 34px;
+    }
+    .omnibox:focus-within { border-color: #8ab4f8; }
+    .lock-ico { font-size: 12px; color: #81c995; flex-shrink: 0; }
+    .url-input {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: #e8eaed;
+      font-size: 13px;
+      outline: none;
+      direction: ltr;
+      text-align: left;
+      min-width: 0;
+    }
+
+    /* شريط التحميل الرفيع */
+    .load-bar {
+      height: 2px;
+      width: 0%;
+      background: #8ab4f8;
+      transition: width .25s ease, opacity .2s;
+      flex-shrink: 0;
+    }
+    .load-bar.loading { width: 75%; opacity: 1; }
+    .load-bar.done { width: 100%; opacity: 0; }
+
+    /* مساحة العرض */
+    .viewport-wrap {
+      flex: 1;
+      position: relative;
+      background: #fff;
+      min-height: 0;
+    }
+    iframe#browser-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #fff;
+    }
+
+    /* صفحة التبويب الجديد مثل Chrome */
+    .newtab-page {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, #1e2433 0%, #17181b 70%);
       display: none;
       flex-direction: column;
-      gap: 10px;
-      padding: 12px;
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 14px;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 20px;
+      overflow-y: auto;
     }
-    .fallback-box.open { display: flex; }
-    textarea {
+    .newtab-page.active { display: flex; }
+    .ntp-logo {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #a5b4fc, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .ntp-search {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      background: #2b2d31;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 4px 14px;
+    }
+    .ntp-search input {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font-size: 14px;
+      padding: 9px;
+      outline: none;
+      direction: ltr;
+      text-align: left;
+    }
+    .ntp-tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 540px;
+    }
+    .ntp-tile {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      color: #f8fafc;
+      font-family: inherit;
+      transition: transform .12s, background .15s;
+    }
+    .ntp-tile:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-2px); }
+    .ntp-tile .ico { font-size: 26px; margin-bottom: 6px; }
+    .ntp-tile .lbl { font-size: 13px; font-weight: 800; }
+    .ntp-tile .sub { font-size: 11px; color: #9aa0a6; margin-top: 2px; direction: ltr; }
+
+    /* نافذة الحل اليدوي السريع */
+    .manual-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(2, 6, 23, 0.72);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .manual-modal.open { display: flex; }
+    .manual-card {
+      width: 100%;
+      max-width: 440px;
+      background: #111936;
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .manual-head { display: flex; justify-content: space-between; align-items: center; font-weight: 900; }
+    .manual-card textarea {
       width: 100%;
       background: #091024;
-      color: #f8fafc;
-      border: 1.5px solid rgba(148, 163, 184, 0.28);
-      border-radius: 12px;
-      padding: 11px 12px;
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
-    }
-    .btn-solve {
-      width: 100%;
-      border: 0;
-      border-radius: 12px;
-      padding: 12px;
-      background: #10b981;
       color: #fff;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 10px;
+      padding: 10px;
       font-family: inherit;
-      font-weight: 900;
-      font-size: 15px;
-      cursor: pointer;
+      font-size: 13.5px;
     }
-    .result-card {
+    .manual-res {
       display: none;
-      background: rgba(15, 23, 42, 0.95);
-      border: 2px solid rgba(34, 197, 94, 0.75);
-      border-radius: 14px;
-      padding: 12px;
+      background: #0f172a;
+      border: 2px solid #22c55e;
+      border-radius: 12px;
+      padding: 10px;
       text-align: center;
     }
-    .result-card.is-error { border-color: rgba(248, 113, 113, 0.65); }
-    .result-num { font-size: 24px; font-weight: 900; color: #4ade80; margin-bottom: 6px; }
-    .result-card.is-error .result-num { color: #fca5a5; font-size: 16px; }
-    .result-text {
-      background: #1e293b;
-      padding: 9px;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 700;
-      word-break: break-word;
-      direction: auto;
-    }
+    .manual-res .num { font-size: 22px; font-weight: 900; color: #4ade80; }
+    .manual-res .txt { font-size: 13.5px; margin-top: 5px; word-break: break-word; direction: auto; }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <div class="topbar">
-      <div class="brand"><span class="dot"></span><span>QUIZORA · بوابة توفاس</span></div>
-      <a class="back-link" href="/">الرجوع للموقع</a>
-    </div>
+  <div class="tab-strip">
+    <div class="tabs-list" id="tabs-list"></div>
+    <button type="button" class="new-tab-btn" id="add-tab-btn" title="تبويب جديد">+</button>
+  </div>
 
-    <div class="content">
-      <div class="hero-note">
-        ✅ <b>يعمل مباشرة على الهاتف والتابلت والكمبيوتر بدون أي إضافة!</b><br />
-        اضغط لفتح الامتحان، وسيظهر لك زر <b>«⚡ احصل على الإجابة»</b> عائماً أسفل الشاشة داخل صفحة الامتحان نفسها.
+  <div class="toolbar">
+    <button type="button" class="tool-btn" id="back-btn" title="رجوع">→</button>
+    <button type="button" class="tool-btn" id="fwd-btn" title="تقدم">←</button>
+    <button type="button" class="tool-btn" id="reload-btn" title="تحديث">↻</button>
+    <button type="button" class="tool-btn" id="home-btn" title="صفحة البداية">⌂</button>
+    <form class="omnibox" id="url-form">
+      <span class="lock-ico">🔒</span>
+      <input type="text" class="url-input" id="url-input" placeholder="أدخل رابط منصة توفاس..." spellcheck="false" />
+    </form>
+    <button type="button" class="tool-pill" id="open-manual-btn">📋 حل يدوي</button>
+    <a class="tool-btn" href="/" title="العودة لموقع QUIZORA">✕</a>
+  </div>
+
+  <div class="load-bar" id="load-bar"></div>
+
+  <div class="viewport-wrap">
+    <iframe id="browser-frame" name="browser-frame" allow="clipboard-read; clipboard-write"></iframe>
+    <div class="newtab-page" id="newtab-page">
+      <div class="ntp-logo">QUIZORA Browser</div>
+      <form class="ntp-search" id="ntp-form">
+        <input type="text" id="ntp-input" placeholder="https://egy.learning.programming-sc.com/" spellcheck="false" />
+      </form>
+      <div class="ntp-tiles">
+        <button type="button" class="ntp-tile" data-url="https://egy.learning.programming-sc.com/">
+          <div class="ico">📘</div>
+          <div class="lbl">الامتحان التجريبي</div>
+          <div class="sub">egy.learning.programming-sc.com</div>
+        </button>
+        <button type="button" class="ntp-tile" data-url="https://egy.programming-testing.com/">
+          <div class="ico">🚀</div>
+          <div class="lbl">الامتحان الرسمي</div>
+          <div class="sub">egy.programming-testing.com</div>
+        </button>
+        <button type="button" class="ntp-tile" data-url="https://sprix-portal.com/">
+          <div class="ico">🏫</div>
+          <div class="lbl">بوابة SPRIX</div>
+          <div class="sub">sprix-portal.com</div>
+        </button>
+        <button type="button" class="ntp-tile" id="ntp-manual-tile">
+          <div class="ico">📋</div>
+          <div class="lbl">حل سريع باللصق</div>
+          <div class="sub">لصق السؤال والاختيارات</div>
+        </button>
       </div>
+    </div>
+  </div>
 
-      <a class="launch-btn launch-main" id="open-official" href="/tofaas-proxy/egy.programming-testing.com/">
-        🚀 فتح امتحان توفاس الرسمي (أولى بكالوريا)
-      </a>
-
-      <a class="launch-btn launch-mock" id="open-mock" href="/tofaas-proxy/egy.learning.programming-sc.com/">
-        📘 فتح الامتحان التجريبي (Mock Exam)
-      </a>
-
-      <div class="divider">أو</div>
-
-      <button type="button" class="btn-ghost" id="toggle-fallback">📋 حل يدوي سريع (نسخ ولصق السؤال)</button>
-
-      <div class="fallback-box" id="fallback-box">
-        <textarea id="raw-input" rows="4" placeholder="الصق نص السؤال والاختيارات هنا وسيتم الحل فوراً..."></textarea>
-        <button type="button" class="btn-solve" id="solve-btn">🔎 احصل على الإجابة</button>
-        <div class="result-card" id="result-card">
-          <div class="result-num" id="result-num"></div>
-          <div class="result-text" id="result-text"></div>
-        </div>
+  <div class="manual-modal" id="manual-modal">
+    <div class="manual-card">
+      <div class="manual-head">
+        <span>📋 حل يدوي سريع (نسخ ولصق)</span>
+        <button type="button" class="tab-close" id="close-manual-btn">×</button>
+      </div>
+      <textarea id="raw-input" rows="5" placeholder="الصق نص السؤال والاختيارات هنا وسيظهر الحل فوراً..."></textarea>
+      <button type="button" class="tool-pill" id="manual-solve-btn" style="padding:11px;font-size:14px;width:100%;">🔎 احصل على الإجابة</button>
+      <div class="manual-res" id="manual-res">
+        <div class="num" id="manual-num"></div>
+        <div class="txt" id="manual-txt"></div>
       </div>
     </div>
   </div>
@@ -234,61 +375,226 @@
           ? location.origin
           : "https://api.quizora.online";
 
-      // على الإنتاج نوجه البروكسي إلى السيرفر (apiBase) إذا كان مختلفاً عن الدومين الثابت
-      document.getElementById("open-official").href = apiBase + "/tofaas-proxy/egy.programming-testing.com/";
-      document.getElementById("open-mock").href = apiBase + "/tofaas-proxy/egy.learning.programming-sc.com/";
+      const frame = document.getElementById("browser-frame");
+      const newtabPage = document.getElementById("newtab-page");
+      const tabsList = document.getElementById("tabs-list");
+      const urlInput = document.getElementById("url-input");
+      const loadBar = document.getElementById("load-bar");
 
-      const box = document.getElementById("fallback-box");
-      const rawEl = document.getElementById("raw-input");
-      const solveBtn = document.getElementById("solve-btn");
-      const resCard = document.getElementById("result-card");
-      const resNum = document.getElementById("result-num");
-      const resText = document.getElementById("result-text");
+      let nextId = 1;
+      const tabs = [
+        { id: nextId++, title: "الامتحان التجريبي", icon: "📘", url: "https://egy.learning.programming-sc.com/" },
+        { id: nextId++, title: "الامتحان الرسمي", icon: "🚀", url: "https://egy.programming-testing.com/" }
+      ];
+      let activeTabId = tabs[0].id;
 
-      document.getElementById("toggle-fallback").onclick = function () {
-        box.classList.toggle("open");
-        if (box.classList.contains("open")) rawEl.focus();
+      function toProxyUrl(rawUrl) {
+        let u = String(rawUrl || "").trim();
+        if (!u || u === "about:newtab") return "";
+        if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+        try {
+          const sp = new URL(u);
+          return apiBase + "/tofaas-proxy/" + sp.host + (sp.pathname || "/") + (sp.search || "");
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function startLoading() {
+        loadBar.className = "load-bar loading";
+      }
+      frame.addEventListener("load", () => {
+        loadBar.className = "load-bar done";
+      });
+
+      function renderTabs() {
+        tabsList.replaceChildren();
+        tabs.forEach((tab) => {
+          const el = document.createElement("div");
+          el.className = "browser-tab" + (tab.id === activeTabId ? " active" : "");
+          el.onclick = () => switchTab(tab.id);
+
+          const ico = document.createElement("span");
+          ico.className = "tab-ico";
+          ico.textContent = tab.icon || "🌐";
+          el.appendChild(ico);
+
+          const title = document.createElement("span");
+          title.className = "tab-title";
+          title.textContent = tab.title;
+          el.appendChild(title);
+
+          if (tabs.length > 1) {
+            const closeBtn = document.createElement("button");
+            closeBtn.type = "button";
+            closeBtn.className = "tab-close";
+            closeBtn.textContent = "×";
+            closeBtn.onclick = (e) => {
+              e.stopPropagation();
+              closeTab(tab.id);
+            };
+            el.appendChild(closeBtn);
+          }
+          tabsList.appendChild(el);
+        });
+      }
+
+      function navigateTab(tab, rawUrl) {
+        if (!rawUrl || rawUrl === "about:newtab") {
+          tab.url = "about:newtab";
+          tab.title = "علامة تبويب جديدة";
+          tab.icon = "🌐";
+          urlInput.value = "";
+          frame.src = "about:blank";
+          newtabPage.classList.add("active");
+          renderTabs();
+          return;
+        }
+        const normalized = /^https?:\/\//i.test(rawUrl) ? rawUrl : "https://" + rawUrl;
+        tab.url = normalized;
+        try { tab.title = new URL(normalized).hostname; } catch (_) {}
+        urlInput.value = normalized;
+        newtabPage.classList.remove("active");
+        startLoading();
+        frame.src = toProxyUrl(normalized);
+        renderTabs();
+      }
+
+      function switchTab(id) {
+        activeTabId = id;
+        const tab = tabs.find((t) => t.id === id) || tabs[0];
+        if (!tab.url || tab.url === "about:newtab") {
+          urlInput.value = "";
+          frame.src = "about:blank";
+          newtabPage.classList.add("active");
+        } else {
+          urlInput.value = tab.url;
+          newtabPage.classList.remove("active");
+          startLoading();
+          frame.src = toProxyUrl(tab.url);
+        }
+        renderTabs();
+      }
+
+      function closeTab(id) {
+        const idx = tabs.findIndex((t) => t.id === id);
+        if (idx === -1 || tabs.length <= 1) return;
+        tabs.splice(idx, 1);
+        if (activeTabId === id) {
+          activeTabId = tabs[Math.max(0, idx - 1)].id;
+          switchTab(activeTabId);
+        } else {
+          renderTabs();
+        }
+      }
+
+      document.getElementById("add-tab-btn").onclick = () => {
+        const t = { id: nextId++, title: "علامة تبويب جديدة", icon: "🌐", url: "about:newtab" };
+        tabs.push(t);
+        switchTab(t.id);
       };
 
-      async function solveNow() {
-        const rawText = rawEl.value.trim();
-        if (!rawText) return;
+      document.getElementById("url-form").onsubmit = (e) => {
+        e.preventDefault();
+        const val = urlInput.value.trim();
+        const tab = tabs.find((t) => t.id === activeTabId);
+        if (tab && val) navigateTab(tab, val);
+      };
+
+      document.getElementById("ntp-form").onsubmit = (e) => {
+        e.preventDefault();
+        const val = document.getElementById("ntp-input").value.trim() || "https://egy.learning.programming-sc.com/";
+        const tab = tabs.find((t) => t.id === activeTabId);
+        if (tab) navigateTab(tab, val);
+      };
+
+      document.querySelectorAll(".ntp-tile[data-url]").forEach((btn) => {
+        btn.onclick = () => {
+          const tab = tabs.find((t) => t.id === activeTabId);
+          if (tab) navigateTab(tab, btn.getAttribute("data-url"));
+        };
+      });
+
+      document.getElementById("back-btn").onclick = () => {
+        try { frame.contentWindow.history.back(); } catch (_) {}
+      };
+      document.getElementById("fwd-btn").onclick = () => {
+        try { frame.contentWindow.history.forward(); } catch (_) {}
+      };
+      document.getElementById("reload-btn").onclick = () => {
+        const tab = tabs.find((t) => t.id === activeTabId);
+        if (tab && tab.url && tab.url !== "about:newtab") {
+          startLoading();
+          frame.src = toProxyUrl(tab.url);
+        }
+      };
+      document.getElementById("home-btn").onclick = () => {
+        const tab = tabs.find((t) => t.id === activeTabId);
+        if (tab) navigateTab(tab, "about:newtab");
+      };
+
+      window.addEventListener("message", (ev) => {
+        if (ev && ev.data && ev.data.type === "qz_tofaas_nav") {
+          const tab = tabs.find((t) => t.id === activeTabId);
+          if (ev.data.url) {
+            urlInput.value = ev.data.url;
+            if (tab) tab.url = ev.data.url;
+          }
+          if (ev.data.title && tab) {
+            tab.title = ev.data.title.slice(0, 28);
+            renderTabs();
+          }
+        }
+      });
+
+      // الحل اليدوي السريع
+      const modal = document.getElementById("manual-modal");
+      const rawEl = document.getElementById("raw-input");
+      const solveBtn = document.getElementById("manual-solve-btn");
+      const resBox = document.getElementById("manual-res");
+      const numEl = document.getElementById("manual-num");
+      const txtEl = document.getElementById("manual-txt");
+
+      const openManual = () => { modal.classList.add("open"); rawEl.focus(); };
+      document.getElementById("open-manual-btn").onclick = openManual;
+      document.getElementById("ntp-manual-tile").onclick = openManual;
+      document.getElementById("close-manual-btn").onclick = () => modal.classList.remove("open");
+
+      async function solveManual() {
+        const raw = rawEl.value.trim();
+        if (!raw) return;
         solveBtn.disabled = true;
         solveBtn.textContent = "⏳ جاري الحل...";
         try {
           const r = await fetch(apiBase + "/api/tofaas/solve", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ raw_text: rawText })
+            body: JSON.stringify({ raw_text: raw })
           });
           const d = await r.json();
-          resCard.style.display = "block";
+          resBox.style.display = "block";
           if (!d || !d.ok) {
-            resCard.classList.add("is-error");
-            resNum.textContent = "تعذر الحل";
-            resText.textContent = (d && d.error) || "تأكد من لصق السؤال مع الاختيارات.";
+            numEl.textContent = "تعذر الحل";
+            txtEl.textContent = (d && d.error) || "تأكد من لصق السؤال والاختيارات.";
             return;
           }
-          resCard.classList.remove("is-error");
-          resNum.textContent = "الإجابة رقم: " + d.choice_number;
-          resText.textContent = d.answer_text;
+          numEl.textContent = "الإجابة رقم: " + d.choice_number;
+          txtEl.textContent = d.answer_text;
         } catch (e) {
-          resCard.style.display = "block";
-          resCard.classList.add("is-error");
-          resNum.textContent = "تعذر الاتصال";
-          resText.textContent = "تأكد من تشغيل السيرفر.";
+          resBox.style.display = "block";
+          numEl.textContent = "خطأ في الاتصال";
+          txtEl.textContent = "تأكد من تشغيل السيرفر.";
         } finally {
           solveBtn.disabled = false;
           solveBtn.textContent = "🔎 احصل على الإجابة";
         }
       }
-
-      solveBtn.onclick = solveNow;
-      rawEl.addEventListener("paste", function () {
-        setTimeout(function () {
-          if (rawEl.value.trim().length > 5) solveNow();
-        }, 60);
+      solveBtn.onclick = solveManual;
+      rawEl.addEventListener("paste", () => {
+        setTimeout(() => { if (rawEl.value.trim().length > 5) solveManual(); }, 60);
       });
+
+      switchTab(activeTabId);
     })();
   </script>
 </body>
