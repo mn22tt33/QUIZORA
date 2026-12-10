@@ -138,6 +138,11 @@
     }
 
     /* شبكة البطاقات (المرحلة 1 والمرحلة 2) */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
     .stage[hidden] { display: none !important; }
     .stage-bar {
       display: flex;
@@ -145,18 +150,22 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
     }
     .stage-back-btn {
       font-family: inherit;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 7px 13px;
+      min-height: 40px;
+      padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface-2);
       color: var(--ink-2);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
       transition: all .15s ease;
@@ -166,11 +175,13 @@
       color: var(--brand-700);
       background: var(--brand-50);
     }
+    .stage-back-btn:active { transform: scale(.97); }
     .active-exam-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      min-height: 36px;
+      padding: 6px 14px;
       border-radius: 999px;
       background: var(--brand-100);
       color: var(--brand-800);
@@ -282,20 +293,25 @@
 
     .mock-cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
+    }
+    @media (max-width: 380px) {
+      .mock-cards-grid { grid-template-columns: 1fr; }
     }
     .mock-exam-card {
       font-family: inherit;
       text-align: right;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       padding: 16px;
+      min-height: 112px;
       border-radius: 16px;
       border: 1.5px solid var(--line);
       background: linear-gradient(180deg, #FFFFFF 0%, var(--surface-2) 100%);
       cursor: pointer;
+      box-shadow: 0 3px 10px rgba(42, 36, 56, .04);
       transition: transform .14s ease, border-color .16s ease, box-shadow .16s ease;
     }
     .mock-exam-card:hover {
@@ -304,6 +320,7 @@
       background: var(--brand-50);
       box-shadow: 0 10px 22px rgba(74, 55, 144, .12);
     }
+    .mock-exam-card:active { transform: scale(.98); }
     .mock-exam-num {
       display: inline-flex;
       align-items: center;
@@ -311,12 +328,12 @@
       width: 100%;
     }
     .mock-badge-num {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 10px;
       background: linear-gradient(135deg, var(--brand-700), var(--brand-500));
       color: #fff;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -325,7 +342,7 @@
     .mock-q-count {
       font-size: 11.5px;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--brand-100);
       color: var(--brand-800);
@@ -334,10 +351,13 @@
       font-size: 14.5px;
       font-weight: 800;
       color: var(--brand-900);
+      line-height: 1.4;
     }
     .mock-exam-sub {
       font-size: 12px;
-      color: var(--muted);
+      color: var(--brand-700);
+      font-weight: 700;
+      margin-top: auto;
     }
 
     /* منطقة رفع الصورة */
@@ -346,9 +366,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 34px 20px;
-      border: 2px dashed rgba(90, 69, 172, .28);
+      gap: 12px;
+      padding: 32px 20px;
+      border: 2px dashed rgba(90, 69, 172, .32);
       border-radius: var(--radius);
       background: linear-gradient(180deg, var(--brand-50) 0%, var(--surface-2) 100%);
       cursor: pointer;
@@ -359,9 +379,10 @@
       border-color: var(--brand-600);
       background: var(--brand-100);
     }
+    .upload-zone:active { transform: scale(.99); }
     .upload-icon-wrap {
-      width: 54px;
-      height: 54px;
+      width: 56px;
+      height: 56px;
       border-radius: 16px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -369,16 +390,32 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 18px rgba(74, 55, 144, .08);
+      box-shadow: 0 6px 18px rgba(74, 55, 144, .10);
     }
     .upload-title {
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--brand-900);
     }
     .upload-sub {
       font-size: 12.5px;
-      color: var(--muted);
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+    .upload-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 22px;
+      margin-top: 4px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand-700) 0%, var(--brand-600) 100%);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(74, 55, 144, .24);
     }
     .kbd-pill {
       display: inline-block;
@@ -390,6 +427,20 @@
       font-weight: 700;
       color: var(--ink-2);
       direction: ltr;
+    }
+    @media (hover: none), (max-width: 600px) {
+      .upload-paste-hint { display: none; }
+    }
+    @media (max-width: 520px) {
+      .page-wrap { padding: 14px 12px 28px; }
+      .top-nav { margin-bottom: 14px; }
+      .btn-back { min-height: 40px; padding: 8px 13px; }
+      .main-card { padding: 18px 14px; border-radius: 20px; gap: 16px; }
+      .card-head h1 { font-size: 18px; line-height: 1.4; }
+      .card-head p { font-size: 13px; }
+      .upload-zone { padding: 26px 14px; }
+      .upload-cta-btn { width: 100%; }
+      .btn { min-height: 48px; width: 100%; }
     }
     #file-input { display: none; }
 
@@ -698,8 +749,11 @@
               <line x1="12" y1="3" x2="12" y2="15"/>
             </svg>
           </div>
-          <div class="upload-title">اختر صورة السؤال أو اسحبها إلى هنا</div>
-          <div class="upload-sub">يدعم لقطات شاشة الهاتف والتابلت · أو اللصق السريع <span class="kbd-pill">Ctrl + V</span></div>
+          <div class="upload-title">ارفع لقطة شاشة السؤال</div>
+          <div class="upload-sub">
+            يدعم لقطات شاشة الهاتف والتابلت<span class="upload-paste-hint"> · أو اللصق السريع <span class="kbd-pill">Ctrl + V</span></span>
+          </div>
+          <span class="upload-cta-btn">اختيار صورة من الجهاز</span>
           <input type="file" id="file-input" accept="image/*" />
         </label>
 
