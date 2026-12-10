@@ -1697,25 +1697,38 @@ class CompletionReportingTests(unittest.TestCase):
         self.assertTrue(r5["ok"])
         self.assertEqual(r5["choice_number"], 3)
 
-    def test_tofaas_proxy_allowlist_and_html_injection(self):
+    def test_tofaas_screenshot_ocr_and_bank_match(self):
         try:
-            import tofaas_proxy
+            import tofaas_solver
         except ImportError:
-            from backend import tofaas_proxy
+            from backend import tofaas_solver
 
-        self.assertTrue(tofaas_proxy.is_allowed_host("egy.programming-testing.com"))
-        self.assertTrue(tofaas_proxy.is_allowed_host("egy-learning.programming-sc.com"))
-        self.assertFalse(tofaas_proxy.is_allowed_host("evil.example.com"))
+        import base64, io
+        from PIL import Image, ImageDraw, ImageFont
 
-        sample_html = (
-            '<html><head><meta http-equiv="Content-Security-Policy" content="default-src *"></head>'
-            '<body><a href="/exam/1">Start</a><script src="https://egy.programming-testing.com/app.js"></script></body></html>'
-        )
-        rewritten = tofaas_proxy._rewrite_html(sample_html, "egy.programming-testing.com")
-        self.assertIn('href="/tofaas-proxy/egy.programming-testing.com/exam/1"', rewritten)
-        self.assertIn('src="/tofaas-proxy/egy.programming-testing.com/app.js"', rewritten)
-        self.assertIn('<script src="/tofaas-card.js"></script></body>', rewritten)
-        self.assertNotIn("Content-Security-Policy", rewritten)
+        img = Image.new("RGB", (600, 180), "white")
+        d = ImageDraw.Draw(img)
+        font = ImageFont.truetype("arial.ttf", 22)
+        d.text((20, 20), "let breadPrice = 120;", fill="black", font=font)
+        d.text((20, 60), "console.log(breadPrice);", fill="black", font=font)
+        buf = io.BytesIO()
+        img.save(buf, format="PNG")
+        b64 = base64.b64encode(buf.getvalue()).decode()
+
+        fake_bank = [
+            {
+                "id": "q_bread",
+                "question": "let breadPrice = 120; console.log(breadPrice);",
+                "keywords": ["breadPrice", "120"],
+                "answer_number": 3,
+                "answer_text": "let breadPrice = 120;\nconsole.log(breadPrice);",
+            }
+        ]
+        with patch.object(tofaas_solver, "_load_tofaas_bank", return_value=fake_bank):
+            res = tofaas_solver.solve_tofaas_question(question_image=b64)
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["choice_number"], 3)
+        self.assertIn("breadPrice", res.get("ocr_text", ""))
 
     def test_qureo_general_js_extracts_placeholder_from_template_and_seq_key(self):
         solver = qureo_solver.QureoSolver.__new__(qureo_solver.QureoSolver)

@@ -44,11 +44,13 @@ def ocr_base64_image(b64_str):
         return ""
     try:
         import numpy as np
-        from PIL import Image, ImageOps
+        from PIL import Image, ImageEnhance, ImageOps
         img_bytes = base64.b64decode(raw)
         img = Image.open(io.BytesIO(img_bytes)).convert("RGB")
-        # تكبير الصور الصغيرة وإضافة هامش أبيض لتحسين دقة قراءة النصوص القصيرة ورموز JS
-        if img.width < 900:
+        # تحسين التباين والوضوح لقراءة أدق لصور الهواتف والتابلت
+        img = ImageEnhance.Contrast(img).enhance(1.35)
+        img = ImageEnhance.Sharpness(img).enhance(1.25)
+        if img.width < 1000:
             scale = 2
             img = img.resize((img.width * scale, img.height * scale))
         img = ImageOps.expand(img, border=40, fill="white")
@@ -90,11 +92,37 @@ def ocr_base64_image(b64_str):
 
 BACKEND_DIR = os.path.dirname(os.path.abspath(__file__))
 APP_DIR = os.path.dirname(BACKEND_DIR)
+TOFAAS_BANK_PATH = os.path.join(BACKEND_DIR, "data", "tofaas_bank.json")
 JS_GRADE1_PATH = os.path.join(APP_DIR, "data", "answers", "javascript_grade1.json")
 QUREO_BANK_PATH = os.path.join(BACKEND_DIR, "data", "qureo_answers.json")
 
 _bank_lock = threading.Lock()
 _cached_js_snippets = None
+_cached_tofaas_bank = None
+
+
+def _load_tofaas_bank():
+    global _cached_tofaas_bank
+    with _bank_lock:
+        if _cached_tofaas_bank is not None:
+            return _cached_tofaas_bank
+        if not os.path.isfile(TOFAAS_BANK_PATH):
+            _cached_tofaas_bank = []
+            return _cached_tofaas_bank
+        try:
+            data = json.load(open(TOFAAS_BANK_PATH, encoding="utf-8"))
+            qs = data.get("questions") if isinstance(data, dict) else data
+            _cached_tofaas_bank = qs if isinstance(qs, list) else []
+        except Exception:
+            _cached_tofaas_bank = []
+        return _cached_tofaas_bank
+
+
+def reload_tofaas_bank():
+    global _cached_tofaas_bank
+    with _bank_lock:
+        _cached_tofaas_bank = None
+    return _load_tofaas_bank()
 
 _NODE_SANDBOX_SCRIPT = r"""
 const vm = require("vm");
@@ -184,11 +212,12 @@ def _eval_js_sandbox(code):
         proc = subprocess.run(
             ["node", "-e", _NODE_SANDBOX_SCRIPT],
             env=env,
+            stdin=subprocess.DEVNULL,
             capture_output=True,
             text=True,
             encoding="utf-8",
             errors="replace",
-            timeout=2.5,
+            timeout=5.0,
             creationflags=(subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0),
         )
         if proc.returncode != 0 or not proc.stdout.strip():
@@ -456,7 +485,7 @@ def _solve_by_bank_match(question, code, choices):
     return None, None
 
 
-def parse_raw_question_and_choices(raw_text):
+def parse_raw_question_and_choices(raw_text, allow_unnumbered_fallback=True):
     """يفصل النص المنسوخ من شاشة الامتحان إلى (question, code, choices)."""
     text = str(raw_text or "").replace("\r\n", "\n").replace("\r", "\n").strip()
     if not text:
@@ -487,7 +516,7 @@ def parse_raw_question_and_choices(raw_text):
     if len(numbered_choices) >= 2:
         choices = numbered_choices
         q_lines = before_choices
-    else:
+    elif allow_unnumbered_fallback:
         # 2) استبعاد أزرار التنقل الشائعة في نهاية الصفحة وأخذ آخر 4 أسطر كاختيارات
         nav_noise = {
             "التالي", "السابق", "إرسال", "ارسال", "إنهاء", "انهاء", "حفظ",
@@ -502,6 +531,8 @@ def parse_raw_question_and_choices(raw_text):
             q_lines = filtered[:-2]
         else:
             q_lines = filtered
+    else:
+        q_lines = lines
 
     # فصل الكود عن نص السؤال إن وجد
     code_lines = []
@@ -520,12 +551,74 @@ def parse_raw_question_and_choices(raw_text):
     return question, code, choices
 
 
-def solve_tofaas_question(question="", code="", choices=None, raw_text="", question_image="", choice_images=None):
-    """يحل سؤال توفاس اختياري ويعيد رقم الاختيار (1-based) والنص وطريقة الحل."""
+def _solve_by_tofaas_bank(full_text, choices=None, exam_mode=""):
+    """يبحث في بنك أسئلة توفاس (tofaas_bank.json) عن أفضل تطابق للسؤال المقروء."""
+    bank = _load_tofaas_bank()
+    text_norm = re.sub(r"\s+", " ", str(full_text or "")).strip().lower()
+    if not bank or not text_norm:
+        return None
+    text_compact = re.sub(r"\s+", "", text_norm)
+    text_tokens = set(re.findall(r"[A-Za-z0-9_\u0621-\u064A]{2,}", text_norm))
+    best_item = None
+    best_score = 0
+    mode_filter = str(exam_mode or "").strip().lower()
+    for item in bank:
+        if not isinstance(item, dict):
+            continue
+        item_exam = str(item.get("exam") or "").strip().lower()
+        if mode_filter and item_exam and item_exam != mode_filter:
+            continue
+        q_txt = str(item.get("question") or "").lower()
+        kws = [str(k).strip().lower() for k in (item.get("keywords") or []) if str(k).strip()]
+        score = 0
+        kw_hits = 0
+        for kw in kws:
+            kw_compact = re.sub(r"\s+", "", kw)
+            if kw in text_norm or (kw_compact and kw_compact in text_compact):
+                score += 20
+                kw_hits += 1
+        q_tokens = set(re.findall(r"[A-Za-z0-9_\u0621-\u064A]{2,}", q_txt))
+        overlap = len(text_tokens & q_tokens)
+        score += overlap * 3
+        min_threshold = 20 if kws else 12
+        has_required_hit = (kw_hits >= 1) if kws else (overlap >= 4)
+        if score >= min_threshold and has_required_hit and score > best_score:
+            best_score = score
+            best_item = item
+    if not best_item:
+        return None
+
+    ans_text = str(best_item.get("answer_text") or "").strip()
+    ans_num = best_item.get("answer_number")
+    # إذا كانت هناك اختيارات من الصورة/النص، نطابق رقم الاختيار الفعلي في الصفحة
+    if choices and ans_text:
+        ans_norm = re.sub(r"\s+", "", ans_text)
+        matched_idx = None
+        for i, ch in enumerate(choices, start=1):
+            if ans_norm == re.sub(r"\s+", "", str(ch)) or ans_text in str(ch):
+                matched_idx = i
+                break
+        if matched_idx is not None:
+            ans_num = matched_idx
+        elif kw_hits == 0:
+            return None
+    return {
+        "ok": True,
+        "choice_number": int(ans_num) if ans_num else 1,
+        "answer_text": ans_text or (choices[int(ans_num) - 1] if choices and ans_num and 1 <= int(ans_num) <= len(choices) else ""),
+        "method": "مطابقة بنك أسئلة توفاس",
+        "confidence": "عالية",
+        "total_choices": len(choices) if choices else 4,
+    }
+
+
+def solve_tofaas_question(question="", code="", choices=None, raw_text="", question_image="", choice_images=None, exam_mode=""):
+    """يحل سؤال توفاس من صورة (Screenshot) أو نص ويعيد رقم الاختيار والإجابة."""
+    ocr_text = ""
     if question_image and not str(code or "").strip():
-        q_ocr = ocr_base64_image(question_image)
-        if q_ocr:
-            question = f"{question}\n{q_ocr}".strip() if str(question or "").strip() else q_ocr
+        ocr_text = ocr_base64_image(question_image)
+        if ocr_text:
+            question = f"{question}\n{ocr_text}".strip() if str(question or "").strip() else ocr_text
 
     clean_choices = [str(c).strip() for c in (choices or []) if str(c or "").strip()]
     if not clean_choices and choice_images:
@@ -536,19 +629,32 @@ def solve_tofaas_question(question="", code="", choices=None, raw_text="", quest
         if any(c != "(صورة)" for c in ocr_choices):
             clean_choices = ocr_choices
 
-    if raw_text and (not clean_choices or not str(question or "").strip()):
-        pq, pc, pch = parse_raw_question_and_choices(raw_text)
+    # إذا لم تُرسل اختيارات منفصلة ولكن تم رفع لقطة شاشة أو نص خام، نفصل السؤال والاختيارات
+    combined_raw = raw_text or ocr_text
+    if combined_raw and not clean_choices:
+        pq, pc, pch = parse_raw_question_and_choices(
+            combined_raw,
+            allow_unnumbered_fallback=bool(raw_text and not question_image),
+        )
         if not str(question or "").strip():
             question = pq
         if not str(code or "").strip():
             code = pc
-        if not clean_choices:
+        if pch:
             clean_choices = pch
+
+    # 0) البحث أولاً في بنك أسئلة توفاس المعتمد (tofaas_bank.json)
+    bank_hit = _solve_by_tofaas_bank(f"{question}\n{code}\n{combined_raw}", clean_choices, exam_mode=exam_mode)
+    if bank_hit:
+        if ocr_text:
+            bank_hit["ocr_text"] = ocr_text
+        return bank_hit
 
     if not clean_choices:
         return {
             "ok": False,
-            "error": "لم يتم العثور على اختيارات للسؤال في الصفحة.",
+            "ocr_text": ocr_text,
+            "error": "لم يتم التعرف على السؤال في البنك أو استخراج الاختيارات من الصورة؛ تأكد من وضوح لقطة الشاشة.",
         }
 
     # 1) محاكاة وتنفيذ JavaScript
@@ -565,7 +671,7 @@ def solve_tofaas_question(question="", code="", choices=None, raw_text="", quest
         idx, method = _solve_by_concepts(question, clean_choices)
         confidence = "متوسطة"
 
-    # 4) مطابقة دلالية احتياطية
+    # 4) مطابقة دلالية احتياطية (لا تُخمن عشوائياً في صور لقطات الشاشة إذا لم يوجد أي تطابق حقيقي)
     if idx is None:
         q_tokens = set(re.findall(r"[A-Za-z0-9_\u0621-\u064A]{2,}", f"{question} {code}".lower()))
         best_i, best_s = 1, -1
@@ -575,12 +681,18 @@ def solve_tofaas_question(question="", code="", choices=None, raw_text="", quest
             if sc > best_s:
                 best_s = sc
                 best_i = i
+        if question_image and best_s <= 0:
+            return {
+                "ok": False,
+                "ocr_text": ocr_text,
+                "error": "لم يتم العثور على سؤال أو اختيارات مطابقة في هذه الصورة؛ تأكد من التقاط لقطة شاشة واضحة لسؤال الامتحان فقط.",
+            }
         idx = best_i
         method = "تحليل ومقارنة نص الاختيارات"
         confidence = "استرشادية" if best_s <= 0 else "متوسطة"
 
     idx = max(1, min(int(idx), len(clean_choices)))
-    return {
+    res = {
         "ok": True,
         "choice_number": idx,
         "answer_text": clean_choices[idx - 1],
@@ -588,3 +700,6 @@ def solve_tofaas_question(question="", code="", choices=None, raw_text="", quest
         "confidence": confidence,
         "total_choices": len(clean_choices),
     }
+    if ocr_text:
+        res["ocr_text"] = ocr_text
+    return res

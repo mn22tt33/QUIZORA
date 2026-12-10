@@ -1,0 +1,1692 @@
+{
+  "questions": [
+    {
+      "id": "mock1_q01",
+      "exam": "mock_1",
+      "question": "حدد البرنامج الذي يقوم بإخراج ما يلي: 4 4",
+      "keywords": [
+        "2 + 2",
+        "2 * 2",
+        "2 / 2",
+        "console.log(2 + 2)",
+        "console.log(2 * 2)"
+      ],
+      "answer_number": 4,
+      "answer_text": "console.log(2 + 2);\nconsole.log(2 * 2);"
+    },
+    {
+      "id": "mock1_q02",
+      "exam": "mock_1",
+      "question": "حدد النتيجة التي سيتم إخراجها عند تنفيذ هذا البرنامج: let num = 5; let ans = 0; num = ans; console.log(num); ans = num + 10; console.log(ans);",
+      "keywords": [
+        "let num = 5",
+        "let ans = 0",
+        "num = ans",
+        "ans = num + 10",
+        "console.log(ans)"
+      ],
+      "answer_number": 4,
+      "answer_text": "0\n10"
+    },
+    {
+      "id": "mock1_q03",
+      "exam": "mock_1",
+      "question": "حدد البرنامج الذي يقوم بإخراج ما يلي: TOFAS Programming لنبذل قصارى جهدنا.",
+      "keywords": [
+        "TOFAS Programming",
+        "let text1",
+        "let text2",
+        "num == 1",
+        "console.log(text1)",
+        "console.log(text2)"
+      ],
+      "answer_number": 1,
+      "answer_text": "let num = 1;\nlet text1 = \"TOFAS Programming\";\nlet text2 = \"لنبذل قصارى جهدنا.\";\nif (num == 1) {\n  console.log(text1);\n}\nconsole.log(text2);"
+    },
+    {
+      "id": "mock1_q04",
+      "exam": "mock_1",
+      "question": "حدد البرنامج الذي يقوم بإخراج 300",
+      "keywords": [
+        "300",
+        "num1 = 10",
+        "num2 = 30",
+        "num2 > num1",
+        "num1 * num2"
+      ],
+      "answer_number": 2,
+      "answer_text": "let num1 = 10;\nlet num2 = 30;\nif (num2 > num1) {\n  console.log(num1 * num2);\n}"
+    },
+    {
+      "id": "mock1_q05",
+      "exam": "mock_1",
+      "question": "حدد النتيجة التي سيتم إخراجها عند تنفيذ هذا البرنامج: let time = 15; if (time < 10) ... else ... time = 20; console.log(time);",
+      "keywords": [
+        "let time = 15",
+        "time < 10",
+        "time = 20",
+        "console.log(time)"
+      ],
+      "answer_number": 4,
+      "answer_text": "مرحباً.\n20"
+    },
+    {
+      "id": "mock1_q06",
+      "exam": "mock_1",
+      "question": "حدد البرنامج الذي يقوم بإخراج طابت ليلتك",
+      "keywords": [
+        "let time = 22",
+        "let str",
+        "time == 22",
+        "console.log(str)"
+      ],
+      "answer_number": 3,
+      "answer_text": "let time = 22;\nlet str = \"مرحباً.\";\nif (time == 22) {\n  str = \"طابت ليلتك\";\n}\nconsole.log(str);"
+    },
+    {
+      "id": "mock1_q07",
+      "exam": "mock_1",
+      "question": "حدد النتيجة التي سيتم إخراجها عند تنفيذ هذا البرنامج: console.log(2 * 3); console.log(6 + 2);",
+      "keywords": [
+        "console.log(2 * 3)",
+        "console.log(6 + 2)",
+        "2 * 3",
+        "6 + 2"
+      ],
+      "answer_number": 2,
+      "answer_text": "6\n8"
+    },
+    {
+      "id": "mock1_q08",
+      "exam": "mock_1",
+      "question": "حدد البرنامج الذي يقوم بإخراج مرحباً",
+      "keywords": [
+        "let hello",
+        "console.log(hello)"
+      ],
+      "answer_number": 2,
+      "answer_text": "let hello = \"مرحباً.\";\nconsole.log(hello);"
+    },
+    {
+      "id": "mock1_q09",
+      "exam": "mock_1",
+      "question": "حدد النتيجة التي سيتم إخراجها عند تنفيذ هذا البرنامج: let greeting = مرحباً.; console.log(greeting); greeting = صباح الخير.; console.log(greeting);",
+      "keywords": [
+        "let greeting",
+        "console.log(greeting)",
+        "greeting ="
+      ],
+      "answer_number": 1,
+      "answer_text": "مرحباً.\nصباح الخير."
+    },
+    {
+      "id": "mock1_q10",
+      "exam": "mock_1",
+      "question": "حدد النتيجة التي سيتم إخراجها عند تنفيذ هذا البرنامج: let breakfast = خبز; breakfast = وجبة أرز; console.log(breakfast);",
+      "keywords": [
+        "let breakfast",
+        "console.log(breakfast)",
+        "breakfast"
+      ],
+      "answer_number": 4,
+      "answer_text": "وجبة أرز"
+    },
+    {
+      "id": "mock1_q11",
+      "exam": "mock_1",
+      "question": "حدد البرنامج الذي يقوم بإخراج ما يلي: خصم 50% على المنتجات التي يزيد سعرها عن 1000 ين! لذلك، يصبح سعر هذا المنتج نصف القيمة!",
+      "keywords": [
+        "productPrice = 1200",
+        "productPrice > 1000",
+        "50%",
+        "1000",
+        "productPrice"
+      ],
+      "answer_number": 1,
+      "answer_text": "let productPrice = 1200;\nconsole.log(\"خصم 50% على المنتجات التي يزيد سعرها عن 1000 ين!\");\nif (productPrice > 1000) {\n  console.log(\"لذلك، يصبح سعر هذا المنتج نصف القيمة!\");\n}"
+    },
+    {
+      "id": "mock1_q12",
+      "exam": "mock_1",
+      "question": "حدد البرنامج الذي يقوم بإخراج 2",
+      "keywords": [
+        "2 < 5",
+        "4 / 2",
+        "4 * 2",
+        "if (2 < 5)"
+      ],
+      "answer_number": 1,
+      "answer_text": "if (2 < 5) {\n  console.log(4 / 2);\n}"
+    },
+    {
+      "id": "mock1_q13",
+      "exam": "mock_1",
+      "question": "حدد البرنامج الذي يقوم بإخراج يوجد برتقال أكثر",
+      "keywords": [
+        "appleCount = 5",
+        "orangeCount = 7",
+        "appleCount > orangeCount",
+        "appleCount",
+        "orangeCount"
+      ],
+      "answer_number": 4,
+      "answer_text": "let appleCount = 5;\nlet orangeCount = 7;\nif (appleCount > orangeCount) {\n  console.log(\"يوجد تفاح أكثر.\");\n} else {\n  console.log(\"يوجد برتقال أكثر.\");\n}"
+    },
+    {
+      "id": "mock1_q14",
+      "exam": "mock_1",
+      "question": "حدد البرنامج الذي يقوم بإخراج استخدمتها كلها",
+      "keywords": [
+        "apple = 200",
+        "num = 5",
+        "money = 1000",
+        "apple * num",
+        "money == 0"
+      ],
+      "answer_number": 1,
+      "answer_text": "let apple = 200;\nlet num = 5;\nlet money = 1000;\nmoney = money - apple * num;\nif (money == 0) {\n  console.log(\"استخدمتها كلها.\");\n} else {\n  console.log(\"لا يزال بإمكانك شراؤها.\");\n}"
+    },
+    {
+      "id": "mock1_q15",
+      "exam": "mock_1",
+      "question": "حدد البرنامج الذي يقوم بإخراج ما يلي: صباح الخير. لن أتناول وجبة الإفطار سأذهب إلى المدرسة في الساعة 9.",
+      "keywords": [
+        "let time = 8",
+        "time == 8",
+        "time > 7",
+        "9."
+      ],
+      "answer_number": 4,
+      "answer_text": "let time = 8;\nif (time == 8) {\n  console.log(\"صباح الخير.\");\n}\nif (time > 7) {\n  console.log(\"لن أتناول وجبة الإفطار\");\n} else {\n  console.log(\"سأتناول وجبة الإفطار\");\n}\nconsole.log(\"سأذهب إلى المدرسة في الساعة 9.\");"
+    },
+    {
+      "id": "mock1_q16",
+      "exam": "mock_1",
+      "question": "حدد البرنامج الذي يقوم بإخراج التفاح أثقل وزناً",
+      "keywords": [
+        "appleWeight = 400",
+        "orangeWeight = 300",
+        "appleWeight > orangeWeight",
+        "appleWeight",
+        "orangeWeight"
+      ],
+      "answer_number": 3,
+      "answer_text": "let appleWeight = 400;\nlet orangeWeight = 300;\nif (appleWeight > orangeWeight) {\n  console.log(\"التفاح أثقل وزناً\");\n} else {\n  console.log(\"البرتقال أثقل وزناً\");\n}"
+    },
+    {
+      "id": "mock1_q17",
+      "exam": "mock_1",
+      "question": "حدد البرنامج الذي يقوم بإخراج أحسنت!",
+      "keywords": [
+        "score = 70",
+        "average = 65",
+        "score < average",
+        "average"
+      ],
+      "answer_number": 4,
+      "answer_text": "let score = 70;\nlet average = 65;\nif (score < average) {\n  console.log(\"لنحاول بذل جهد أكبر قليلاً\");\n} else {\n  console.log(\"أحسنت!\");\n}"
+    },
+    {
+      "id": "mock1_q18",
+      "exam": "mock_1",
+      "question": "حدد النتيجة التي سيتم إخراجها عند تنفيذ هذا البرنامج: let num1 = 1; let num2 = 5; let ans = 0; if (num1 > num2) ... else if (num1 == num2) ... else { ans = num2; } console.log(ans);",
+      "keywords": [
+        "let num1 = 1",
+        "let num2 = 5",
+        "ans = num1 + num2",
+        "ans = num2",
+        "console.log(ans)"
+      ],
+      "answer_number": 4,
+      "answer_text": "5"
+    },
+    {
+      "id": "mock1_q19",
+      "exam": "mock_1",
+      "question": "حدد البرنامج الذي يقوم بإخراج ما يلي: شرطة قسم الإطفاء / الدفاع المدني",
+      "keywords": [
+        "num = 110",
+        "num = 119",
+        "num == 110",
+        "num == 119",
+        "110",
+        "119"
+      ],
+      "answer_number": 2,
+      "answer_text": "let num = 110;\nif (num == 110) {\n  console.log(\"شرطة\");\n}\nnum = 119;\nif (num == 119) {\n  console.log(\"قسم الإطفاء / الدفاع المدني\");\n}"
+    },
+    {
+      "id": "mock1_q20",
+      "exam": "mock_1",
+      "question": "حدد البرنامج الذي يقوم بإخراج ما يلي: جبل بحر",
+      "keywords": [
+        "let place",
+        "console.log(place)",
+        "place ="
+      ],
+      "answer_number": 3,
+      "answer_text": "let place = \"جبل\";\nconsole.log(place);\nplace = \"بحر\";\nconsole.log(place);"
+    },
+    {
+      "id": "mock_2_q01",
+      "exam": "mock_2",
+      "source_file": "1.jpeg",
+      "question": "TOFAS\nlet apple * 3;\nconsole.log(apple):\napple - apple + 5:\nconsole.logt'sl  xJl al'); apple = apple + S;\nconsole,loz(elwll oe xyiall Suysel'):\nconsole.log(apple);\ntlaill oo xjoJl Syiml\nlet apple - 3: let apple - 3:\nconsole,loe(apple): if (apple S)\n1f (apple  5) apple - apple + 5;\napple- apple + 5:\nconsole.lagt\"cull  awl ual'J;\nconsole.log(apple);\nl >",
+      "keywords": [
+        "xyiall",
+        "Suysel",
+        "tlaill",
+        "elwll",
+        "Syiml",
+        "cull",
+        "xJl",
+        "loe"
+      ],
+      "answer_number": 3,
+      "answer_text": "الاختيار رقم 3"
+    },
+    {
+      "id": "mock_2_q02",
+      "exam": "mock_2",
+      "source_file": "2.jpeg",
+      "question": "igal XA nuku iglt slye TOFAS\nlet pfece - 3: let piete - 3:\nconsole.log(piece): if (pieces)\nif (plece s 3) console.lozt\".us L i\"):\n# else + console.lugt'-raSe le beJ'):\nFelse console.logt.uS, Le la u\");\n<onsole.loer--ras, le ben uml-3: pierce = piece + 1;\npiece = plece + 1;\nconsole.logkpiece):\nplece  3: let piece = 3;\nif (piece > 3) console.logtpiece):\n<onsole.loet--kk, lo ld-3: it(pietes)\nconsole.logt.us, L uJ\"):\ncnsole.logt*-rase le w ul\"3: Pelset\npiece - piece + l; console.logt\".u&, L J uwJ');",
+      "keywords": [
+        "logkpiece",
+        "logtpiece",
+        "pieces",
+        "pierce",
+        "pietes",
+        "cnsole",
+        "Pelset",
+        "pfece"
+      ],
+      "answer_number": 4,
+      "answer_text": "الاختيار رقم 4"
+    },
+    {
+      "id": "mock_2_q03",
+      "exam": "mock_2",
+      "source_file": "3.jpeg",
+      "question": "TOFAS\ns imn2ins da2n h:",
+      "keywords": [
+        "imn2ins",
+        "da2n"
+      ],
+      "answer_number": 3,
+      "answer_text": "الاختيار رقم 3"
+    },
+    {
+      "id": "mock_2_q04",
+      "exam": "mock_2",
+      "source_file": "4.jpeg",
+      "question": "TFAS\nlet numt = 6; let nunt = 6;\nlet un2 - 4: let nn2 - 4;\nconsole.1og(num1 + rur2); console.1og(nunl + nun2):\nconsole,log(rum1 - rur2); console.logrumt * nun2):\n24\net nuni - 6; let nuni = 6:\nlet fun2 - 4; let fun2 - 4;\ncon5ole.log(num1 - rum2): con5ole.1og(nun1 - nun2):\nconsole.log(rum1 - ru=2): <onsole.logcfum1 * fun2):\nr:",
+      "keywords": [
+        "logcfum1",
+        "logrumt",
+        "TFAS",
+        "numt",
+        "nunl",
+        "rum1",
+        "nuni",
+        "fun2"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_2_q05",
+      "exam": "mock_2",
+      "source_file": "5.jpeg",
+      "question": "TOFAS\n:_vr, = aTdde aT let apple - ra-lw\":\nconsole.lug-apple: <onsole.logtopple?:\n:,Tc7, 4= 3Tdde 3T Let apple =\"asw\":\nconsole.logtapple); conole.log.appie;",
+      "keywords": [
+        "logtopple",
+        "logtapple",
+        "conole",
+        "aTdde",
+        "appie",
+        "Tdde",
+        "_vr",
+        "lug"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_2_q06",
+      "exam": "mock_2",
+      "source_file": "6.jpeg",
+      "question": "TOFAS\n121Ssiall ja5ctipt4ul5gigal→\nIet nnt - 6: let unt - 6:\nLet frn2 = 12: let fur2 - 12:\nru1(rnt + rur2):\nconsole.1og(nunt): consoze.1og(num1):\nlet nt - 6: let n,nt - $:\nlet nun2 = 12; let nur2 = 12;\nconsole.log(numl): console.log(rumi):\n>",
+      "keywords": [
+        "ja5ctipt4ul5gigal",
+        "consoze",
+        "Ssiall",
+        "frn2",
+        "fur2",
+        "nur2",
+        "numl",
+        "rumi"
+      ],
+      "answer_number": 3,
+      "answer_text": "الاختيار رقم 3"
+    },
+    {
+      "id": "mock_2_q07",
+      "exam": "mock_2",
+      "source_file": "7.jpeg",
+      "question": "ik ilai sh TOFAS\nlet wallet = 1000: let wallet  1000:\nlet cost - 20: ler <est - 200:\nellet - msllet + cust: Wallet = wallet - scst:\nconsole.logtwallet); consoie.log(wallet);\nlet wallet - 100g: let wallet - 1on0:\nlet cost - 200; let ccst - 200;\nna3lel + tost: walel . tosl:\nconsole.los(wa1let): console.log(wallet);",
+      "keywords": [
+        "logtwallet",
+        "consoie",
+        "wallet",
+        "msllet",
+        "Wallet",
+        "na3lel",
+        "wa1let",
+        "ellet"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_2_q08",
+      "exam": "mock_2",
+      "source_file": "8.jpeg",
+      "question": "TOFAS\nlet tine - \"7:30\": let tine = \"7:30:\nelse (tsre # *7:30*) If (tine == *7:30\"> {\nCansole,loz(\",blaw s ul-\"]: to1scle,lozt\",blai  vl\"3:\nlet tine - \"7:30\":\ntonsule,lcgt\",baiw ds μl-\"3: cunsole,luet',blagiwyl cbs -\"?:",
+      "keywords": [
+        "blagiwyl",
+        "Cansole",
+        "to1scle",
+        "tonsule",
+        "cunsole",
+        "tine",
+        "tsre",
+        "blaw"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_2_q09",
+      "exam": "mock_2",
+      "source_file": "9.jpeg",
+      "question": "TOFAS\nI+5 th+tP+e - 1300.\nIrt tetal - tithrelre / sesolt: Irt pr + 1, Ir: ple + S: Ir, tetel + ttcartfet * penele;\nIf (1s1a1 > 603c) 1 ir IEsta1 > e2002 L\nI+, tith+0+ - 20:\nIr, totei + ttrar,lee * pesele: Te: rotel + Ttcaetfet ↓ peele; Iri prple \"\n+1$+ (1s1a1 > 6005) 1. +1r (t61a1 : 8000) (. (omair-ingl\"- 4o du ,dey ud pes ll Ja Jj (J*s.\n>",
+      "keywords": [
+        "tithrelre",
+        "ttcartfet",
+        "Ttcaetfet",
+        "sesolt",
+        "penele",
+        "IEsta1",
+        "pesele",
+        "tetal"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_2_q10",
+      "exam": "mock_2",
+      "source_file": "10.jpeg",
+      "question": "TOFAS\nIet peccurts - 3: Jet grodurts - 5;\nif 1p*((t5 > 31 4 jt [ro3xts > 5) 1 coratle. Logi\" -b oJr]; tomiole. 2g!'-bu oal*?:\n> l )sft (orrj01t-Big1'-μdi J ola w/ a,er As μlb uoil'1:\nIusi si yole dasi\nIet peccutts 3: Jet groduts 3:\n3f Ip/(dkxts > 31 4 jt raros > 51 1 coracle. Logl\" -,b JP3; :,1eo re-, 1Seg-3[otuos\n(orsele, E0gl' ed ,l ,el J -  μ ukal): (orrioit- Big1',oi J olg / l,ee As los joi'1:",
+      "keywords": [
+        "peccurts",
+        "grodurts",
+        "peccutts",
+        "coratle",
+        "tomiole",
+        "orrj01t",
+        "groduts",
+        "coracle"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_2_q11",
+      "exam": "mock_2",
+      "source_file": "11.jpeg",
+      "question": "ieakis i,aplot slye TOFAS\nDet BLsPes -S: Let prople - 10: let people - 1:\nsf (distes \"ptcele) Sf (ulshes _peopbe> 4.\nelse (tlttes goople) conaale.lagt\"-l, , I   A caniele.lagi-t L +rp $ 3 duult o+ l a*>;\ndistes - dishes - 5; atires + alites + 5:\ncorsate.bogc4Lites2! or6ete.39gtetisres3:\n.uil, le y y wy Slbyl oe xjoJl yaiw\n10\net lres - S; bet eLures - 5: bet propbe - 101 Bet peop3e - sa:\nir (aishes >ptogte) C sr Ceiwhes >ppigge) omele.lngigil y&h e yd l Sia'):\nP else (distes \"pexple) < else tamel",
+      "keywords": [
+        "bogc4Lites2",
+        "gtetisres3",
+        "_peopbe",
+        "conaale",
+        "caniele",
+        "corsate",
+        "Ceiwhes",
+        "lngigil"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_2_q12",
+      "exam": "mock_2",
+      "source_file": "12.jpeg",
+      "question": "由 TOFAS\nlet nun = 1234: Iet nun - 1234;\nif (run =- 1234) 4 if (mun -- 1234) f\nconsole.logt\"\"3:\nf else t # else\nconsole.1logt\"ejs\"?:\nlet nn = 1234: let mm - 1234:\nif nn  1234) 1 if cmn+124)t\nconsole.logt\"\"3;\n+ else t else ?\n\"sws\"; console.logt\"ajws\"?:\n>",
+      "keywords": [
+        "1234",
+        "ajws",
+        "nun",
+        "run",
+        "mun",
+        "ejs",
+        "cmn",
+        "124"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_2_q13",
+      "exam": "mock_2",
+      "source_file": "13.jpeg",
+      "question": "TOFAS\nler agel - 21; let agel - 21;\nut - zare iay itt - zare tal\nif (age1  age2) : if age1 ge2r4\ntonsole.lcnt-l uw w iw'); con5ole.lot\"-_wl uww s w\"];\nlet agel 21; let agel 21;\nlet age2 21; let age2 21;\nIf (age1  age2) if (3ge1 =p age2) 4\n(onsule-Icnt'_oell uei yw aw': <cnsule-logt-_oall Ji ws u'J:\n>",
+      "keywords": [
+        "onsule",
+        "cnsule",
+        "ge2r4",
+        "_oell",
+        "_oall",
+        "agel",
+        "zare",
+        "age1"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_2_q14",
+      "exam": "mock_2",
+      "source_file": "14.jpeg",
+      "question": "TOFAS\nybill gy\nle? weather lel weather usie\":\nif (weather -e1 if (westher --ly't\nconsole.lcgt\".alls ll rl ty\"?: It,m m2 n m'_2ot'a1053\nfifi r else t\nconsole.2cgt\".d Jl rlw 3 ln?: console.logt\".ll ull zu  ui-3:\nlet weather -\" let weather : \"si\"\nif weather -be'? if cweather-\n: rm3 Ir 0m'>801*3[05U03 conisole.logt\",alla l] tlv yw\");\nif + else +\nconsole.icgt\",all Jl rlv 3 ln?: console.logt\".alle ul lv y wui'3;",
+      "keywords": [
+        "cweather",
+        "conisole",
+        "weather",
+        "westher",
+        "ybill",
+        "a1053",
+        "usie",
+        "alls"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_2_q15",
+      "exam": "mock_2",
+      "source_file": "15.jpeg",
+      "question": "TOFAS\ntet $peed - 50: Jet speed - t0:\nlet Limst - s0\nsf (seed> limst) ( if (speed  IInit)\nconsole,iog(\".afmw srdil asll jslai w-l->: censole, logt\",tiyull woll xall wl wl'):\nler speed = 50: let speed = 50:\nlet linit - 50: let linit - 50:\nif ispeed > linit? 1 if (speed linit)",
+      "keywords": [
+        "tiyull",
+        "ispeed",
+        "speed",
+        "IInit",
+        "srdil",
+        "jslai",
+        "peed",
+        "seed"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_2_q16",
+      "exam": "mock_2",
+      "source_file": "16.jpeg",
+      "question": "TOFAS\nPet sarny = 5000: let ofty = 5000:\nlet price - 4000; let price - 4000;\nelse (price < ncney) : else (price > noney> 1\n,\" [  1rot*atosuo?\nlet noney - Scoo: let money = 5000:\nlet price  4c00; let prsce - 4000;\nIf (price > noney) : If prsce  money? 1\n(onsole-legt\",tlall lex μla] JlSa\"):",
+      "keywords": [
+        "atosuo",
+        "sarny",
+        "price",
+        "ncney",
+        "noney",
+        "money",
+        "prsce",
+        "tlall"
+      ],
+      "answer_number": 3,
+      "answer_text": "الاختيار رقم 3"
+    },
+    {
+      "id": "mock_2_q17",
+      "exam": "mock_2",
+      "source_file": "17.jpeg",
+      "question": "TOFAS\nle? weight - 200; le? weight  200;\nle: limst - t00: let linit - 100;\nif (limitweight) ir (lirit > weight) 1\ncensole, logi-,a, Cgtwll ll cb dlg+il'y:\nelse +\ncensole.logt-.l d ywi3; consele.Jog!-.l w dywdl'2:\nle: weight - 200; e1 weigh, - 200;\nler limst -t0o: let limit - 100:\nif (limstweigh) if (lirit >weight)\nCGn50le.1og(\"+ Cwil wil uo /pasJl\"1: console, log!\",: Cstmall xwll cahe ishail'):\nconsole.15gc-. a: yxi\"3: censole.logi-.ll alt ugeall't:",
+      "keywords": [
+        "limitweight",
+        "limstweigh",
+        "consele",
+        "CGn50le",
+        "Cstmall",
+        "weight",
+        "Cgtwll",
+        "ishail"
+      ],
+      "answer_number": 3,
+      "answer_text": "الاختيار رقم 3"
+    },
+    {
+      "id": "mock_2_q18",
+      "exam": "mock_2",
+      "source_file": "18.jpeg",
+      "question": "yLtilal 2 TOFAS\nlet mybirthear - 2coo: let mysirthvesr - 2000:\nlet kenEirthYear  2010: let kenBlrthYear = 2010:\nlet aikauirthrear - z0nn: let mikabirthredr - 200o:\nif (mybirthtear >kenbirthrear): Ef (mySirthvesr>kenBirthyear)\nconsole.1cgt\".lw si ti-); console.logt\".lw si Li-3;\nIf (nyBlrthyear  nEkaBirthYear) : If (ayBErthYear  nskaEirthyear){\ntonsole,lcgt\",4wll uek ws αw'): Conscle,logt\",aimll um  ow,\"):\n.luw asi tl\nlet mybirthyear  2cod: mysirthvesr - 2000:\nlet kenEirthfear - 2010: Let kenBirth",
+      "keywords": [
+        "aikauirthrear",
+        "mikabirthredr",
+        "nEkaBirthYear",
+        "nskaEirthyear",
+        "aikanirthrear",
+        "nskaBirthYear",
+        "nikaEirthYear",
+        "kenEirthYear"
+      ],
+      "answer_number": 3,
+      "answer_text": "الاختيار رقم 3"
+    },
+    {
+      "id": "mock_2_q19",
+      "exam": "mock_2",
+      "source_file": "19.jpeg",
+      "question": "TOFAS\nlel bark \" 200; let bank - 2td;\nlet cost = 1coD; let rest = odb;\nbznk = bark - cost; bank = bank - cost;\nif (bank < cost) If (bank  cost) {\nconsole.logr\"-JI  y, L Jls \"]; console.logt\".Jl 3- wu, L Sus uw'>;\nJ else t J else t\nconsole.1ogt\"_slJl lws7\">: console.1og(\".sli lw1\">:\nbank = bank - 500: bank - onk + 9io:\npnsole.log(tank): esole-log(bans):\n.slal Jos!\nlet tank : 2co; bank = 200;\nlet cost - 1con: 100 Tet cost  10oo;\nbank = bank - 500; :016 + ue = Xu2q\n1 (ank co5t) 11 (bank cost) 1\ncon",
+      "keywords": [
+        "logtbane",
+        "ron5ole",
+        "tcnsole",
+        "pnsole",
+        "Felses",
+        "Ansole",
+        "gesole",
+        "_slJl"
+      ],
+      "answer_number": 3,
+      "answer_text": "الاختيار رقم 3"
+    },
+    {
+      "id": "mock_2_q20",
+      "exam": "mock_2",
+      "source_file": "20.jpeg",
+      "question": "ik ipli s TOFAS\nlet o =' w ci;\ncoreoie kogtext Gofbk: logastl]:\not text ='. w l'. It teot c* c';",
+      "keywords": [
+        "coreoie",
+        "kogtext",
+        "logastl",
+        "Gofbk",
+        "ipli",
+        "text",
+        "teot",
+        "ci"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_3_q21",
+      "exam": "mock_3",
+      "source_file": "21.jpeg",
+      "question": "TOFAS\n<cnsole.logetereeting): console.logtereeting):\ngreering =n.sye\": greeting :\".-\"\n<ensole.lcg(greeting): tonsole.icg(greetfng):\ngreeting- \"-wl sl\": greeting -\nscnsole-log(greetine): console.logigreeting):\nIet grteting -\"jeall clas\":\n<cnsole-lcgsgreeting): console.lcg(greeting):\ngreeting.\"-\": greeting \".\":\nccnsole-log(greeting): console.acg(greeting):\ngreeting \".ul zw\"; greeting \"xwl sw\":\nconsole.log(greeting): console.3og(greeting):",
+      "keywords": [
+        "logetereeting",
+        "logtereeting",
+        "logigreeting",
+        "lcgsgreeting",
+        "greering",
+        "greeting",
+        "greetfng",
+        "greetine"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_3_q22",
+      "exam": "mock_3",
+      "source_file": "22.jpeg",
+      "question": "TOFAS\n2Ht prLOe - 150t: 3ut prtce = 150e: 3t. ciEOT = S0O; Jt. cibcouF1 = Jo:\nCele.lbg:'- 1es s ,e a -  0o p 2 lae': prLF = orsO4 - 2iH; prLe = grie - ting\n-0 2500 Jglag llie lozl y oy 500 pms ule Ja2i\n2000\n3t petoe - 20: Irt pAsot = i5ok: Ht iscog1 - Sel:\nprtce >+ co 4 cr0H-30psg 1509 ,r>a -,o o] > = 509 xm u J/*1: C50le,Lg1*- i50b >lk JA,iu μ/  e 500 ±a d mx*):\ncooelt-Jeppitel:",
+      "keywords": [
+        "cibcouF1",
+        "Jeppitel",
+        "iscog1",
+        "cooelt",
+        "prLOe",
+        "prtce",
+        "ciEOT",
+        "orsO4"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_3_q23",
+      "exam": "mock_3",
+      "source_file": "23.jpeg",
+      "question": "240ll *A yhdu 2 TOFAS\n(\",dwe Jawl w] lal\")console.lcg;\n-os Li .lall rw\n.Juo JowJI l llsl\n:_ mF\" J3 *0-_>801**[05U02\nconsole.logt\"J* Jorll ll gllasi\"):",
+      "keywords": [
+        "gllasi",
+        "JowJI",
+        "Jorll",
+        "yhdu",
+        "Jawl",
+        "lall",
+        "llsl",
+        "240"
+      ],
+      "answer_number": 3,
+      "answer_text": "الاختيار رقم 3"
+    },
+    {
+      "id": "mock_3_q24",
+      "exam": "mock_3",
+      "source_file": "24.jpeg",
+      "question": "ialiis i,a,lt slye g TOFAS\n50\nconsole.log(\".yww wc,\"):\nconsole.1og(10 * 5);\n15",
+      "keywords": [
+        "ialiis",
+        "slye",
+        "yww",
+        "lt",
+        "wc",
+        "50",
+        "og",
+        "15"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_3_q25",
+      "exam": "mock_3",
+      "source_file": "25.jpeg",
+      "question": "TOFAS\nret month \",; let fontn ='jo\ncoreoie kogimonth]: consoleJog(monait\nt man>'i :\ncontsoleJog(mons) :\ncul >",
+      "keywords": [
+        "contsoleJog",
+        "consoleJog",
+        "kogimonth",
+        "coreoie",
+        "monait",
+        "fontn",
+        "mons",
+        "ret"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_3_q26",
+      "exam": "mock_3",
+      "source_file": "26.jpeg",
+      "question": "itabs i,e,lal lye TOFAS\nr ,  e l\ntel montn > \"iu'; Tet ncnth - 'mai\":\ncofdole.log1-.lai, iwu ml > Jx $-); console.logr\",laziy Luu huai _s Ja y\"):\nlet Bonth > \",mkisor\": let Bonth - \",ux\":\ns+ (month 5f (mcnth *-,'jueh\")\ncordole-1og-lixlk, ilm unt  J $*): Con50le.logt\",aairg (a hua _ J y\"]:",
+      "keywords": [
+        "cofdole",
+        "Con50le",
+        "mkisor",
+        "itabs",
+        "montn",
+        "ncnth",
+        "laziy",
+        "Bonth"
+      ],
+      "answer_number": 3,
+      "answer_text": "الاختيار رقم 3"
+    },
+    {
+      "id": "mock_3_q27",
+      "exam": "mock_3",
+      "source_file": "27.jpeg",
+      "question": "yt ilal 2 ishis i,s,lai slya Co r%l /il (D TOFAS\nler favouriteFood - 'culgi/n let favourlteFood - 'olasl\nJet todgyOuener - 'oy iJr. let todaypiner - 'oslasl j':\nir [fawurlteFood as Tedayolfer] { ir [favsuflreFeos - todayoirnr]\nconsole.loat*.Jaalt la s dll Las*): console.LoR'.JeiI wuk ss all stia');\n\".JharoJl\nlet favsrtreFcos - lesl jl:\nir (faveurlteFeos  todayCipner) 1\nconsole. Log*.,lakJ walk s all sis*):\nd >",
+      "keywords": [
+        "favouriteFood",
+        "favourlteFood",
+        "favsuflreFeos",
+        "faveurlteFeos",
+        "fawurlteFood",
+        "favsrtreFcos",
+        "todgyOuener",
+        "todayCipner"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_3_q28",
+      "exam": "mock_3",
+      "source_file": "28.jpeg",
+      "question": "TOFAS\nlet cestiratios - -ayks': destinallon $ \"sje\":\n1f fcestination == \".abll dy\"> + If (destinatlon == \".l g-\") {\n<on5ole, log(\".αX>lll 3g→ l] log3: tensnle.lnet'.aslall ube rl iog']:\nI e3e (destinst1on = riw,\") ( I else 1t (dessinstion == 'is') (\nConsole.lot\".awyiall wil uls'):\nF else f\nconsole.logr\".gll di y\"): console.lagt*.pyl i y*s:\nlet cestinatlo\" - -aess\": let destinstion - -awyae':\nif fcestinatias - --ltt -sge'? 1 If tdestinarinn - \".oslall ag-\") t\nconsole.loz(\",c-ll y wl dey\"?: Consol",
+      "keywords": [
+        "fcestination",
+        "fcestinatias",
+        "tdestinarinn",
+        "cestiratios",
+        "destinallon",
+        "destinatlon",
+        "destinst1on",
+        "dessinstion"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_3_q29",
+      "exam": "mock_3",
+      "source_file": "29.jpeg",
+      "question": "iis l,a,lei slya C TOFAS\na, -_ 4F\nlet ction -\"x\": let action - -wxr:\nIet tlrezone = 16; let tineZone = 16;\n1f (tirezone > 15) if (tinezcne  15)\nctionr\", zs sbi\"): acticn - -\nconsole,log[action): tonsule,logtarticn):\nlet action s \"ryx\":\nlet tirezore - 16; let tinezcne - 10:\nIf (ttrezore 4 15) f i(tineZone > 15) 1\nact1ont\".ikas us Jiu\"1; action = \". azy Jguiw;\nconsole.log(action); console.logtactscn2:",
+      "keywords": [
+        "logtactscn2",
+        "logtarticn",
+        "tlrezone",
+        "tineZone",
+        "tirezone",
+        "tinezcne",
+        "tirezore",
+        "ttrezore"
+      ],
+      "answer_number": 3,
+      "answer_text": "الاختيار رقم 3"
+    },
+    {
+      "id": "mock_3_q30",
+      "exam": "mock_3",
+      "source_file": "30.jpeg",
+      "question": "ball a TOFAS\nlet euv = 15; nu = 15;\nif (un) if (euw e 7) (\nconsole.1og(\"nun 7 sylt\"J; console.log(\"num 7 5y\"?:\nJ else 1f (num u9)( J else (num  9)\nconsole.1ogt\"nu 9 5glJ:\nJelse J else t\nconsole.log(\"u 9 ,i 7  , \"J; console.2agt\"nua 9 了 y , μ'3;\nir (nun 10) 1r (eur > 10) (\nconsole.log(\"ug 10 (- i aas w\"); console.2ag(\"nm f0 - wi ws x);\nnumn 9 gl 7 sgla  i, gb\nlet rus - 15; let ruz - 15: nun 10 si x s4\nir(  ) f (rut -- 7) 1\n<onsole.log(\"nus 7 sshe\"]:\nFelse(n)\nconsole.1og[\"nus 9 sshe\"]:\nJelset Jels",
+      "keywords": [
+        "Jelset",
+        "Jelse",
+        "ball",
+        "sylt",
+        "numn",
+        "sgla",
+        "sshe",
+        "loft"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_3_q31",
+      "exam": "mock_3",
+      "source_file": "31.jpeg",
+      "question": "iniis i,alal sle TOFAS\ncctsobgoglgretingtc\ngroetingp]:\nconsole Joglpreetingk\ncoreclaJogtarectingit prooting consoin.kogigsetrgtc\ncoraolsloglgreetingic Catiolinogigeetrgt",
+      "keywords": [
+        "coreclaJogtarectingit",
+        "coraolsloglgreetingic",
+        "cctsobgoglgretingtc",
+        "Catiolinogigeetrgt",
+        "Joglpreetingk",
+        "kogigsetrgtc",
+        "groetingp",
+        "prooting"
+      ],
+      "answer_number": 4,
+      "answer_text": "الاختيار رقم 4"
+    },
+    {
+      "id": "mock_3_q32",
+      "exam": "mock_3",
+      "source_file": "32.jpeg",
+      "question": "y-slt ilal iztkis i,a,iai slya Co TOFAS\nlet weight - 40: f (weigh! - 0) 1\nconsole.logt\". si ,l μs 50 w'3;\n1f (weight > G0) # else s\nconsele.2cgc\".jis1 gl ra5 60 js\"0: console.log\".as 60 j Jsl ls\"?:\nF else t\nronsole.1cg\".^as 60 v Jal \"3:\nlet weizht - 40:\nlet wesght - 40; if (weight >* 60)\ncons0le.2cgc\".ji1 gl >5 60 -Js\"2: 1f (weight >- 60) [\nFifi\ntonstle.3eg(\"oas 6t s i r\"): Cersele.logl\".al gl p s0 ra'3: Fif\nroersole.logl\".axs 60 ue Jal js\"): let weight - zh:\n>",
+      "keywords": [
+        "roersole",
+        "ronsole",
+        "cons0le",
+        "tonstle",
+        "Cersele",
+        "iztkis",
+        "weight",
+        "weizht"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_3_q33",
+      "exam": "mock_3",
+      "source_file": "33.jpeg",
+      "question": "TOFAS\n, F\nlet spcet s lel sport \".exlt es\":\nconsole.logtsportj: sport;\nlet sport - '.wl o,s'; let 5port \".pall b,s\":\nsport; console.logt sport):\ndu >",
+      "keywords": [
+        "logtsportj",
+        "spcet",
+        "sport",
+        "exlt",
+        "port",
+        "pall",
+        "du",
+        "lel"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_3_q34",
+      "exam": "mock_3",
+      "source_file": "34.jpeg",
+      "question": "TOFAS\nlet btteryResidual - 20;\n1f (battergResidusl  10) if (batteryResidual  10) {\nelse 1t (tatteryResidual c 30) [ 3 else (batteryResidusi  3D) \"aansio dylhj\" zhs rae sil 2obwl s3?\n(cnstle.lngt--aaixie gll\"3: Ctnsole.log('.dnaxs agllai3:\nJ else ( 2 el5e 1\n&cnsole.logt--h* syhll ssiue\"?: Console.logr-. +Jall sgime\"?:",
+      "keywords": [
+        "battergResidusl",
+        "batteryResidual",
+        "tatteryResidual",
+        "batteryResidusi",
+        "btteryResidual",
+        "Ctnsole",
+        "agllai3",
+        "aansio"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_3_q35",
+      "exam": "mock_3",
+      "source_file": "35.jpeg",
+      "question": "TOFAS\nlet plan s', let plan \"B\";\nJ (.Y, n Uetd) J\ntonsole,lcut-sjlioelt toll uls cui-): tsenscle, logt\",eJiaoll sbal yl: d-):\n} else sf (plan == *B') f\ntonsole,legt\".alell akall ul: ci-): tonscle, lozt~,alll akll pe cui-3:\nelse t Telse t\ntonsole,lct\",aJl sat rl: -): ton5cle,lozt\",aAas akll nde ci-]:\n:.8. - urnd :.g, - uerd ia]\nir tplan a\")+ 3 (.Y, mm e[d J3\nconsole.lcgt\"ajliawll akai wle cuir: console.logt\".ejJl aasll uls w3:\ntonsole.legt\".*>wi absll ul: ?: console.lozr\",auwl aksJl ule cui-):\n+ ",
+      "keywords": [
+        "sjlioelt",
+        "tsenscle",
+        "ajliawll",
+        "eJiaoll",
+        "tonscle",
+        "ton5cle",
+        "aaasll",
+        "alell"
+      ],
+      "answer_number": 4,
+      "answer_text": "الاختيار رقم 4"
+    },
+    {
+      "id": "mock_3_q36",
+      "exam": "mock_3",
+      "source_file": "36.jpeg",
+      "question": "TOFAS\nlet group 'uaul':\ntet mun - 15: et Pun =15;\nif (group -'ual-) 1 It (group 'cu-) f.\nConsole.lagr\".uwsi hwl\">: Felse t\nconsole,logt\".y+st Sual\"): console.1ogf\".3l suwl*>;\nf(num10) console.logt\".A uwwl):\nF else (nun < 20) 4 el5e (nun  20) 4\ntonsole.lcgr\".B acyall\":\n#else f sonsole,logt'@ afyal\"): Felse\n1-.  chou8 131 let group 'yas-:\nLet nun = 15; let un  15:\nSf igreup, ,'uui-) 1\nconsole. log(\".uaus1 sul*); Console.logt.al i'); I else (\ntonsole. lagl'.j+-i1 Suall'): <on59le, logt\"._eps1 Juall",
+      "keywords": [
+        "sonsole",
+        "con2ole",
+        "afysall",
+        "acyall",
+        "igreup",
+        "on59le",
+        "afyusu",
+        "group"
+      ],
+      "answer_number": 3,
+      "answer_text": "الاختيار رقم 3"
+    },
+    {
+      "id": "mock_3_q37",
+      "exam": "mock_3",
+      "source_file": "37.jpeg",
+      "question": "i di ly TOFAS\nJ _Jl  4+ ,al\nlet pas5uord = *123456\"; let pa55word =\"123456*;\n1f pas5word *123456\">\nconsole.logt'.Jal rw\"):\nelse :\nconsole.log('.iy  w wk\"3; console.1ogr'.iu_ e iuls\"3;\nlet pa558ord - *123456\": Tet p355word -\"123456\";\nf pa558ord == *123456\")\nconsole,lugtll cis\"?: consele,logt,Jll ss\"):\nI else .\nconsole.logt*.   els'3; tonsele.logt'. ms e uls\"3:\n34ll >",
+      "keywords": [
+        "pas5uord",
+        "pa55word",
+        "pas5word",
+        "pa558ord",
+        "p355word",
+        "tonsele",
+        "123456",
+        "lugtll"
+      ],
+      "answer_number": 3,
+      "answer_text": "الاختيار رقم 3"
+    },
+    {
+      "id": "mock_3_q38",
+      "exam": "mock_3",
+      "source_file": "38.jpeg",
+      "question": "TOFAS yill ul x\nlet ryTest5care - 70: Iet rytest5cafe - 70: ler ciastarerag+ - bo; ler ciastaaprag+ - b3;\nif (eylestSrar*  clattragei ↑ if (eyTestSrar+ > clattverage1 ↑ tor5lt. Bag('.udi iay  (bl /aol U U\"]:\nttrsnit. Lagl',aai iayia  ull slu>l wu wus\">:\n\",all bwpis\nlel nytest5cere - 77: lel nytestscere - 77: let classaavrage - bd; let clatsavrage - b3;\nelte (syTest5rer+  cLattAverage1 elte (myTestSrer+ > cLattAveragei rdele.Jtg('- del kwsya  bl l oi u\"] cordole.Itgt'-dal iwya  Ll l gi a\"]:\nI elt",
+      "keywords": [
+        "cLattAverage1",
+        "cLattAveragei",
+        "clattverage1",
+        "classaavrage",
+        "ryTest5care",
+        "rytest5cafe",
+        "ciastarerag",
+        "ciastaaprag"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_3_q39",
+      "exam": "mock_3",
+      "source_file": "39.jpeg",
+      "question": "vowi ;Lal tn TOFAS\nlet prEce - 3DoD; price  3000;\nlet wallel = 50Ds: Tet wallet  Sboo;\nir terice wallet) Ef (price  wallet)\ncoesole.logt\".iual rssw*); console.logr-slyul slw\"3:\nwailet : wallet - prlce; wallet = wallet - price,\nif (wsilet 0)1 It (wllet  o) +\ncoesole-logt\".Jlell e wSe Le Sw ue/\"): console.loe\"Jl  S, le k \"):\nFelsef else\ncoesole-logt\",dkxl sll Jall Jxe sk lia'): console,loer\".dw a Jlolt JMa sh I\"3:\ncoesole-log(wllet): console.log(wllet):\nlet price - 3000; let prite - 3000: y sJI Ju",
+      "keywords": [
+        "coesole",
+        "carsole",
+        "consale",
+        "wallel",
+        "wallet",
+        "terice",
+        "wailet",
+        "wsilet"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_3_q40",
+      "exam": "mock_3",
+      "source_file": "40.jpeg",
+      "question": "yod Li A Laiia aleil TOFAS\n<onsole-1egt\"b as: }): (~ s ~\"3:",
+      "keywords": [
+        "Laiia",
+        "aleil",
+        "yod",
+        "egt",
+        "onsole",
+        "Li",
+        "as",
+        "3"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_4_q01",
+      "exam": "mock_4",
+      "source_file": "1.jpeg",
+      "question": "TOFAS\n50 150\nlet num1 = 100:\nlet num2  50;\nconsole.log(num1- num2);\n5000",
+      "keywords": [
+        "5000",
+        "150",
+        "num1",
+        "num2",
+        "100",
+        "50"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_4_q02",
+      "exam": "mock_4",
+      "source_file": "2.jpeg",
+      "question": "TOFAS\nletstucdyhour-0 let stactyhoar -O:\nshueyHour= stadyHour + 3, shueyHeur-studyHour +3;\nconsolaJogisthdyHourc coesolaJoglsthutyhiourt",
+      "keywords": [
+        "coesolaJoglsthutyhiourt",
+        "consolaJogisthdyHourc",
+        "letstucdyhour",
+        "stactyhoar",
+        "shueyHour",
+        "stadyHour",
+        "shueyHeur",
+        "studyHour"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_4_q03",
+      "exam": "mock_4",
+      "source_file": "3.jpeg",
+      "question": "TOFAS\nler sepedule -\"c\": let schedule - 'e\":\nelse (scheoule s \"o\") f If (schedule is \"o\")\nCoesole.loer-.zlie Li-3: <onsole.logr-.clie tl-):\nelse lf (schedule - \"a') { else 1f (schdule *- \"') {\n?else if (schec;le - I.... Fplse if [schedyle\nconsole.logt'.cl * Ll*): console.logr'.cw ** Li):\nI.,  arpas el sthedule - 'o:\nIf (schedule -- \"o\") t else (schedule  \"o\") f\n<onsole.logr-.clie ui-y: tonsole-leer-che i-3:\n1 else 1t (schsdule -\"a') > else lf (schesule --\"a')\nCensole.1ogt-. wlg+ u- lsls caal*3: ",
+      "keywords": [
+        "sepedule",
+        "schedule",
+        "scheoule",
+        "schedyle",
+        "sthedule",
+        "schsdule",
+        "schesule",
+        "schdule"
+      ],
+      "answer_number": 4,
+      "answer_text": "الاختيار رقم 4"
+    },
+    {
+      "id": "mock_4_q04",
+      "exam": "mock_4",
+      "source_file": "4.jpeg",
+      "question": "ir li ly TOFAS\nJ   4F ,\nlet precipitatlonfrobatllity - G: Let precipstatlonprotability - o;\nf precipitatlonFrobatllity> so) ( If (precipstatlonerotobility > 6? 4\nconsole.log(.d allho l sb,l'): console.Log(\".(+ als+ >>l slJl\"1:\n> Ef else (precipstatlenprotobllity > 3o> 1 eise (preclpltationprobabslity > 30)\ncensple.Iogc\"-hl alu as _lar] xi c'1: :_+) I** [e + TT E*-_3201+csu03\n?elst 4 Pelset\nconsole. logt\"-jaall la Jlal rily y\"1: :t. s* mf re* rqr-,3201+lesu3\nprecipitatlenrotarllity - o;\nIf (preci",
+      "keywords": [
+        "precipitatlonfrobatllity",
+        "precipstatlonprotability",
+        "precipitatlonFrobatllity",
+        "precipstatlonerotobility",
+        "precipstatlenprotobllity",
+        "preclpltationprobabslity",
+        "precipitatlonerotability",
+        "precspltationprotabilsty"
+      ],
+      "answer_number": 3,
+      "answer_text": "الاختيار رقم 3"
+    },
+    {
+      "id": "mock_4_q05",
+      "exam": "mock_4",
+      "source_file": "5.jpeg",
+      "question": "ytowi Lsl TOFAS\n,/\nlet tire - 10: tire - 10:\ntine = 23; tine = 23;\nif (time 9) t if (ttme  g)\nconsole.2cgr\".Jluwl sw cb\"3; console.logt\".lwl αsw Jb\"3;\nelse tine > 21 else if (tie > 21)\nconsole.icgf\".wI uw Js\"3; console.2ogf\".uI u-w Js3;\nelset\nlet tise = 10: let tine = 10:\ntine = 23: tine = 23:\nir (tlne c9) t ir (tlre c\nconsole.log\".,lexll lsw c\"3: ccnsole.logl\",,lexll -stw c3:\n3 e15e (rine > 21> 3 eise if (tsfe > 21)\nconsole.Icgl\".i w cJs\"): console.logt\".ll lw cJs\"):\nelsef\nconsole.2ogt\"JlwI l-e",
+      "keywords": [
+        "ccnsole",
+        "ytowi",
+        "Jluwl",
+        "elset",
+        "lexll",
+        "elsef",
+        "ttme",
+        "icgf"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_4_q06",
+      "exam": "mock_4",
+      "source_file": "6.jpeg",
+      "question": "rill ul TOFAS\n4  - 4+F ,)\nconsole.logt\".JJl w ti'J; console.logt\".J,iwI w ti');\nconsole.logt\".cll, Li'); console.logt\".ll Li\");\n:,rm, - UDT3307A 157\nJ (,. == U01670fa)\nconsole.logt'.Juell ws ti-): console.logt'.Juall ws ti-):\nels + els\nconsole.logtr.lay, ti-); conole.logt'.lw, tir);\n4l >",
+      "keywords": [
+        "UDT3307A",
+        "U01670fa",
+        "conole",
+        "Juell",
+        "Juall",
+        "logtr",
+        "rill",
+        "JJl"
+      ],
+      "answer_number": 4,
+      "answer_text": "الاختيار رقم 4"
+    },
+    {
+      "id": "mock_4_q07",
+      "exam": "mock_4",
+      "source_file": "7.jpeg",
+      "question": "yothd Lil A yowi ;Lal p TOFAS\nI+t pa55e20,n - 4t, Jet rotlee - 5: let 1elledym - 3:\nJ? [psseoe - Tolevn? [ If (pessef9m *-_taltemml con10le.3sg(*.bua 250 vt J>$ la v clwll a\"1: ceesale,logk'-nall Go t Juyl lu yt rlaJl ae'>;\n3 els+ 1t (Fassetea > tailha) < 1 e1se Lpa55h(, > fa1le(ag) ( comole.3sgl*,>53 g ll /> l w w ua\"1: tesale. logl'-d0 o ,l Jlyl la  lwi s*):\ne15t f + ±15 + comole.3g(*>53  ll /1 la  cbJ1 *): (ce59le.1ogt\".@0  ul J# w w zol ww\"1:\nTet ahssechae - sb: Jet Follede - 5: let Teslem -",
+      "keywords": [
+        "_taithpom1",
+        "_taltemml",
+        "ahssechae",
+        "pessef9m",
+        "Fassetea",
+        "IpmuecNn",
+        "pa55e20",
+        "elledym"
+      ],
+      "answer_number": 3,
+      "answer_text": "الاختيار رقم 3"
+    },
+    {
+      "id": "mock_4_q08",
+      "exam": "mock_4",
+      "source_file": "8.jpeg",
+      "question": "TOFAS\nweaher-jl\nweaherpa' ccnscle.log(ueaher)\nconwoiaJog.waatterl:\nconscle.log(weatherc\ncottiaola Joe(weathatl;\nwer-",
+      "keywords": [
+        "conwoiaJog",
+        "cottiaola",
+        "weaherpa",
+        "waatterl",
+        "weatherc",
+        "weathatl",
+        "ccnscle",
+        "conscle"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_4_q09",
+      "exam": "mock_4",
+      "source_file": "9.jpeg",
+      "question": "uni jir tp TOFAS\nlet tlne - 6; let tine - 6;\nir(time 7) 4 tize = time + 5;\nconsole.log\"wdw\"]: 1f (tine  7) 1\n3lse if (tine >20) tonsole.logt*waw\"):\nJ else f (tine > 20) {\nconsole.logt\"tu\"J: Jelseif(\ntonsole,log(csia\"]:\n+- tihe + 5;\ntire - b; let tine - 6:\ntine = tire + 5; 1f (tsne  7)\nir(tire)\nconsole.logt\"w\"); else if (tine 20)\nel5e 11 (tine > 20) 1 tonsole.logt'waw');\ne15e ( console.logttsi\");\n<cnsole.log\"csine\"):\n>",
+      "keywords": [
+        "Jelseif",
+        "logttsi",
+        "csine",
+        "tize",
+        "csia",
+        "tihe",
+        "tsne",
+        "el5e"
+      ],
+      "answer_number": 4,
+      "answer_text": "الاختيار رقم 4"
+    },
+    {
+      "id": "mock_4_q10",
+      "exam": "mock_4",
+      "source_file": "10.jpeg",
+      "question": "TOFAS\n(iog. .I c4 console.logt\".Jl c4\");\n1-ll zlo",
+      "keywords": [
+        "iog",
+        "zlo",
+        "c4",
+        "Jl",
+        "ll",
+        "logt",
+        "1"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_4_q11",
+      "exam": "mock_4",
+      "source_file": "11.jpeg",
+      "question": "yowi jlal m TOFAS\n20\n12\nlet num110:\nlet num2 = 2:\nconsole.log(num1 * num2):\nconsole.log(num1 + num2);\n20\n12",
+      "keywords": [
+        "num110",
+        "jlal",
+        "num2",
+        "num1",
+        "12",
+        "yowi",
+        "20",
+        "2"
+      ],
+      "answer_number": 4,
+      "answer_text": "الاختيار رقم 4"
+    },
+    {
+      "id": "mock_4_q12",
+      "exam": "mock_4",
+      "source_file": "12.jpeg",
+      "question": "TOFAS\nlet aninal s\"ds'; let aninal \"dest;\n<cnsole.log(aninsl): console.lcg(aninl):\nlet aninal + \"sks:\nconsole.log(aninsl): console.cg(aninal):",
+      "keywords": [
+        "aninal",
+        "aninsl",
+        "aninl",
+        "dest",
+        "lcg",
+        "sks",
+        "ds",
+        "cg"
+      ],
+      "answer_number": 3,
+      "answer_text": "الاختيار رقم 3"
+    },
+    {
+      "id": "mock_4_q13",
+      "exam": "mock_4",
+      "source_file": "13.jpeg",
+      "question": "TOFAS\ncoesole.log(sessage); console.1og(nessage);\nnessage .abyl 2\"; message < \".ayl 24\";\ncorrscle.log(message): coersole.log(message):\nakyl ale\nconsole.log(nessage);\nmessagec\".aty \"):\nconsole.log(nessage);\n5 >",
+      "keywords": [
+        "corrscle",
+        "coersole",
+        "messagec",
+        "sessage",
+        "nessage",
+        "message",
+        "akyl",
+        "ayl"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_4_q14",
+      "exam": "mock_4",
+      "source_file": "14.jpeg",
+      "question": "TOFAS\nlet requiredamount - 30n: let requiredinount - 300:\nlet milkAmount = 200; let asikAnount = 200;\nelse 1t (requiredtnount > nslkAnount) else (requirecwncunt > ntlkArount) (\ntonsple,log(\",a+5  $es\"];\nlet requiredarount = 3do;\nlet ntlkfeount = 200;\nif (requiredwrount > nilkAnount) (\n<ensole.lcgt\",ass nc aes\"3:",
+      "keywords": [
+        "requiredamount",
+        "requiredinount",
+        "requiredtnount",
+        "requirecwncunt",
+        "requiredarount",
+        "requiredwrount",
+        "milkAmount",
+        "asikAnount"
+      ],
+      "answer_number": 3,
+      "answer_text": "الاختيار رقم 3"
+    },
+    {
+      "id": "mock_4_q15",
+      "exam": "mock_4",
+      "source_file": "15.jpeg",
+      "question": "TOFAS\nlet state -.Gltalle Srl-\nf (stote\"\"rhs\"} t if (state \"\"rl\") (\nconsole.log(\".wl Fx\"); console.log(\"aisx):\nFelse: 1 else (stote -ub wi, sol-) ( console.logt\".wkal -wl abyl o y\"3:\nconsole-logt\",aallsell clai lest cSoe y-3:\n.asJI swi alyl Sa y\nlet state - \".tlb tslss Sarl-:\nif (state m\"rl\")(\nconsole.logt\".iwkal ra\"):\nconsole.logr\",aasal cwl lest cS y-3:",
+      "keywords": [
+        "aallsell",
+        "Gltalle",
+        "state",
+        "stote",
+        "tslss",
+        "iwkal",
+        "aasal",
+        "aisx"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_4_q16",
+      "exam": "mock_4",
+      "source_file": "16.jpeg",
+      "question": "yowi ;Lal t TOFAS\nlet roonTerperature  S; let roonTenperature s S:\nIf (roonTerperature > 30) if (roonTenperature > 30)\nconsole.logt.slwll u,Se Juic\"3: censole.logt\",cbull Sa a\"):\n? else Ef (roonTenperature  10)! F else (roonTeeperature  10)\nconsole.lozt\".ball J\"): console.logk\".sissell Jaw\"];\nTelse + Jelsef\nconsole.log('.Ja oyll dz,>\"3: console.logt\",Ji bJwl w\"):",
+      "keywords": [
+        "roonTerperature",
+        "roonTenperature",
+        "roonTeeperature",
+        "sissell",
+        "Jelsef",
+        "slwll",
+        "cbull",
+        "Telse"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_4_q17",
+      "exam": "mock_4",
+      "source_file": "17.jpeg",
+      "question": "TOFAS\nlet participantum  20:\nlet totalPeople = 20;\nif (participantnum == totalPeople)\nconsole.log(\".Jl xsi w\"):\ndl >",
+      "keywords": [
+        "participantnum",
+        "participantum",
+        "totalPeople",
+        "xsi",
+        "dl",
+        "20",
+        "Jl"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_4_q18",
+      "exam": "mock_4",
+      "source_file": "18.jpeg",
+      "question": "TOFAS\nlet battery - 100: let battery = 100:\nf(battery+1nb): sf battery-- 10o)\nconsole.log(\".JLLJL uy\"); console.logt\".JLLL dyw\");\nlet battery t00: let battery t00:\nff (battery --100) if(battery1o)\nconsole.log(\".JlL, dgi\"); cansole.log(\".JlL dgwi\");",
+      "keywords": [
+        "battery1o",
+        "battery",
+        "JLLJL",
+        "JLLL",
+        "dgwi",
+        "dyw",
+        "t00",
+        "JlL"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_4_q19",
+      "exam": "mock_4",
+      "source_file": "19.jpeg",
+      "question": "TOFAS\nlet height - 185; let height - 185;\nconsole.logt\".y  la\"):\ntonsole,log(teignt): tonsole.log(teight]:\nif (height > 180] if (height s 1aD?\nconsole.log(\".d,w luyiJl  ubsi yb\"); console.logt\".d,w luyil  usi yb\");\n185\nlet height = 185;\ncofisole.logt'.,k  la\");\nconsole,log(te1gnt):\nif (height <10)\nl >",
+      "keywords": [
+        "cofisole",
+        "height",
+        "teignt",
+        "teight",
+        "luyiJl",
+        "te1gnt",
+        "luyil",
+        "ubsi"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_4_q20",
+      "exam": "mock_4",
+      "source_file": "20.jpeg",
+      "question": "TOFAS\nlet tine - 12: let tine 12:\nf (tine c1) If (tine > 10)\nconsole.log(\"waw\">; console.logt\"waw\"]:\n#else t Felse t\ncansole.log(\"gi.\"); console.logt\"z\"):\nlet tine - 12: let tine 12:\nff (time 10)\nconsole.log(\"waw\"); 1f (tine > 10)\n+ else + Jele\ncansole.log(\"tsid.\"); tonsele,logt'csin-):\ndl >",
+      "keywords": [
+        "tonsele",
+        "Jele",
+        "tsid",
+        "csin",
+        "c1",
+        "gi",
+        "cansole",
+        "Felse"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_5_q01",
+      "exam": "mock_5",
+      "source_file": "1.jpeg",
+      "question": "TOFAS\ncorsoloJog/bresdPrico]: let breadPrioe-120\";\ntresdPriwStr:\nconscle.log(breadFrice)\n120\n490\nloboadPrice=\"120r: cosdle kog,brtacPrcs]:\nCereoleJogtDrsaiPricec\ncansolslog,breacPrca]: craokograpx\nlet breacPisoa -'of20 ceraoleloglboaadPricet",
+      "keywords": [
+        "CereoleJogtDrsaiPricec",
+        "ceraoleloglboaadPricet",
+        "tresdPriwStr",
+        "loboadPrice",
+        "craokograpx",
+        "corsoloJog",
+        "bresdPrico",
+        "breadPrioe"
+      ],
+      "answer_number": 3,
+      "answer_text": "الاختيار رقم 3"
+    },
+    {
+      "id": "mock_5_q02",
+      "exam": "mock_5",
+      "source_file": "2.jpeg",
+      "question": "yowi jlal (m TOFAS\nlet todey - aiow 27\": Er(today>yBirthday)\nconsole.1og(\".pi Lls 25 lsl\");\nIf (today = ryBirthday) f let today = \"i 27\";\nconsole.log(-ewl uls 25 casi\");\n-paJl lsle 25 alosi\nlet today - if (todsy -- mybirthday)\nconsole.1ogt\".rsll Lls 25 lsl\"?:\n:.2z - - Aep01 131 Ef (today>tyhirthday)1 console.log(\".p>ui Hs 25 lsi\");\n>",
+      "keywords": [
+        "ryBirthday",
+        "mybirthday",
+        "tyhirthday",
+        "yBirthday",
+        "todey",
+        "today",
+        "alosi",
+        "todsy"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_5_q03",
+      "exam": "mock_5",
+      "source_file": "3.jpeg",
+      "question": "TOFAS\n<onsole.log(.ass yel-3:\nconsole.1og(-.rul wuLany ca\"):\n-PoJl wioliaiwy La\n(\".u ywwl\"Jconsole.log;\n(\".rsdlwoslaiuy Lra\"gcansole.lag:",
+      "keywords": [
+        "rsdlwoslaiuy",
+        "wioliaiwy",
+        "Jconsole",
+        "gcansole",
+        "wuLany",
+        "PoJl",
+        "ywwl",
+        "ass"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_5_q04",
+      "exam": "mock_5",
+      "source_file": "4.jpeg",
+      "question": "TOFAS\n16\nconsole.logt\",wwailic.\"):\nconsole.log(8 + 2):\n10",
+      "keywords": [
+        "wwailic",
+        "16",
+        "8",
+        "10",
+        "2",
+        "logt"
+      ],
+      "answer_number": 3,
+      "answer_text": "الاختيار رقم 3"
+    },
+    {
+      "id": "mock_5_q05",
+      "exam": "mock_5",
+      "source_file": "5.jpeg",
+      "question": "TOFAS\nlet season -\"s\": pe- - let sesson:\nconsole.log(season);\n:,o*, use3s 15\nconsole.log(season);\nl >",
+      "keywords": [
+        "season",
+        "sesson",
+        "use3s",
+        "pe",
+        "15"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_5_q06",
+      "exam": "mock_5",
+      "source_file": "6.jpeg",
+      "question": "yowi ;Lal t TOFAS\nlet nextStation=Aks\";\nconsole.log(':dl tas.rk\nconsole.log(nextStation):\nnextStation=Bus:\nconsole.log(:il hs.r\nconsole.log(nextStation):",
+      "keywords": [
+        "nextStation",
+        "Lal",
+        "Aks",
+        "tas",
+        "Bus",
+        "rk",
+        "il",
+        "dl"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_5_q07",
+      "exam": "mock_5",
+      "source_file": "7.jpeg",
+      "question": "TOFAS\nlet weight So: let wesght = 50;\nlet weightlinit 100: let weightLinit - 100;\nIf (weight >= weightlinit) If (weight >- weightlinit)\nconsole.logt--uisll  sl ai':\nif\nconsole,log('-lalt jllo oe\"3: tonsele,logt.Jasill slo ceio\"):\n.oill Sli oao\nlet weight Su: ftweight - 50:\nlet weightLinit 100: let weightLinit = 100;\nEf (weight >weightLiait) if (wesght > weightLiait) (\nconsele.lozt'.wislt  jlw '];\nelse I else t\nconsole.log(\"hawll jl ce\"): console.logt.Jlawwl jui co\"):\ndl >",
+      "keywords": [
+        "weightlinit",
+        "weightLinit",
+        "weightLiait",
+        "ftweight",
+        "consele",
+        "weight",
+        "wesght",
+        "Jasill"
+      ],
+      "answer_number": 3,
+      "answer_text": "الاختيار رقم 3"
+    },
+    {
+      "id": "mock_5_q08",
+      "exam": "mock_5",
+      "source_file": "8.jpeg",
+      "question": "yeai jlal m TOFAS\nLet currestFsonenperature - 14: Let hentinghetiestsonteperature - 1: bec teatiegactvatialtrapirarare  ts;\nLet teelLirpttissiSonfewperature-: Ler csoltngActivatinnTraperstare - J;\npis [CurrtRaonceaperature > Coctinphctivatianeptratare> C\nFelteift # else ir cenebe.Log(*.i );\ncorsole.bog-tlw +/F μ*>: Ceebe.Dogt\".luw sll \">:\nIr: currmthosTegereture; Let Currrrtbooelengerature + ik; Iw: teatingactivatiooeperatsre : 1: le: ttatlegestivatlonoeperature : h:\nIrs ceailnghlivitlarfeeperal",
+      "keywords": [
+        "teelLirpttissiSonfewperature",
+        "csoltngActivatinnTraperstare",
+        "hentinghetiestsonteperature",
+        "teatiegactvatialtrapirarare",
+        "ttatlegestivatlonoeperature",
+        "coellepctsvwitceseperaturet",
+        "Coctinphctivatianeptratare",
+        "teatingactivatiooeperatsre"
+      ],
+      "answer_number": 4,
+      "answer_text": "الاختيار رقم 4"
+    },
+    {
+      "id": "mock_5_q09",
+      "exam": "mock_5",
+      "source_file": "9.jpeg",
+      "question": "TOFAS\nlettansanus=\" lettansaus=\nfanstatusu; consolaJog:tanStatus,t\ncotsolgJoglEanSitabus,t\nconsolaJogttanStatus,t consolsJogltanStatust\ncottgclgJog(fsnStalust\nconsolaJogttanStatust fanstas",
+      "keywords": [
+        "cotsolgJoglEanSitabus",
+        "consolsJogltanStatust",
+        "consolaJogttanStatust",
+        "consolaJogttanStatus",
+        "lettansanus",
+        "cottgclgJog",
+        "lettansaus",
+        "fanstatusu"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_5_q10",
+      "exam": "mock_5",
+      "source_file": "10.jpeg",
+      "question": "etoi Ad TOFAS\npeoplen = 1200: if (peopleNun > venueCapacity)\nlet venuecapscity = 1000; console.log(\".uuJl 3y*\");\n+ else if (peopleNum  venueCapacity) f\nEf (peoplenun > venueCapacity) console.log(\".Jl  w);\nFelse con5ole.log(\",wall dss\"):\nelse if (peopleNun  venuecapacity) ↑ censole.1og(\".alhall Jal,\"):\n#else +\nconsole.logt\".auaJI Jlc\"): let peopleNun = 1200;\n@et venueCapstity - 1000:\nEf (peoplenum > venueCapacity) let peopleNun - 1200:\nconsole.log(\".waJl Jss\"); let venueCapacity - 1000;\n$ else (p",
+      "keywords": [
+        "peoplenunveruecapacity",
+        "venueCapacity",
+        "venuecapscity",
+        "venuecapacity",
+        "venueCapstity",
+        "venuecapaclty",
+        "peopleNun",
+        "peopleNum"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_5_q11",
+      "exam": "mock_5",
+      "source_file": "11.jpeg",
+      "question": "TOFAS\n-eall umoas sall: <onsole.log(\".rsl uuale swJl\"):\nIre ogem irbd.\n>",
+      "keywords": [
+        "umoas",
+        "uuale",
+        "eall",
+        "sall",
+        "swJl",
+        "ogem",
+        "irbd",
+        "rsl"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_5_q12",
+      "exam": "mock_5",
+      "source_file": "12.jpeg",
+      "question": "TOFAS\nlet nun1 = 7:\n14 let num2 = 2;\nconsole.log(num1 * num2);\nconsole.log(num1 - num2):",
+      "keywords": [
+        "nun1",
+        "num2",
+        "num1",
+        "7",
+        "14",
+        "2"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_5_q13",
+      "exam": "mock_5",
+      "source_file": "13.jpeg",
+      "question": "TOFAS\nrun - 1 -rum; nun - mus - i;\nconsole.log(num); console.log(nun);",
+      "keywords": [
+        "run",
+        "rum",
+        "nun",
+        "mus",
+        "num",
+        "1"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_5_q14",
+      "exam": "mock_5",
+      "source_file": "14.jpeg",
+      "question": "TOFAS\nlet currentage = 4; let currentage - 4;\nlet childage - b: let childage - b:\nif (currentage <- childAge) if <currentage - childage)\nconsole.logc\".Jubyas slu\"): console.log(\".Jubyl a> lu\"): .Jlabyl pas Guli\nelse (currentage > childkge) t Felse t\nconsole.log(\".alll $sl\">: console.log(\".aplall y>sl\">:",
+      "keywords": [
+        "currentage",
+        "childage",
+        "childAge",
+        "childkge",
+        "Jubyas",
+        "Jlabyl",
+        "aplall",
+        "Jubyl"
+      ],
+      "answer_number": 1,
+      "answer_text": "الاختيار رقم 1"
+    },
+    {
+      "id": "mock_5_q15",
+      "exam": "mock_5",
+      "source_file": "15.jpeg",
+      "question": "TOFAS\nBet rypaymrtihethod .'-uw,ll paut\"; Let Fgpayethethod \"-sweJll s; Let paytentNethocwithCanpaign : \"\nDet paynentMethodwithanwardPodnt -\".uu,ll all*; LetpayseneketodthCinpeion:\".olacfsfl\":\nSf (spayaritiaethod ss paymentikethodithengaigs?_ Lf (eeuyaetBettoe as payhntwethcdtithanpaign) 1\nsf else CmyPaymertvethod  opestetbodithfeaeroPalrt,C canee.lagt\"-bik olt ul Jas Jp-\"li\n(aniele.3agt'.eis V y $\">1 coniale. leg/\",set W- ity $*3;\nLet payaercancwdkithtanpaign -ur afk\"; Let paysertiwethoddithlsa",
+      "keywords": [
+        "paynentMethodwithanwardPodnt",
+        "gageesthwitodiichkeairdpaist",
+        "paysertiwethoddithlsarPodn",
+        "paytentNethocwithCanpaign",
+        "LetpayseneketodthCinpeion",
+        "parynentaethedijthtmpeign",
+        "paymentikethodithengaigs",
+        "opestetbodithfeaeroPalrt"
+      ],
+      "answer_number": 3,
+      "answer_text": "الاختيار رقم 3"
+    },
+    {
+      "id": "mock_5_q16",
+      "exam": "mock_5",
+      "source_file": "16.jpeg",
+      "question": "ask ale sht TOFAS\nlet useCount > 10; let useCount = 10;\nlet lieituseCount > 12; let limitusecount = 12;\nif (useCount ss linituseeunt) if (useCount \"n linltuseount)\nFelse (useCount s ) F else (useCount > )f\nConsole,cE(\",o4xGy  Jlall ra\"3: Console,Ice(\",otalxiuy O Jlall g\"):\n.clalssiwyl o Jlal ui\nIet useCount m 10; Iet useCount > 10;\nlet 1imituseCount : 12; let 1ieituseCount > 12;\n1f (useCount -- linlruseteunt) + f (useCount-- linltusetount) f\n:t_r fr ir er Ifmerp._Jaa'asuoa :t fosr ir er Ifmerp.J",
+      "keywords": [
+        "lieituseCount",
+        "limitusecount",
+        "linlruseteunt",
+        "linltusetount",
+        "linituseeunt",
+        "linltuseount",
+        "imituseCount",
+        "ieituseCount"
+      ],
+      "answer_number": 4,
+      "answer_text": "الاختيار رقم 4"
+    },
+    {
+      "id": "mock_5_q17",
+      "exam": "mock_5",
+      "source_file": "17.jpeg",
+      "question": "TOFAS\nlet weather\" let weather\"be\":\nf <weather \"' ( if (weathertbe\")\nconsole.loec'.Jslll s sia'): console.logc\".Jslyll ys ial'3:\nelse else [\nconsole.logt\"dueal w aws\"): cunsole.log(\".aeaJt w aas\"):\n.Jsli  aaail\nlet weather - lel weather -\"jbe\":\nf (weather == \"jlaa\") sf (weather \"ghe') t\nconsole.log(\".,blJl ys ww): con5ole.log\".ulJl ws w\"):\nTelse + Telse +\nconsole.log(\"-waall w xJ\"); console.log(\"-wwwal w xj\");\n5 >",
+      "keywords": [
+        "weathertbe",
+        "weather",
+        "cunsole",
+        "Jslyll",
+        "Jslll",
+        "dueal",
+        "aeaJt",
+        "aaail"
+      ],
+      "answer_number": 4,
+      "answer_text": "الاختيار رقم 4"
+    },
+    {
+      "id": "mock_5_q18",
+      "exam": "mock_5",
+      "source_file": "18.jpeg",
+      "question": "yoai jlal m TOFAS\nlet purchaseAmount = 2200;\nlet freeshippingAnount = 20ao;\nif (purchaseAmount>freeShippingAmount){\nconsole.logt\".Libao wpuwl ogSow\");\nelse t\nconsole.log\"-orull egwy sulai piyw\"):",
+      "keywords": [
+        "freeshippingAnount",
+        "freeShippingAmount",
+        "purchaseAmount",
+        "Libao",
+        "wpuwl",
+        "ogSow",
+        "orull",
+        "sulai"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_5_q19",
+      "exam": "mock_5",
+      "source_file": "19.jpeg",
+      "question": "yowi jal m TOFAS\nlet purchaspprlce : s00e: et gurehesrlte - s00e: let sdditsssaiPurchatePrsre = Jfod; let sdditissalPurchatePrsre  Jfod;\nTes ouydges - sore: 1es sudges + socb;\nFPurchaleFrsce  psrcharefrlce - addltienalPurchasePrice; it (gurctastprice > budget> 1 I (gurchastPrlce ≥ buoget) ( contcle.Logl\"-ll dp*t;\ncordode.Logt\".tdjaell owe*1: conic3e. Logt*-L-ljndl oe*1:\npurchatefrsce - psrchalefrLce + addlticealgurctaseprice;\n>",
+      "keywords": [
+        "sdditsssaiPurchatePrsre",
+        "sdditissalPurchatePrsre",
+        "addltienalPurchasePrice",
+        "addlticealgurctaseprice",
+        "FPurchaleFrsce",
+        "purchaspprlce",
+        "psrcharefrlce",
+        "gurctastprice"
+      ],
+      "answer_number": 2,
+      "answer_text": "الاختيار رقم 2"
+    },
+    {
+      "id": "mock_5_q20",
+      "exam": "mock_5",
+      "source_file": "20.jpeg",
+      "question": "TOFAS\nlet bookprsce  150b; if (mywaillet > bookPrice>\nlet mywallet  1000; console.logt.ll  da\"3:\nF else\n1f (mywallet  boekPrice) t\ncensele.logs'.hll , a\":\nIelse +\nlet beokgrice - 15uD:\nlet mywallet - 1oco:\nTet bookprice- 150D: if (mywailet  bookPprice)\ncensele.logt.ql l ia\"3: let mywsllet - log0:\nI else I\n11 (mywsllet > bockPrice) ( tonsele.logt'-Jall on vas, l d cd-3:\nonsole.logt.qlsil e lSet\"3;\nI ele 1\nconsole.logt*.JaJ  S L la uJ\": let bookprice - 1500:\nlet mywallet - 1000;",
+      "keywords": [
+        "bookPprice",
+        "bookprsce",
+        "mywaillet",
+        "bookPrice",
+        "boekPrice",
+        "beokgrice",
+        "bookprice",
+        "bockPrice"
+      ],
+      "answer_number": 4,
+      "answer_text": "الاختيار رقم 4"
+    }
+  ]
+}

@@ -609,7 +609,6 @@ STATIC_ROUTES = {
     "/terms.html": ("public/terms.html", "text/html; charset=utf-8"),
     "/tofaas": ("public/tofaas.html", "text/html; charset=utf-8"),
     "/tofaas.html": ("public/tofaas.html", "text/html; charset=utf-8"),
-    "/tofaas-card.js": ("public/tofaas-card.js", "application/javascript; charset=utf-8"),
     "/ads.txt": ("public/ads.txt", "text/plain; charset=utf-8"),
     "/robots.txt": ("public/robots.txt", "text/plain; charset=utf-8"),
     "/sitemap.xml": ("public/sitemap.xml", "application/xml; charset=utf-8"),
@@ -3563,13 +3562,6 @@ def make_handler():
 
         def do_GET(self):
             parsed_path = urlsplit(self.path)
-            if parsed_path.path == "/tofaas-proxy" or parsed_path.path.startswith("/tofaas-proxy/"):
-                try:
-                    import tofaas_proxy
-                except ImportError:
-                    from backend import tofaas_proxy
-                if tofaas_proxy.handle_tofaas_proxy(self, "GET"):
-                    return
             if parsed_path.path == "/api/subscription":
                 authenticated, user = self._require_subscription_user()
                 if not authenticated:
@@ -3982,8 +3974,6 @@ def make_handler():
             if self.path == "/api/game_results":
                 self._json(403, {"ok": False, "error": "هذه البيانات غير متاحة عبر الخدمة العامة."})
                 return
-            if self._forward_tofaas_proxy("GET", fallback=True):
-                return
             self._json(404, {"error": "not found"})
 
         def do_OPTIONS(self):
@@ -3992,54 +3982,20 @@ def make_handler():
             self.send_header("Content-Length", "0")
             self.end_headers()
 
-        def _read_json(self):
+        def _read_json(self, max_bytes=None):
+            limit = max_bytes if max_bytes is not None else MAX_JSON_BODY_BYTES
             length = int(self.headers.get("Content-Length", "0") or 0)
-            if length < 0 or length > MAX_JSON_BODY_BYTES:
+            if length < 0 or length > limit:
                 self.close_connection = True
                 raise ValueError("حجم الطلب أكبر من الحد المسموح.")
             return json.loads(self.rfile.read(length).decode("utf-8") or "{}")
 
-        def _forward_tofaas_proxy(self, method, fallback=False):
-            path = urlsplit(self.path).path
-            if path == "/tofaas-proxy" or path.startswith("/tofaas-proxy/"):
-                try:
-                    import tofaas_proxy
-                except ImportError:
-                    from backend import tofaas_proxy
-                return tofaas_proxy.handle_tofaas_proxy(self, method)
-            if fallback and not path.startswith("/api/tofaas/"):
-                try:
-                    import tofaas_proxy
-                except ImportError:
-                    from backend import tofaas_proxy
-                inferred = tofaas_proxy.infer_tofaas_host(self)
-                if inferred:
-                    return tofaas_proxy.handle_tofaas_proxy(self, method, override_host=inferred)
-            return False
-
-        def do_PUT(self):
-            if self._forward_tofaas_proxy("PUT", fallback=True):
-                return
-            self._json(404, {"error": "not found"})
-
-        def do_PATCH(self):
-            if self._forward_tofaas_proxy("PATCH", fallback=True):
-                return
-            self._json(404, {"error": "not found"})
-
-        def do_DELETE(self):
-            if self._forward_tofaas_proxy("DELETE", fallback=True):
-                return
-            self._json(404, {"error": "not found"})
-
         def do_POST(self):
             global _local_solved_events, _local_solved_count
-            if self._forward_tofaas_proxy("POST"):
-                return
             route = urlsplit(self.path).path
             if route == "/api/tofaas/solve":
                 try:
-                    data = self._read_json()
+                    data = self._read_json(max_bytes=12 * 1024 * 1024)
                     if not isinstance(data, dict):
                         raise ValueError("Invalid body")
                     try:
@@ -4051,8 +4007,9 @@ def make_handler():
                         code=str(data.get("code") or ""),
                         choices=data.get("choices") or [],
                         raw_text=str(data.get("raw_text") or ""),
-                        question_image=str(data.get("question_image") or ""),
+                        question_image=str(data.get("screenshot") or data.get("question_image") or ""),
                         choice_images=data.get("choice_images") or [],
+                        exam_mode=str(data.get("exam_mode") or ""),
                     )
                     self._json(200 if result.get("ok") else 400, result)
                 except (ValueError, json.JSONDecodeError):
@@ -5076,8 +5033,6 @@ def make_handler():
                         )
                     ]
                 self._json(200, {"ok": True, "message": "تم مسح العمليات المكتملة."})
-                return
-            if self._forward_tofaas_proxy("POST", fallback=True):
                 return
             self._json(404, {"error": "not found"})
 
