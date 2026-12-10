@@ -199,6 +199,8 @@
     }
     .exam-type-card {
       font-family: inherit;
+      width: 100%;
+      align-items: stretch;
       text-align: right;
       position: relative;
       display: flex;
@@ -214,17 +216,18 @@
     }
     .exam-type-card.is-open {
       background: linear-gradient(180deg, #FFFFFF 0%, var(--brand-50) 100%);
-      border-color: rgba(90, 69, 172, .35);
+      border-color: rgba(90, 69, 172, .38);
     }
     .exam-type-card.is-open:hover {
       transform: translateY(-2px);
       border-color: var(--brand-600);
       box-shadow: 0 12px 28px rgba(74, 55, 144, .14);
     }
+    .exam-type-card.is-open:active { transform: scale(.985); }
     .exam-type-card.is-locked {
       background: var(--surface-2);
       border-style: dashed;
-      opacity: .72;
+      opacity: .76;
       cursor: not-allowed;
     }
     .exam-card-top {
@@ -243,6 +246,7 @@
       justify-content: center;
       background: var(--brand-100);
       color: var(--brand-700);
+      flex-shrink: 0;
     }
     .exam-type-card.is-locked .exam-card-icon {
       background: #ECE8F0;
@@ -251,7 +255,7 @@
     .status-pill {
       font-size: 11.5px;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
@@ -266,7 +270,7 @@
       color: var(--muted);
     }
     .exam-card-title {
-      font-size: 17px;
+      font-size: 17.5px;
       font-weight: 800;
       color: var(--brand-900);
       margin: 0;
@@ -275,20 +279,27 @@
       font-size: 13px;
       color: var(--ink-2);
       margin: 0;
-      line-height: 1.55;
+      line-height: 1.6;
     }
     .exam-card-foot {
       margin-top: auto;
-      padding-top: 6px;
-      font-size: 12.5px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
       font-weight: 800;
-      color: var(--brand-700);
-      display: inline-flex;
+      width: 100%;
+      display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--brand-700) 0%, var(--brand-600) 100%);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(74, 55, 144, .2);
     }
     .exam-type-card.is-locked .exam-card-foot {
+      background: #EFEBF3;
       color: var(--muted);
+      box-shadow: none;
     }
 
     .mock-cards-grid {
@@ -296,23 +307,29 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
-    @media (max-width: 380px) {
+    @media (max-width: 360px) {
       .mock-cards-grid { grid-template-columns: 1fr; }
     }
     .mock-exam-card {
       font-family: inherit;
+      width: 100%;
+      align-items: stretch;
       text-align: right;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      padding: 16px;
-      min-height: 112px;
+      padding: 15px;
+      min-height: 118px;
       border-radius: 16px;
       border: 1.5px solid var(--line);
       background: linear-gradient(180deg, #FFFFFF 0%, var(--surface-2) 100%);
       cursor: pointer;
       box-shadow: 0 3px 10px rgba(42, 36, 56, .04);
       transition: transform .14s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+    .mock-exam-card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      min-height: 0;
     }
     .mock-exam-card:hover {
       transform: translateY(-2px);
@@ -688,7 +705,7 @@
               <span class="mock-q-count">20 سؤال</span>
             </div>
             <div class="mock-exam-title">الامتحان التجريبي الأول</div>
-            <div class="mock-exam-sub">اضغط لرفع صورة السؤال والحل</div>
+            <div class="mock-exam-sub">ابدأ الحل الآن ←</div>
           </button>
 
           <button type="button" class="mock-exam-card" data-exam="mock_2" data-title="الامتحان التجريبي الثاني">
@@ -697,7 +714,7 @@
               <span class="mock-q-count">20 سؤال</span>
             </div>
             <div class="mock-exam-title">الامتحان التجريبي الثاني</div>
-            <div class="mock-exam-sub">اضغط لرفع صورة السؤال والحل</div>
+            <div class="mock-exam-sub">ابدأ الحل الآن ←</div>
           </button>
 
           <button type="button" class="mock-exam-card" data-exam="mock_3" data-title="الامتحان التجريبي الثالث">
@@ -706,7 +723,7 @@
               <span class="mock-q-count">20 سؤال</span>
             </div>
             <div class="mock-exam-title">الامتحان التجريبي الثالث</div>
-            <div class="mock-exam-sub">اضغط لرفع صورة السؤال والحل</div>
+            <div class="mock-exam-sub">ابدأ الحل الآن ←</div>
           </button>
 
           <button type="button" class="mock-exam-card" data-exam="mock_4" data-title="الامتحان التجريبي الرابع">
@@ -715,7 +732,7 @@
               <span class="mock-q-count">20 سؤال</span>
             </div>
             <div class="mock-exam-title">الامتحان التجريبي الرابع</div>
-            <div class="mock-exam-sub">اضغط لرفع صورة السؤال والحل</div>
+            <div class="mock-exam-sub">ابدأ الحل الآن ←</div>
           </button>
 
           <button type="button" class="mock-exam-card" data-exam="mock_5" data-title="الامتحان التجريبي الخامس">
@@ -724,7 +741,7 @@
               <span class="mock-q-count">20 سؤال</span>
             </div>
             <div class="mock-exam-title">الامتحان التجريبي الخامس</div>
-            <div class="mock-exam-sub">اضغط لرفع صورة السؤال والحل</div>
+            <div class="mock-exam-sub">ابدأ الحل الآن ←</div>
           </button>
         </div>
       </section>
